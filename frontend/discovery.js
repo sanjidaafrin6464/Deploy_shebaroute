@@ -2,7 +2,7 @@
 (() => {
   const el = id => document.getElementById(id);
   const state = { origin: null, originLabel: "", specialty: null, catalogue: null, doctors: [], selected: null,
-    slots: [], hospitalEpoch: 0, doctorEpoch: 0, bookingEpoch: 0, bookingBusy: false, maps: {}, markers: {} };
+    slots: [], appointmentMode: "demo", hospitalEpoch: 0, doctorEpoch: 0, bookingEpoch: 0, bookingBusy: false, maps: {}, markers: {} };
   const notice = "DEMO APPOINTMENT ONLY. This request is not sent to a real doctor or hospital.";
   const money = value => `৳${Number(value).toLocaleString("en-BD")}`;
   const dates = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", weekday: "short", day: "numeric", month: "short", year: "numeric" });
@@ -25,6 +25,12 @@
     return data;
   }
   const configPromise = json("/api/public-config").catch(() => null);
+  configPromise.then(config => {
+    state.appointmentMode = config?.appointment_mode || "demo";
+    const saved = state.appointmentMode !== "demo";
+    el("show-my-appointments").hidden = !saved;
+    if (saved) sayIn("booking-retention-note", "This optional mode saves a fictional demo request. No real doctor is contacted.", "এই ঐচ্ছিক মোডে কাল্পনিক ডেমো অনুরোধ সংরক্ষণ করা হয়। কোনো আসল ডাক্তারকে পাঠানো হয় না।");
+  });
   // In demo mode, say plainly that the hospitals are fictional and the map is OpenStreetMap.
   configPromise.then(config => {
     if (config?.places_mode !== "demo") return;
@@ -240,7 +246,7 @@
       const data = await json("/api/demo/doctors"); state.catalogue = data;
       el("doctor-specialty").replaceChildren(node("option", "Choose a specialty")); el("doctor-specialty").firstChild.value = "";
       data.specialties.forEach(s => { const option = bi("option", s, `${spBn(s)} (${s})`); option.value = s; el("doctor-specialty").append(option); });
-      el("catalogue-note").textContent = data.label_source === "trained_model_config" ? "Specialty names checked against the installed model config." : "Catalogue uses your supplied 15-label mapping. The trained model config is not installed here; label matching is not yet verified.";
+      el("catalogue-note").textContent = ["trained_model_config", "hf_saved_model_config"].includes(data.label_source) ? "Specialty names checked against the saved model config." : "Catalogue labels are loaded from the supplied mapping; matching with the trained model is not yet verified.";
       if (state.specialty) { el("doctor-specialty").value = state.specialty; await loadDoctors(state.specialty); }
     } catch (error) { message("doctor-error", error.message); }
   }
@@ -296,10 +302,10 @@
     // Offer to share the symptom summary only when there is one; never ticked by default.
     const share = el("share-consent-row");
     if (share) {
-      share.hidden = !state.summary; el("share-summary").checked = false;
+      share.hidden = state.appointmentMode === "demo" || !state.summary; el("share-summary").checked = false;
       const s = state.summary;
       if (s) sayIn("share-preview", `“${s.english}” · ${s.specialty}${s.urgency === "urgent" ? " · urgent" : ""}`, `“${s.bangla || s.english}” · ${spBn(s.specialty)}${s.urgency === "urgent" ? " · জরুরি" : ""}`);
-      el("share-preview").hidden = !s;
+      el("share-preview").hidden = state.appointmentMode === "demo" || !s;
     }
     if (!el("booking-dialog").open) el("booking-dialog").showModal();
     try {
@@ -316,16 +322,26 @@
   el("booking-form").addEventListener("submit", async event => {
     event.preventDefault(); if (state.bookingBusy) return;
     message("booking-error", ""); state.bookingBusy = true; el("request-appointment").disabled = true; el("close-booking").disabled = true;
-    el("request-appointment").textContent = "Saving demo request…";
+    el("request-appointment").textContent = tx("Submitting demo request…", "ডেমো অনুরোধ পাঠানো হচ্ছে…");
     try {
       const data = await json("/api/demo/appointments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ doctor_id: state.selected, slot: el("booking-time").value, patient_name: el("patient-name").value, phone: el("patient-phone").value, demo_acknowledged: el("demo-consent").checked },
-        state.summary && el("share-summary")?.checked ? { share_summary: true, summary_en: state.summary.english.slice(0, 2000), summary_bn: (state.summary.bangla || "").slice(0, 2000), suggested_specialty: state.summary.specialty, urgency: state.summary.urgency || "" } : {})) });
+        state.appointmentMode !== "demo" && state.summary && el("share-summary")?.checked ? { share_summary: true, summary_en: state.summary.english.slice(0, 2000), summary_bn: (state.summary.bangla || "").slice(0, 2000), suggested_specialty: state.summary.specialty, urgency: state.summary.urgency || "" } : {})) });
       el("booking-form").hidden = true; el("booking-success").hidden = false;
       const a = data.appointment;
-      el("booking-success").replaceChildren(node("strong", "Requested · Demo only"), node("p", `${dates.format(new Date(a.slot))}, ${times.format(new Date(a.slot))} · Bangladesh time`), node("p", `Reference: ${a.appointment_id}`), node("p", notice), button("View my demo requests", () => { el("booking-dialog").close(); loadMyAppointments(); }));
+      if (data.persisted === false) {
+        el("booking-success").replaceChildren(
+          bi("strong", "Demo request completed", "ডেমো অনুরোধ সম্পন্ন হয়েছে"),
+          node("p", a.doctor_name),
+          node("p", `${dates.format(new Date(a.slot))}, ${times.format(new Date(a.slot))} · Bangladesh time`),
+          bi("p", "Nothing was saved or sent to a doctor. This time is not reserved.", "কিছু সংরক্ষণ করা হয়নি বা ডাক্তারকে পাঠানো হয়নি। এই সময়টি বুক করা হয়নি।"),
+          node("p", notice),
+          button(tx("Done", "শেষ করুন"), () => el("booking-dialog").close()));
+      } else {
+        el("booking-success").replaceChildren(node("strong", "Requested · Demo only"), node("p", `${dates.format(new Date(a.slot))}, ${times.format(new Date(a.slot))} · Bangladesh time`), node("p", `Reference: ${a.appointment_id}`), node("p", notice), button("View my demo requests", () => { el("booking-dialog").close(); loadMyAppointments(); }));
+      }
       el("patient-name").value = ""; el("patient-phone").value = "";
-    } catch (error) { message("booking-error", error.message + " If the connection timed out, check My demo requests before submitting again."); try { await loadSlots(state.selected, state.bookingEpoch); } catch { /* Preserve the original error. */ } }
-    finally { state.bookingBusy = false; el("close-booking").disabled = false; el("request-appointment").disabled = false; el("request-appointment").textContent = "Request demo appointment ↗"; }
+    } catch (error) { message("booking-error", error.message + (state.appointmentMode === "demo" ? " This demo does not save requests; you can try again." : " If the connection timed out, check My demo requests before submitting again.")); try { await loadSlots(state.selected, state.bookingEpoch); } catch { /* Preserve the original error. */ } }
+    finally { state.bookingBusy = false; el("close-booking").disabled = false; el("request-appointment").disabled = false; el("request-appointment").textContent = tx("Send demo appointment ↗", "ডেমো অ্যাপয়েন্টমেন্ট পাঠান ↗"); }
   });
   async function loadMyAppointments() {
     el("my-appointments").hidden = false;

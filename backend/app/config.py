@@ -48,6 +48,8 @@ class Settings:
     hf_api_token: str = ""
     appointments_dataset: str = ""
     appointments_token: str = ""
+    # Default: read-only doctor CSV + demo confirmation, with no request storage.
+    appointments_mode: str = "demo"
 
     @classmethod
     def from_env(cls):
@@ -59,6 +61,7 @@ class Settings:
             hf_api_token=os.getenv("HF_API_TOKEN", ""),
             appointments_dataset=os.getenv("APPOINTMENTS_DATASET_ID", ""),
             appointments_token=os.getenv("APPOINTMENTS_HF_TOKEN", ""),
+            appointments_mode=os.getenv("APPOINTMENTS_MODE", "demo").strip().lower(),
             max_upload_bytes=4 * 1024 * 1024 if os.getenv("MODEL_PROVIDER") == "hf" or os.getenv("VERCEL") else 15 * 1024 * 1024,
             whisper_device="cpu",
             whisper_compute_type="int8",

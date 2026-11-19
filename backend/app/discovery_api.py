@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
 from .errors import ServiceError
 from .services.appointments import DemoAppointments
 from .services.demo_doctors import DemoDoctors
+from .services.demo_booking import DemoBooking
 from .services.places import PlacesService
 from .services.demo_places import DemoPlacesService
 
@@ -68,11 +69,16 @@ def install_discovery(app, settings):
     router = APIRouter(prefix="/api")
     doctors = DemoDoctors(settings.data_dir, settings.model_dir)
     if settings.model_provider == "hf":
-        from .services.hub_appointments import HubAppointments
         doctors.label_provider = app.state.models.labels
+    if settings.appointments_mode == "demo":
+        appointments = DemoBooking(doctors)
+    elif settings.appointments_mode == "csv":
+        appointments = DemoAppointments(settings.data_dir, doctors)
+    elif settings.appointments_mode == "hf_dataset":
+        from .services.hub_appointments import HubAppointments
         appointments = HubAppointments(settings.data_dir, doctors, settings.appointments_dataset, settings.appointments_token)
     else:
-        appointments = DemoAppointments(settings.data_dir, doctors)
+        raise ValueError("APPOINTMENTS_MODE must be demo, csv or hf_dataset.")
     # Real Google results when a key is set; fictional demo hospitals only if asked for and no key.
     if settings.google_places_api_key or not settings.places_demo:
         places = PlacesService(settings.google_places_api_key)
@@ -102,6 +108,7 @@ def install_discovery(app, settings):
         return {"google_maps_browser_key": settings.google_maps_browser_key,
                 "google_maps_map_id": settings.google_maps_map_id,
                 "places_configured": places_mode != "off", "places_mode": places_mode,
+                "appointment_mode": settings.appointments_mode,
                 "demo_catalogue": doctors.health()}
 
     @router.get("/places/nearby")
@@ -137,6 +144,10 @@ def install_discovery(app, settings):
     @router.post("/demo/appointments", status_code=201)
     def create_appointment(payload: AppointmentInput, request: Request, response: Response):
         same_origin(request)
+        response.headers["Cache-Control"] = "no-store"
+        if settings.appointments_mode == "demo":
+            response.status_code = 200
+            return appointments.create(payload.doctor_id, payload.slot, payload.patient_name, payload.phone, "")
         summary = None
         if payload.share_summary and (payload.summary_en or payload.summary_bn):
             specialty = payload.suggested_specialty if payload.suggested_specialty in doctors.labels else ""
@@ -147,15 +158,20 @@ def install_discovery(app, settings):
 
     @router.get("/demo/appointments/my")
     def my_appointments(request: Request, response: Response):
+        response.headers["Cache-Control"] = "no-store"
+        if settings.appointments_mode == "demo":
+            return appointments.mine("")
         return appointments.mine(owner(request, response))
 
     @router.post("/demo/appointments/{appointment_id}/cancel")
     def cancel_appointment(appointment_id: str, request: Request, response: Response):
         same_origin(request)
-        return appointments.cancel(appointment_id, owner(request, response))
+        return appointments.cancel(appointment_id, "" if settings.appointments_mode == "demo" else owner(request, response))
 
     # ---- Partner hospital inbox ----------------------------------------------------------
     def partner(request):
+        if settings.appointments_mode == "demo":
+            raise ServiceError("The partner inbox is disabled: demo requests are not saved or sent.", "demo_inbox_disabled", 503)
         expected = settings.partner_access_code
         if not expected:
             raise ServiceError("The partner inbox isn't set up on this server. Set PARTNER_ACCESS_CODE in .env.", "partner_not_configured", 503)

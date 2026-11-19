@@ -761,3 +761,9 @@ a.bn-tile:active { transform: scale(.98); }
 .bn-inbox-count { margin-top: auto; font-size: 14px; color: var(--muted); }
 .bn-inbox-count b { font-size: 22px; font-weight: 700; color: var(--text); }
 .bn-inbox-count + .bn-partner-link { margin-top: 0; }
+
+/* Demo booking: keep its label and action visually distinct. */
+.discovery-panel .live-appointment-label { color: #B7471D; }
+.appointment-action { background: #B31B34; color: #fff; }
+.appointment-action:hover { background: #94162B; }
+[data-theme="dark"] .discovery-panel .live-appointment-label { color: #F58B58; }
