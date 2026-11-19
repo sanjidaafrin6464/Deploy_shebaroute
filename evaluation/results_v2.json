@@ -1,0 +1,2385 @@
+{
+  "model_dir": "backend/models/speciality_biomedbert_v2 (before retraining)",
+  "test_set": "evaluation/test_set.csv",
+  "examples": 140,
+  "model": {
+    "top1_accuracy": 0.564,
+    "top3_accuracy": 0.714,
+    "macro_f1": 0.574,
+    "per_specialty": {
+      "Cardiology": {
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.462,
+        "support": 10
+      },
+      "Dermatology": {
+        "precision": 0.562,
+        "recall": 0.9,
+        "f1": 0.692,
+        "support": 10
+      },
+      "ENT": {
+        "precision": 0.615,
+        "recall": 0.8,
+        "f1": 0.696,
+        "support": 10
+      },
+      "Emergency Medicine": {
+        "precision": 0.091,
+        "recall": 0.2,
+        "f1": 0.125,
+        "support": 10
+      },
+      "Endocrinology": {
+        "precision": 0.75,
+        "recall": 0.3,
+        "f1": 0.429,
+        "support": 10
+      },
+      "Gastroenterology": {
+        "precision": 0.438,
+        "recall": 0.7,
+        "f1": 0.538,
+        "support": 10
+      },
+      "Mental Health": {
+        "precision": 0.727,
+        "recall": 0.8,
+        "f1": 0.762,
+        "support": 10
+      },
+      "Neurology": {
+        "precision": 0.6,
+        "recall": 0.3,
+        "f1": 0.4,
+        "support": 10
+      },
+      "Oncology": {
+        "precision": 0.833,
+        "recall": 0.5,
+        "f1": 0.625,
+        "support": 10
+      },
+      "Ophthalmology": {
+        "precision": 0.636,
+        "recall": 0.7,
+        "f1": 0.667,
+        "support": 10
+      },
+      "Orthopedics": {
+        "precision": 0.667,
+        "recall": 0.4,
+        "f1": 0.5,
+        "support": 10
+      },
+      "Pulmonology": {
+        "precision": 0.889,
+        "recall": 0.8,
+        "f1": 0.842,
+        "support": 10
+      },
+      "Rheumatology": {
+        "precision": 0.833,
+        "recall": 0.5,
+        "f1": 0.625,
+        "support": 10
+      },
+      "Urology": {
+        "precision": 0.636,
+        "recall": 0.7,
+        "f1": 0.667,
+        "support": 10
+      }
+    }
+  },
+  "app_with_rules": {
+    "first_shown_accuracy": 0.593,
+    "any_shown_accuracy": 0.629,
+    "macro_f1": 0.592,
+    "per_specialty": {
+      "Cardiology": {
+        "precision": 0.714,
+        "recall": 0.5,
+        "f1": 0.588,
+        "support": 10
+      },
+      "Dermatology": {
+        "precision": 0.6,
+        "recall": 0.9,
+        "f1": 0.72,
+        "support": 10
+      },
+      "ENT": {
+        "precision": 0.615,
+        "recall": 0.8,
+        "f1": 0.696,
+        "support": 10
+      },
+      "Emergency Medicine": {
+        "precision": 0.143,
+        "recall": 0.2,
+        "f1": 0.167,
+        "support": 10
+      },
+      "Endocrinology": {
+        "precision": 0.75,
+        "recall": 0.3,
+        "f1": 0.429,
+        "support": 10
+      },
+      "Gastroenterology": {
+        "precision": 0.467,
+        "recall": 0.7,
+        "f1": 0.56,
+        "support": 10
+      },
+      "Mental Health": {
+        "precision": 0.727,
+        "recall": 0.8,
+        "f1": 0.762,
+        "support": 10
+      },
+      "Neurology": {
+        "precision": 0.6,
+        "recall": 0.3,
+        "f1": 0.4,
+        "support": 10
+      },
+      "Oncology": {
+        "precision": 0.833,
+        "recall": 0.5,
+        "f1": 0.625,
+        "support": 10
+      },
+      "Ophthalmology": {
+        "precision": 0.636,
+        "recall": 0.7,
+        "f1": 0.667,
+        "support": 10
+      },
+      "Orthopedics": {
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.667,
+        "support": 10
+      },
+      "Pulmonology": {
+        "precision": 0.583,
+        "recall": 0.7,
+        "f1": 0.636,
+        "support": 10
+      },
+      "Rheumatology": {
+        "precision": 0.857,
+        "recall": 0.6,
+        "f1": 0.706,
+        "support": 10
+      },
+      "Urology": {
+        "precision": 0.636,
+        "recall": 0.7,
+        "f1": 0.667,
+        "support": 10
+      }
+    }
+  },
+  "rejected_by_english_check": 1,
+  "urgent_alerts": 10,
+  "confusion_matrix": {
+    "Cardiology": {
+      "Emergency Medicine": 6,
+      "Cardiology": 3,
+      "Rheumatology": 1
+    },
+    "Dermatology": {
+      "Dermatology": 9,
+      "Oncology": 1
+    },
+    "ENT": {
+      "ENT": 8,
+      "Emergency Medicine": 1,
+      "Ophthalmology": 1
+    },
+    "Emergency Medicine": {
+      "Emergency Medicine": 2,
+      "Gastroenterology": 1,
+      "ENT": 1,
+      "Dermatology": 2,
+      "Mental Health": 1,
+      "Neurology": 1,
+      "Ophthalmology": 1,
+      "Urology": 1
+    },
+    "Endocrinology": {
+      "Gastroenterology": 2,
+      "Urology": 2,
+      "Endocrinology": 3,
+      "ENT": 1,
+      "Dermatology": 1,
+      "Ophthalmology": 1
+    },
+    "Gastroenterology": {
+      "Gastroenterology": 7,
+      "Urology": 1,
+      "Dermatology": 1,
+      "Pulmonology": 1
+    },
+    "Mental Health": {
+      "Mental Health": 8,
+      "Ophthalmology": 1,
+      "Emergency Medicine": 1
+    },
+    "Neurology": {
+      "Gastroenterology": 1,
+      "Neurology": 3,
+      "Mental Health": 1,
+      "Emergency Medicine": 3,
+      "(rejected)": 1,
+      "Orthopedics": 1
+    },
+    "Oncology": {
+      "Oncology": 5,
+      "Endocrinology": 1,
+      "ENT": 1,
+      "Gastroenterology": 3
+    },
+    "Ophthalmology": {
+      "Ophthalmology": 7,
+      "Dermatology": 2,
+      "ENT": 1
+    },
+    "Orthopedics": {
+      "Orthopedics": 4,
+      "Emergency Medicine": 6
+    },
+    "Pulmonology": {
+      "Pulmonology": 8,
+      "Emergency Medicine": 1,
+      "Mental Health": 1
+    },
+    "Rheumatology": {
+      "Rheumatology": 5,
+      "Dermatology": 1,
+      "Orthopedics": 1,
+      "Neurology": 1,
+      "Gastroenterology": 1,
+      "Emergency Medicine": 1
+    },
+    "Urology": {
+      "Urology": 7,
+      "Emergency Medicine": 1,
+      "ENT": 1,
+      "Gastroenterology": 1
+    }
+  },
+  "examples_detail": [
+    {
+      "text": "I get chest pain when I walk fast and it goes away when I rest",
+      "label": "Cardiology",
+      "model_top3": [
+        "Emergency Medicine",
+        "Cardiology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Cardiology"
+      ],
+      "urgent": "urgent",
+      "correct_model": false,
+      "correct_shown": true
+    },
+    {
+      "text": "My heart beats very fast and irregular even when I am sitting",
+      "label": "Cardiology",
+      "model_top3": [
+        "Cardiology",
+        "Neurology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Cardiology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My blood pressure has been very high for months and I get headaches",
+      "label": "Cardiology",
+      "model_top3": [
+        "Emergency Medicine",
+        "Urology",
+        "Oncology"
+      ],
+      "shown": [
+        "Emergency Medicine"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My legs and ankles are swollen and I get breathless when I lie flat",
+      "label": "Cardiology",
+      "model_top3": [
+        "Rheumatology",
+        "Emergency Medicine",
+        "Oncology"
+      ],
+      "shown": [
+        "Pulmonology",
+        "Rheumatology"
+      ],
+      "urgent": "urgent",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I feel pressure in my chest when I climb the stairs",
+      "label": "Cardiology",
+      "model_top3": [
+        "Cardiology",
+        "Orthopedics",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Cardiology"
+      ],
+      "urgent": "urgent",
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My heart sometimes skips a beat and I feel a fluttering in my chest",
+      "label": "Cardiology",
+      "model_top3": [
+        "Cardiology",
+        "Emergency Medicine",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Cardiology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I had a heart attack two years ago and now I feel chest tightness again",
+      "label": "Cardiology",
+      "model_top3": [
+        "Emergency Medicine",
+        "Pulmonology",
+        "Oncology"
+      ],
+      "shown": [
+        "Cardiology"
+      ],
+      "urgent": "urgent",
+      "correct_model": false,
+      "correct_shown": true
+    },
+    {
+      "text": "My doctor said I have a heart murmur and I get tired easily",
+      "label": "Cardiology",
+      "model_top3": [
+        "Emergency Medicine",
+        "Urology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Emergency Medicine"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I feel dizzy and my pulse is very slow",
+      "label": "Cardiology",
+      "model_top3": [
+        "Emergency Medicine",
+        "Endocrinology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Emergency Medicine"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My cholesterol is high and I have pain in my left arm and jaw",
+      "label": "Cardiology",
+      "model_top3": [
+        "Emergency Medicine",
+        "Rheumatology",
+        "Oncology"
+      ],
+      "shown": [
+        "Emergency Medicine"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I have red itchy patches on my elbows with silver scales",
+      "label": "Dermatology",
+      "model_top3": [
+        "Dermatology",
+        "ENT",
+        "Gastroenterology"
+      ],
+      "shown": [
+        "Dermatology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My face has a lot of pimples and dark spots",
+      "label": "Dermatology",
+      "model_top3": [
+        "Dermatology",
+        "ENT",
+        "Neurology"
+      ],
+      "shown": [
+        "Dermatology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "There is a ring shaped itchy rash on my thigh",
+      "label": "Dermatology",
+      "model_top3": [
+        "Dermatology",
+        "ENT",
+        "Gastroenterology"
+      ],
+      "shown": [
+        "Dermatology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My hair is falling out in round patches",
+      "label": "Dermatology",
+      "model_top3": [
+        "Dermatology",
+        "Neurology",
+        "ENT"
+      ],
+      "shown": [
+        "Dermatology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have white patches on my hands that are spreading",
+      "label": "Dermatology",
+      "model_top3": [
+        "Dermatology",
+        "ENT",
+        "Neurology"
+      ],
+      "shown": [
+        "Dermatology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My skin becomes very dry and cracks in winter",
+      "label": "Dermatology",
+      "model_top3": [
+        "Dermatology",
+        "ENT",
+        "Neurology"
+      ],
+      "shown": [
+        "Dermatology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have small itchy blisters between my fingers",
+      "label": "Dermatology",
+      "model_top3": [
+        "Dermatology",
+        "ENT",
+        "Neurology"
+      ],
+      "shown": [
+        "Dermatology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "A mole on my back has changed colour and grown bigger",
+      "label": "Dermatology",
+      "model_top3": [
+        "Oncology",
+        "Emergency Medicine",
+        "Dermatology"
+      ],
+      "shown": [
+        "Oncology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My scalp is itchy and has a lot of dandruff",
+      "label": "Dermatology",
+      "model_top3": [
+        "Dermatology",
+        "ENT",
+        "Gastroenterology"
+      ],
+      "shown": [
+        "Dermatology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I get raised itchy welts on my skin after eating shrimp",
+      "label": "Dermatology",
+      "model_top3": [
+        "Dermatology",
+        "Gastroenterology",
+        "ENT"
+      ],
+      "shown": [
+        "Dermatology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My ear has been painful and there is fluid coming out",
+      "label": "ENT",
+      "model_top3": [
+        "ENT",
+        "Emergency Medicine",
+        "Urology"
+      ],
+      "shown": [
+        "ENT"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have had a blocked nose and sinus pressure for three weeks",
+      "label": "ENT",
+      "model_top3": [
+        "ENT",
+        "Urology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "ENT"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My throat is sore and my tonsils are swollen",
+      "label": "ENT",
+      "model_top3": [
+        "ENT",
+        "Dermatology",
+        "Gastroenterology"
+      ],
+      "shown": [
+        "ENT"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I hear a buzzing sound in my ears all the time",
+      "label": "ENT",
+      "model_top3": [
+        "ENT",
+        "Dermatology",
+        "Orthopedics"
+      ],
+      "shown": [
+        "ENT"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My voice has been hoarse for a month",
+      "label": "ENT",
+      "model_top3": [
+        "ENT",
+        "Oncology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "ENT"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I keep getting nosebleeds from the right side",
+      "label": "ENT",
+      "model_top3": [
+        "Emergency Medicine",
+        "Pulmonology",
+        "ENT"
+      ],
+      "shown": [
+        "Pulmonology",
+        "ENT"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": true
+    },
+    {
+      "text": "I feel the room spinning when I turn my head",
+      "label": "ENT",
+      "model_top3": [
+        "Ophthalmology",
+        "Cardiology",
+        "Neurology"
+      ],
+      "shown": [
+        "Ophthalmology",
+        "Cardiology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I cannot hear well from my left ear",
+      "label": "ENT",
+      "model_top3": [
+        "ENT",
+        "Orthopedics",
+        "Emergency Medicine"
+      ],
+      "shown": [
+        "ENT"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I snore loudly and my nose is always blocked",
+      "label": "ENT",
+      "model_top3": [
+        "ENT",
+        "Pulmonology",
+        "Urology"
+      ],
+      "shown": [
+        "ENT"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "There is a fish bone stuck in my throat",
+      "label": "ENT",
+      "model_top3": [
+        "ENT",
+        "Ophthalmology",
+        "Neurology"
+      ],
+      "shown": [
+        "ENT"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I was in a road accident and my leg is bleeding heavily",
+      "label": "Emergency Medicine",
+      "model_top3": [
+        "Emergency Medicine",
+        "Orthopedics",
+        "Oncology"
+      ],
+      "shown": [
+        "Emergency Medicine"
+      ],
+      "urgent": "caution",
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My child drank kerosene by mistake",
+      "label": "Emergency Medicine",
+      "model_top3": [
+        "Gastroenterology",
+        "Urology",
+        "Dermatology"
+      ],
+      "shown": [
+        "Gastroenterology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I was bitten by a snake in the paddy field",
+      "label": "Emergency Medicine",
+      "model_top3": [
+        "ENT",
+        "Endocrinology",
+        "Ophthalmology"
+      ],
+      "shown": [
+        "ENT"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My hand was burned badly with boiling water",
+      "label": "Emergency Medicine",
+      "model_top3": [
+        "Dermatology",
+        "Gastroenterology",
+        "ENT"
+      ],
+      "shown": [
+        "Dermatology",
+        "Gastroenterology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My face and lips are swelling after a bee sting and I cannot breathe properly",
+      "label": "Emergency Medicine",
+      "model_top3": [
+        "Dermatology",
+        "ENT",
+        "Gastroenterology"
+      ],
+      "shown": [
+        "Pulmonology",
+        "Dermatology"
+      ],
+      "urgent": "urgent",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My father collapsed and is not responding",
+      "label": "Emergency Medicine",
+      "model_top3": [
+        "Mental Health",
+        "Endocrinology",
+        "Ophthalmology"
+      ],
+      "shown": [
+        "Mental Health"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I cut my arm deeply with a knife and it will not stop bleeding",
+      "label": "Emergency Medicine",
+      "model_top3": [
+        "Emergency Medicine",
+        "Gastroenterology",
+        "Orthopedics"
+      ],
+      "shown": [
+        "Emergency Medicine"
+      ],
+      "urgent": "caution",
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My son fell from the roof and hit his head",
+      "label": "Emergency Medicine",
+      "model_top3": [
+        "Neurology",
+        "Ophthalmology",
+        "Cardiology"
+      ],
+      "shown": [
+        "Neurology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I worked in the sun all day and now I am confused and very hot",
+      "label": "Emergency Medicine",
+      "model_top3": [
+        "Ophthalmology",
+        "Mental Health",
+        "Endocrinology"
+      ],
+      "shown": [
+        "Ophthalmology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My friend took too many sleeping pills",
+      "label": "Emergency Medicine",
+      "model_top3": [
+        "Urology",
+        "Mental Health",
+        "Emergency Medicine"
+      ],
+      "shown": [
+        "Urology",
+        "Mental Health"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My blood sugar is high and I am always thirsty",
+      "label": "Endocrinology",
+      "model_top3": [
+        "Gastroenterology",
+        "Urology",
+        "Endocrinology"
+      ],
+      "shown": [
+        "Gastroenterology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I urinate very often at night and feel very thirsty",
+      "label": "Endocrinology",
+      "model_top3": [
+        "Urology",
+        "Gastroenterology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Urology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I am losing weight even though I eat a lot and my hands shake",
+      "label": "Endocrinology",
+      "model_top3": [
+        "Endocrinology",
+        "Emergency Medicine",
+        "Oncology"
+      ],
+      "shown": [
+        "Endocrinology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I feel cold all the time, I am gaining weight and my skin is dry",
+      "label": "Endocrinology",
+      "model_top3": [
+        "Endocrinology",
+        "Oncology",
+        "Emergency Medicine"
+      ],
+      "shown": [
+        "Endocrinology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "There is a swelling in the front of my neck",
+      "label": "Endocrinology",
+      "model_top3": [
+        "ENT",
+        "Oncology",
+        "Orthopedics"
+      ],
+      "shown": [
+        "ENT"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My diabetes is not controlled even with tablets",
+      "label": "Endocrinology",
+      "model_top3": [
+        "Urology",
+        "Gastroenterology",
+        "Emergency Medicine"
+      ],
+      "shown": [
+        "Urology",
+        "Gastroenterology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My periods are irregular and I have extra hair on my face",
+      "label": "Endocrinology",
+      "model_top3": [
+        "Dermatology",
+        "Neurology",
+        "ENT"
+      ],
+      "shown": [
+        "Dermatology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I feel tired, my weight is increasing and my hair is thinning",
+      "label": "Endocrinology",
+      "model_top3": [
+        "Endocrinology",
+        "Oncology",
+        "Mental Health"
+      ],
+      "shown": [
+        "Endocrinology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My sugar level drops and I get shaky and sweaty",
+      "label": "Endocrinology",
+      "model_top3": [
+        "Gastroenterology",
+        "Urology",
+        "Emergency Medicine"
+      ],
+      "shown": [
+        "Gastroenterology",
+        "Urology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My eyes are bulging and my heart is racing",
+      "label": "Endocrinology",
+      "model_top3": [
+        "Ophthalmology",
+        "Neurology",
+        "Cardiology"
+      ],
+      "shown": [
+        "Ophthalmology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I have burning pain in my upper stomach after eating",
+      "label": "Gastroenterology",
+      "model_top3": [
+        "Gastroenterology",
+        "Urology",
+        "Rheumatology"
+      ],
+      "shown": [
+        "Gastroenterology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have had loose motions for five days",
+      "label": "Gastroenterology",
+      "model_top3": [
+        "Urology",
+        "Emergency Medicine",
+        "Gastroenterology"
+      ],
+      "shown": [
+        "Urology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My eyes and skin have turned yellow",
+      "label": "Gastroenterology",
+      "model_top3": [
+        "Dermatology",
+        "Neurology",
+        "ENT"
+      ],
+      "shown": [
+        "Dermatology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I feel bloated and have gas after every meal",
+      "label": "Gastroenterology",
+      "model_top3": [
+        "Gastroenterology",
+        "Urology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Gastroenterology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have not passed stool properly for a week",
+      "label": "Gastroenterology",
+      "model_top3": [
+        "Gastroenterology",
+        "Urology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Gastroenterology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "There is blood when I pass stool",
+      "label": "Gastroenterology",
+      "model_top3": [
+        "Gastroenterology",
+        "Urology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Gastroenterology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have pain on the right side of my belly after eating oily food",
+      "label": "Gastroenterology",
+      "model_top3": [
+        "Gastroenterology",
+        "Emergency Medicine",
+        "ENT"
+      ],
+      "shown": [
+        "Gastroenterology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I feel acid coming up into my throat at night",
+      "label": "Gastroenterology",
+      "model_top3": [
+        "Pulmonology",
+        "ENT",
+        "Emergency Medicine"
+      ],
+      "shown": [
+        "Pulmonology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I feel sick and vomit after meals",
+      "label": "Gastroenterology",
+      "model_top3": [
+        "Gastroenterology",
+        "Urology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Gastroenterology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have stomach cramps and diarrhea after eating street food",
+      "label": "Gastroenterology",
+      "model_top3": [
+        "Gastroenterology",
+        "Dermatology",
+        "Urology"
+      ],
+      "shown": [
+        "Gastroenterology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I feel hopeless and I have lost interest in everything",
+      "label": "Mental Health",
+      "model_top3": [
+        "Mental Health",
+        "Cardiology",
+        "Endocrinology"
+      ],
+      "shown": [
+        "Mental Health"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I worry all the time and cannot control my thoughts",
+      "label": "Mental Health",
+      "model_top3": [
+        "Mental Health",
+        "Cardiology",
+        "Ophthalmology"
+      ],
+      "shown": [
+        "Mental Health"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have sudden attacks where my heart races and I feel I am dying",
+      "label": "Mental Health",
+      "model_top3": [
+        "Mental Health",
+        "Cardiology",
+        "Emergency Medicine"
+      ],
+      "shown": [
+        "Mental Health"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I cannot sleep at night and I keep crying",
+      "label": "Mental Health",
+      "model_top3": [
+        "Mental Health",
+        "Ophthalmology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Mental Health"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I hear voices that other people cannot hear",
+      "label": "Mental Health",
+      "model_top3": [
+        "Ophthalmology",
+        "ENT",
+        "Mental Health"
+      ],
+      "shown": [
+        "Ophthalmology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I wash my hands again and again and cannot stop",
+      "label": "Mental Health",
+      "model_top3": [
+        "Emergency Medicine",
+        "Urology",
+        "Gastroenterology"
+      ],
+      "shown": [
+        "Emergency Medicine"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I have nightmares about the accident and feel scared all the time",
+      "label": "Mental Health",
+      "model_top3": [
+        "Mental Health",
+        "Cardiology",
+        "Endocrinology"
+      ],
+      "shown": [
+        "Mental Health"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I feel very low since my mother died",
+      "label": "Mental Health",
+      "model_top3": [
+        "Mental Health",
+        "Endocrinology",
+        "Cardiology"
+      ],
+      "shown": [
+        "Mental Health"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I am very stressed about exams and cannot concentrate",
+      "label": "Mental Health",
+      "model_top3": [
+        "Mental Health",
+        "Cardiology",
+        "Ophthalmology"
+      ],
+      "shown": [
+        "Mental Health"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My mood changes from very happy to very sad",
+      "label": "Mental Health",
+      "model_top3": [
+        "Mental Health",
+        "Cardiology",
+        "Endocrinology"
+      ],
+      "shown": [
+        "Mental Health"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have severe headaches on one side with vomiting and light sensitivity",
+      "label": "Neurology",
+      "model_top3": [
+        "Gastroenterology",
+        "Emergency Medicine",
+        "Urology"
+      ],
+      "shown": [
+        "Gastroenterology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My hands tremble when I try to hold a cup",
+      "label": "Neurology",
+      "model_top3": [
+        "Neurology",
+        "Ophthalmology",
+        "Orthopedics"
+      ],
+      "shown": [
+        "Neurology",
+        "Ophthalmology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have numbness and tingling in my feet",
+      "label": "Neurology",
+      "model_top3": [
+        "Neurology",
+        "Dermatology",
+        "Rheumatology"
+      ],
+      "shown": [
+        "Neurology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I forget things often and get lost in familiar places",
+      "label": "Neurology",
+      "model_top3": [
+        "Mental Health",
+        "Cardiology",
+        "Ophthalmology"
+      ],
+      "shown": [
+        "Mental Health"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My grandfather walks slowly and his hands shake at rest",
+      "label": "Neurology",
+      "model_top3": [
+        "Emergency Medicine",
+        "Neurology",
+        "Endocrinology"
+      ],
+      "shown": [
+        "Emergency Medicine"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I had a fit and lost consciousness for a few minutes",
+      "label": "Neurology",
+      "model_top3": [
+        "Emergency Medicine",
+        "Urology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Emergency Medicine"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I have weakness in my right arm and leg",
+      "label": "Neurology",
+      "model_top3": [
+        "Emergency Medicine",
+        "Rheumatology",
+        "Orthopedics"
+      ],
+      "shown": [
+        "Rheumatology"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I get sudden electric shock like pain in my face",
+      "label": "Neurology",
+      "rejected": "The text could not be verified as English. Review the translation or describe your symptoms in a full English sentence."
+    },
+    {
+      "text": "My eyelids droop and my muscles get weak by evening",
+      "label": "Neurology",
+      "model_top3": [
+        "Neurology",
+        "ENT",
+        "Rheumatology"
+      ],
+      "shown": [
+        "Neurology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I feel dizzy and lose balance while walking",
+      "label": "Neurology",
+      "model_top3": [
+        "Orthopedics",
+        "Emergency Medicine",
+        "Cardiology"
+      ],
+      "shown": [
+        "Orthopedics"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I found a hard painless lump in my breast",
+      "label": "Oncology",
+      "model_top3": [
+        "Oncology",
+        "ENT",
+        "Emergency Medicine"
+      ],
+      "shown": [
+        "Oncology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have lost a lot of weight without trying and feel weak",
+      "label": "Oncology",
+      "model_top3": [
+        "Endocrinology",
+        "Mental Health",
+        "Oncology"
+      ],
+      "shown": [
+        "Endocrinology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I have a sore in my mouth that has not healed for two months",
+      "label": "Oncology",
+      "model_top3": [
+        "ENT",
+        "Oncology",
+        "Gastroenterology"
+      ],
+      "shown": [
+        "ENT"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "There are swollen lumps in my neck and I have night sweats",
+      "label": "Oncology",
+      "model_top3": [
+        "Oncology",
+        "ENT",
+        "Rheumatology"
+      ],
+      "shown": [
+        "Oncology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have been coughing blood and losing weight",
+      "label": "Oncology",
+      "model_top3": [
+        "Gastroenterology",
+        "Urology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Pulmonology",
+        "Gastroenterology"
+      ],
+      "urgent": "urgent",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My biopsy report says there is a tumour",
+      "label": "Oncology",
+      "model_top3": [
+        "Gastroenterology",
+        "Dermatology",
+        "Emergency Medicine"
+      ],
+      "shown": [
+        "Gastroenterology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I have bleeding between periods after menopause",
+      "label": "Oncology",
+      "model_top3": [
+        "Oncology",
+        "Endocrinology",
+        "Rheumatology"
+      ],
+      "shown": [
+        "Oncology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have difficulty swallowing and lost weight in the last months",
+      "label": "Oncology",
+      "model_top3": [
+        "Oncology",
+        "Emergency Medicine",
+        "Endocrinology"
+      ],
+      "shown": [
+        "Oncology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I was treated for cancer last year and want a follow up",
+      "label": "Oncology",
+      "model_top3": [
+        "Oncology",
+        "Emergency Medicine",
+        "Endocrinology"
+      ],
+      "shown": [
+        "Oncology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My stool has changed and I have lost weight and appetite",
+      "label": "Oncology",
+      "model_top3": [
+        "Gastroenterology",
+        "Urology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Gastroenterology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My vision is blurry when I read",
+      "label": "Ophthalmology",
+      "model_top3": [
+        "Ophthalmology",
+        "ENT",
+        "Neurology"
+      ],
+      "shown": [
+        "Ophthalmology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My eye is red and has sticky discharge",
+      "label": "Ophthalmology",
+      "model_top3": [
+        "Dermatology",
+        "ENT",
+        "Gastroenterology"
+      ],
+      "shown": [
+        "Dermatology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I see flashes of light and floating spots",
+      "label": "Ophthalmology",
+      "model_top3": [
+        "Ophthalmology",
+        "ENT",
+        "Neurology"
+      ],
+      "shown": [
+        "Ophthalmology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My grandmother's vision is cloudy and she cannot see at night",
+      "label": "Ophthalmology",
+      "model_top3": [
+        "Ophthalmology",
+        "ENT",
+        "Neurology"
+      ],
+      "shown": [
+        "Ophthalmology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My eyes are dry and burning when I use the computer",
+      "label": "Ophthalmology",
+      "model_top3": [
+        "Dermatology",
+        "ENT",
+        "Ophthalmology"
+      ],
+      "shown": [
+        "Dermatology",
+        "ENT"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "Something went into my eye and it is painful",
+      "label": "Ophthalmology",
+      "model_top3": [
+        "Ophthalmology",
+        "Cardiology",
+        "Mental Health"
+      ],
+      "shown": [
+        "Ophthalmology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I cannot see distant objects clearly",
+      "label": "Ophthalmology",
+      "model_top3": [
+        "Ophthalmology",
+        "ENT",
+        "Mental Health"
+      ],
+      "shown": [
+        "Ophthalmology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My eyelid is swollen with a small painful bump",
+      "label": "Ophthalmology",
+      "model_top3": [
+        "ENT",
+        "Orthopedics",
+        "Dermatology"
+      ],
+      "shown": [
+        "ENT"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My child's eyes do not look in the same direction",
+      "label": "Ophthalmology",
+      "model_top3": [
+        "Ophthalmology",
+        "ENT",
+        "Neurology"
+      ],
+      "shown": [
+        "Ophthalmology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I suddenly lost vision in one eye",
+      "label": "Ophthalmology",
+      "model_top3": [
+        "Ophthalmology",
+        "ENT",
+        "Neurology"
+      ],
+      "shown": [
+        "Ophthalmology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My knee hurts when I climb stairs",
+      "label": "Orthopedics",
+      "model_top3": [
+        "Orthopedics",
+        "Cardiology",
+        "Emergency Medicine"
+      ],
+      "shown": [
+        "Orthopedics"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I twisted my ankle while playing football and it is swollen",
+      "label": "Orthopedics",
+      "model_top3": [
+        "Emergency Medicine",
+        "Orthopedics",
+        "Urology"
+      ],
+      "shown": [
+        "Orthopedics"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": true
+    },
+    {
+      "text": "I have pain in my lower back after lifting heavy things",
+      "label": "Orthopedics",
+      "model_top3": [
+        "Emergency Medicine",
+        "Oncology",
+        "Urology"
+      ],
+      "shown": [
+        "Emergency Medicine"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My shoulder hurts and I cannot raise my arm",
+      "label": "Orthopedics",
+      "model_top3": [
+        "Orthopedics",
+        "Emergency Medicine",
+        "Cardiology"
+      ],
+      "shown": [
+        "Orthopedics"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I fell and now my wrist is painful and deformed",
+      "label": "Orthopedics",
+      "model_top3": [
+        "Emergency Medicine",
+        "Orthopedics",
+        "Rheumatology"
+      ],
+      "shown": [
+        "Orthopedics",
+        "Rheumatology"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": true
+    },
+    {
+      "text": "I have neck pain and stiffness from working at the computer",
+      "label": "Orthopedics",
+      "model_top3": [
+        "Emergency Medicine",
+        "Rheumatology",
+        "Oncology"
+      ],
+      "shown": [
+        "Emergency Medicine"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My heel hurts in the morning when I first step",
+      "label": "Orthopedics",
+      "model_top3": [
+        "Emergency Medicine",
+        "Orthopedics",
+        "Cardiology"
+      ],
+      "shown": [
+        "Emergency Medicine"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I have pain in my hip when I walk",
+      "label": "Orthopedics",
+      "model_top3": [
+        "Orthopedics",
+        "Emergency Medicine",
+        "Rheumatology"
+      ],
+      "shown": [
+        "Orthopedics"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My finger is stuck in a bent position",
+      "label": "Orthopedics",
+      "model_top3": [
+        "Orthopedics",
+        "Rheumatology",
+        "Neurology"
+      ],
+      "shown": [
+        "Orthopedics"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have pain in my back that goes down my leg",
+      "label": "Orthopedics",
+      "model_top3": [
+        "Emergency Medicine",
+        "Oncology",
+        "Urology"
+      ],
+      "shown": [
+        "Emergency Medicine"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I cough a lot and wheeze at night",
+      "label": "Pulmonology",
+      "model_top3": [
+        "Pulmonology",
+        "Gastroenterology",
+        "Urology"
+      ],
+      "shown": [
+        "Pulmonology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have had a cough with phlegm for three weeks and fever in the evening",
+      "label": "Pulmonology",
+      "model_top3": [
+        "Pulmonology",
+        "Urology",
+        "ENT"
+      ],
+      "shown": [
+        "Pulmonology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I get breathless when I walk a little distance",
+      "label": "Pulmonology",
+      "model_top3": [
+        "Pulmonology",
+        "Emergency Medicine",
+        "Urology"
+      ],
+      "shown": [
+        "Pulmonology"
+      ],
+      "urgent": "urgent",
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I smoke and have a cough every morning",
+      "label": "Pulmonology",
+      "model_top3": [
+        "Pulmonology",
+        "Urology",
+        "Gastroenterology"
+      ],
+      "shown": [
+        "Pulmonology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My asthma is getting worse and my inhaler is not helping",
+      "label": "Pulmonology",
+      "model_top3": [
+        "Pulmonology",
+        "Emergency Medicine",
+        "Urology"
+      ],
+      "shown": [
+        "Pulmonology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have pain in my chest when I take a deep breath and fever",
+      "label": "Pulmonology",
+      "model_top3": [
+        "Emergency Medicine",
+        "Pulmonology",
+        "Urology"
+      ],
+      "shown": [
+        "Cardiology",
+        "Pulmonology"
+      ],
+      "urgent": "urgent",
+      "correct_model": false,
+      "correct_shown": true
+    },
+    {
+      "text": "I have a dry cough that does not go away",
+      "label": "Pulmonology",
+      "model_top3": [
+        "Pulmonology",
+        "Urology",
+        "Emergency Medicine"
+      ],
+      "shown": [
+        "Pulmonology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I feel short of breath and tired since I had covid",
+      "label": "Pulmonology",
+      "model_top3": [
+        "Pulmonology",
+        "Emergency Medicine",
+        "Mental Health"
+      ],
+      "shown": [
+        "Pulmonology"
+      ],
+      "urgent": "urgent",
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I stop breathing in my sleep and feel sleepy all day",
+      "label": "Pulmonology",
+      "model_top3": [
+        "Mental Health",
+        "Cardiology",
+        "Ophthalmology"
+      ],
+      "shown": [
+        "Mental Health"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My chest feels tight and I wheeze when there is dust",
+      "label": "Pulmonology",
+      "model_top3": [
+        "Pulmonology",
+        "Emergency Medicine",
+        "ENT"
+      ],
+      "shown": [
+        "Cardiology",
+        "Pulmonology"
+      ],
+      "urgent": "urgent",
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My joints are swollen and stiff in the morning",
+      "label": "Rheumatology",
+      "model_top3": [
+        "Rheumatology",
+        "Orthopedics",
+        "Gastroenterology"
+      ],
+      "shown": [
+        "Rheumatology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My finger joints are painful and swollen on both hands",
+      "label": "Rheumatology",
+      "model_top3": [
+        "Rheumatology",
+        "Orthopedics",
+        "Gastroenterology"
+      ],
+      "shown": [
+        "Rheumatology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My big toe became suddenly red, hot and very painful",
+      "label": "Rheumatology",
+      "model_top3": [
+        "Rheumatology",
+        "Emergency Medicine",
+        "ENT"
+      ],
+      "shown": [
+        "Rheumatology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have joint pain and a rash on my face that gets worse in the sun",
+      "label": "Rheumatology",
+      "model_top3": [
+        "Dermatology",
+        "ENT",
+        "Rheumatology"
+      ],
+      "shown": [
+        "Dermatology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "My lower back is stiff in the morning and gets better with movement",
+      "label": "Rheumatology",
+      "model_top3": [
+        "Orthopedics",
+        "Emergency Medicine",
+        "Urology"
+      ],
+      "shown": [
+        "Orthopedics"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I have pain in many joints and feel tired all the time",
+      "label": "Rheumatology",
+      "model_top3": [
+        "Rheumatology",
+        "Emergency Medicine",
+        "Oncology"
+      ],
+      "shown": [
+        "Rheumatology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My fingers turn white and blue in cold weather",
+      "label": "Rheumatology",
+      "model_top3": [
+        "Neurology",
+        "Dermatology",
+        "Ophthalmology"
+      ],
+      "shown": [
+        "Neurology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I have dry eyes, dry mouth and joint pain",
+      "label": "Rheumatology",
+      "model_top3": [
+        "Gastroenterology",
+        "Rheumatology",
+        "ENT"
+      ],
+      "shown": [
+        "Gastroenterology",
+        "Rheumatology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": true
+    },
+    {
+      "text": "My knees are swollen and painful for months",
+      "label": "Rheumatology",
+      "model_top3": [
+        "Rheumatology",
+        "Orthopedics",
+        "Emergency Medicine"
+      ],
+      "shown": [
+        "Rheumatology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I ache all over my body and have tender points",
+      "label": "Rheumatology",
+      "model_top3": [
+        "Emergency Medicine",
+        "Rheumatology",
+        "Gastroenterology"
+      ],
+      "shown": [
+        "Rheumatology"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": true
+    },
+    {
+      "text": "I have burning when I urinate",
+      "label": "Urology",
+      "model_top3": [
+        "Urology",
+        "Gastroenterology",
+        "Emergency Medicine"
+      ],
+      "shown": [
+        "Urology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have severe pain in my side that goes to my groin",
+      "label": "Urology",
+      "model_top3": [
+        "Emergency Medicine",
+        "Oncology",
+        "Urology"
+      ],
+      "shown": [
+        "Emergency Medicine"
+      ],
+      "urgent": "caution",
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I see blood in my urine",
+      "label": "Urology",
+      "model_top3": [
+        "Urology",
+        "Gastroenterology",
+        "ENT"
+      ],
+      "shown": [
+        "Urology",
+        "Gastroenterology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have to urinate many times and the flow is weak",
+      "label": "Urology",
+      "model_top3": [
+        "Urology",
+        "Gastroenterology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Urology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I cannot control my urine when I cough",
+      "label": "Urology",
+      "model_top3": [
+        "Urology",
+        "Pulmonology",
+        "Gastroenterology"
+      ],
+      "shown": [
+        "Urology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My testicle is swollen and painful",
+      "label": "Urology",
+      "model_top3": [
+        "ENT",
+        "Emergency Medicine",
+        "Urology"
+      ],
+      "shown": [
+        "ENT"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": false
+    },
+    {
+      "text": "I feel pain in my lower belly and urinate often",
+      "label": "Urology",
+      "model_top3": [
+        "Urology",
+        "Emergency Medicine",
+        "Oncology"
+      ],
+      "shown": [
+        "Urology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "My urine stream is slow and I wake up many times at night to urinate",
+      "label": "Urology",
+      "model_top3": [
+        "Urology",
+        "Gastroenterology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Urology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    },
+    {
+      "text": "I have kidney stones and pain again",
+      "label": "Urology",
+      "model_top3": [
+        "Gastroenterology",
+        "Urology",
+        "Emergency Medicine"
+      ],
+      "shown": [
+        "Gastroenterology",
+        "Urology"
+      ],
+      "urgent": null,
+      "correct_model": false,
+      "correct_shown": true
+    },
+    {
+      "text": "I cannot pass urine at all since morning",
+      "label": "Urology",
+      "model_top3": [
+        "Urology",
+        "Gastroenterology",
+        "Pulmonology"
+      ],
+      "shown": [
+        "Urology"
+      ],
+      "urgent": null,
+      "correct_model": true,
+      "correct_shown": true
+    }
+  ]
+}

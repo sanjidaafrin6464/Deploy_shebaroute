@@ -1,0 +1,24 @@
+{
+  "is_demo": true,
+  "doctor_count": 70,
+  "specialty_count": 14,
+  "id2label": {
+    "0": "Cardiology",
+    "1": "Dermatology",
+    "2": "ENT",
+    "3": "Emergency Medicine",
+    "4": "Endocrinology",
+    "5": "Gastroenterology",
+    "6": "Mental Health",
+    "7": "Neurology",
+    "8": "Oncology",
+    "9": "Ophthalmology",
+    "10": "Orthopedics",
+    "11": "Pulmonology",
+    "12": "Rheumatology",
+    "13": "Urology"
+  },
+  "label_source": "trained_model_config",
+  "config_sha256": "97b32f8d15de3cf9fbd64f3aa0dac209f3a3ff4cbfbba402eef6c25fe5bd879b",
+  "notice": "All doctors, qualifications, affiliations, street addresses and stored coordinates are fictional. No real appointments."
+}

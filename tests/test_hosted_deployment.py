@@ -1,0 +1,128 @@
+"""Hosting boundary/CSV concurrency tests, not ML quality tests or production fallbacks."""
+import csv
+import importlib.util
+import tempfile
+import threading
+import unittest
+from dataclasses import replace
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+from backend.app.config import ROOT, Settings
+from backend.app.errors import ServiceError
+from backend.app.main import create_app
+from backend.app.services.remote_models import RemoteModels
+from backend.app.services.hub_appointments import HubAppointments
+from backend.app.services.appointments import FIELDS
+
+
+class HostedTests(unittest.TestCase):
+    def test_vercel_entry_has_no_ml_dependency(self):
+        requirements = (ROOT / "requirements.txt").read_text()
+        names = [line.split("=")[0].split(">")[0] for line in requirements.splitlines() if line and not line.startswith("#")]
+        self.assertNotIn("torch", names)
+        self.assertNotIn("transformers", names)
+        with patch.dict("os.environ", {"MODEL_PROVIDER": "hf"}):
+            self.assertEqual(Settings.from_env().max_upload_bytes, 4 * 1024 * 1024)
+
+    def test_remote_errors_preserve_status_without_fabricating_predictions(self):
+        remote = RemoteModels(Settings.from_env())
+        remote.client = SimpleNamespace(submit=lambda *a, **k: SimpleNamespace(result=lambda **kw:
+            {"error": {"code": "gpu_quota", "message": "quota exhausted"}, "status_code": 429}))
+        with self.assertRaises(ServiceError) as caught:
+            remote.call("/predict", "A symptom sentence.")
+        self.assertEqual(caught.exception.status, 429)
+
+    def test_hosted_voice_submission_poll_and_cleanup(self):
+        # Transport fixtures only: no recognizer or specialty prediction is simulated.
+        settings = replace(Settings.from_env(), model_provider="hf", load_models=False)
+        app = create_app(settings)
+        seen = []
+        def start(self, path):
+            self.get("speech")
+            seen.append(path)
+            if not Path(path).is_file():
+                raise AssertionError("Missing temporary audio")
+            return {"job_id": "a" * 48, "status": "queued"}
+        with patch.object(RemoteModels, "load"), patch.object(RemoteModels, "get", return_value=None), \
+             patch.object(RemoteModels, "start_speech_job", start), \
+             patch.object(RemoteModels, "speech_job", return_value={"status": "running"}):
+            with TestClient(app) as client:
+                response = client.post("/api/transcribe", files={"file": ("voice.webm", b"transport fixture", "audio/webm")})
+                self.assertEqual(response.status_code, 202)
+                self.assertFalse(Path(seen[0]).exists())
+                response = client.get("/api/inference-jobs/" + "a" * 48)
+                self.assertEqual(response.status_code, 202)
+                self.assertEqual(response.json()["status"], "running")
+
+    def test_booking_storage_fails_closed_without_credentials(self):
+        store = HubAppointments(ROOT / "backend/data", None, "", "")
+        with self.assertRaises(ServiceError) as caught:
+            store._read()
+        self.assertEqual(caught.exception.status, 503)
+
+    def test_private_storage_and_parent_commit_conflicts(self):
+        from huggingface_hub.errors import HfHubHTTPError
+        from requests import Response
+        class RepositoryFixture:
+            sha = "snapshot-one"
+            private = True
+            def repo_info(self, *args, **kwargs):
+                return SimpleNamespace(sha=self.sha, private=self.private)
+            def create_commit(self, **kwargs):
+                if kwargs["parent_commit"] != self.sha:
+                    response = Response()
+                    response.status_code = 412
+                    raise HfHubHTTPError("parent changed", response=response)
+                self.sha = "snapshot-two"
+                return SimpleNamespace(oid=self.sha)
+        repo = RepositoryFixture()
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "appointments.csv"
+            with path.open("w", newline="") as stream:
+                csv.DictWriter(stream, fieldnames=FIELDS).writeheader()
+            first = HubAppointments(Path(temp), None, "fixture/private", "fixture-token")
+            second = HubAppointments(Path(temp), None, "fixture/private", "fixture-token")
+            first.api = second.api = repo
+            with patch("huggingface_hub.hf_hub_download", return_value=str(path)):
+                self.assertEqual(first._read(), [])
+                self.assertEqual(second._read(), [])
+                first._write([])
+                with self.assertRaises(ServiceError) as caught:
+                    second._write([])
+                self.assertEqual(caught.exception.status, 409)
+                repo.private = False
+                with self.assertRaises(ServiceError) as caught:
+                    first._read()
+                self.assertEqual(caught.exception.code, "private_storage_required")
+
+    def test_hf_copy_preserves_current_inference_modules_and_vocabulary(self):
+        for name in ["app/services/classifier.py", "app/services/translation.py", "app/services/speech.py",
+                     "app/text.py", "app/safety.py", "app/explain.py", "data/english_symptom_words.txt"]:
+            self.assertEqual((ROOT / "backend" / name).read_bytes(), (ROOT / "hf-space/backend" / name).read_bytes())
+
+    def test_speech_background_job_copies_and_cleans_audio(self):
+        spec = importlib.util.spec_from_file_location("space_jobs_test", ROOT / "hf-space/jobs.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        copied = []
+        def rejected(path):
+            copied.append(path)
+            self.assertTrue(Path(path).exists())
+            return {"error": {"code": "unclear_audio", "message": "Unclear fixture"}, "status_code": 422}
+        jobs = module.SpeechJobs(rejected)
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "voice.webm"
+            source.write_bytes(b"job transport fixture")
+            handle = jobs.start(source)
+            jobs.pool.shutdown(wait=True)
+            self.assertEqual(jobs.status(handle["job_id"])["status"], "failed")
+            self.assertTrue(copied)
+            self.assertFalse(Path(copied[0]).exists())
+            self.assertEqual(jobs.status("unknown")["status"], "expired")
+
+
+if __name__ == "__main__":
+    unittest.main()

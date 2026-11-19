@@ -1,0 +1,205 @@
+import asyncio
+import contextlib
+import logging
+import tempfile
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI, File, UploadFile, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from starlette.concurrency import run_in_threadpool
+
+from .config import ROOT, Settings
+from .errors import ServiceError
+from .services.registry import ModelRegistry
+from .text import BENGALI, clean_text, english_script_check
+from .discovery_api import install_discovery
+from .translation_review import review_hints
+
+logger = logging.getLogger(__name__)
+ALLOWED_AUDIO = {".wav", ".mp3", ".m4a", ".webm", ".ogg", ".opus", ".flac", ".aac", ".mp4"}
+
+
+class EnglishInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    english_symptoms: StrictStr
+
+    @field_validator("english_symptoms")
+    @classmethod
+    def valid_text(cls, value):
+        text = clean_text(value)
+        if not 11 <= len(text) <= 2000:
+            raise ValueError("Use an English symptom description between 11 and 2,000 characters.")
+        english_script_check(text)
+        return text
+
+
+class ReadbackInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    english_text: StrictStr
+
+    @field_validator("english_text")
+    @classmethod
+    def valid_text(cls, value):
+        text = clean_text(value)
+        if not 3 <= len(text) <= 2000:
+            raise ValueError("Use an English description between 3 and 2,000 characters.")
+        english_script_check(text)
+        return text
+
+
+class BanglaInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    bangla_text: StrictStr
+
+    @field_validator("bangla_text")
+    @classmethod
+    def valid_text(cls, value):
+        text = clean_text(value)
+        if not 3 <= len(text) <= 1500:
+            raise ValueError("Use a Bangla symptom description between 3 and 1,500 characters.")
+        if not any(c.isalpha() and BENGALI.match(c) for c in text):
+            raise ValueError("Please type symptoms in Bangla, or choose the English input option.")
+        return text
+
+
+def create_app(settings: Settings | None = None):
+    settings = settings or Settings.from_env()
+    if settings.model_provider == "hf":
+        from .services.remote_models import RemoteModels
+        registry = RemoteModels(settings)
+    else:
+        registry = ModelRegistry(settings)
+
+    @asynccontextmanager
+    async def lifespan(app):
+        # Start once, in the background so health/loading UI remains available.
+        loading = asyncio.create_task(asyncio.to_thread(registry.load))
+        yield
+        if not loading.done():
+            loading.cancel()
+        with contextlib.suppress(asyncio.CancelledError):
+            await loading
+
+    app = FastAPI(title="ShebaRoute specialty guidance", version="1.1.0", lifespan=lifespan)
+    app.state.models = registry
+    install_discovery(app, settings)
+
+    @app.exception_handler(ServiceError)
+    async def service_error(request, error):
+        return JSONResponse({"error": {"code": error.code, "message": error.message}}, status_code=error.status)
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(request, error):
+        message = error.errors()[0].get("msg", "Please check your input.").removeprefix("Value error, ")
+        return JSONResponse({"error": {"code": "invalid_input", "message": message}}, status_code=422)
+
+    @app.exception_handler(Exception)
+    async def unexpected_error(request, error):
+        logger.exception("Unhandled API error", exc_info=error)
+        return JSONResponse({"error": {"code": "inference_failed", "message": "The service could not complete this request. Please try again."}}, status_code=500)
+
+    @app.middleware("http")
+    async def headers_and_limits(request: Request, call_next):
+        length = request.headers.get("content-length")
+        try:
+            too_large = length is not None and int(length) > settings.max_upload_bytes + 65536
+        except ValueError:
+            return JSONResponse({"error": {"code": "invalid_input", "message": "Invalid request size."}}, status_code=400)
+        if too_large:
+            return JSONResponse({"error": {"code": "upload_too_large", "message": f"Recordings must be {settings.max_upload_bytes // (1024 * 1024)} MB or smaller on this deployment."}}, status_code=413)
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Permissions-Policy"] = "microphone=(self), geolocation=(self)"
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"
+        return response
+
+    @app.get("/api/health")
+    def health():
+        result = registry.health()
+        result["discovery"] = {"google_places_configured": bool(settings.google_places_api_key),
+                               "google_maps_configured": bool(settings.google_maps_browser_key),
+                               "demo_doctors": app.state.demo_doctors.health()}
+        return result
+
+    @app.post("/api/predict")
+    async def predict(payload: EnglishInput):
+        return await run_in_threadpool(registry.run, "classifier", "predict", payload.english_symptoms)
+
+    @app.post("/api/translate")
+    async def translate(payload: BanglaInput):
+        text = await run_in_threadpool(registry.run, "text_translation", "translate", payload.bangla_text)
+        return {"english_text": text, "source_language": "bn", "target_language": "en", "requires_review": True,
+                "review_hints": review_hints(payload.bangla_text, text)}
+
+    @app.post("/api/readback")
+    async def readback(payload: ReadbackInput):
+        text = await run_in_threadpool(registry.run, "text_translation", "to_bangla", payload.english_text)
+        return {"bangla_text": text, "source_language": "en", "target_language": "bn"}
+
+    @app.post("/api/transcribe")
+    async def transcribe(file: UploadFile = File(...)):
+        temporary = None
+        try:
+            suffix = Path(file.filename or "").suffix.lower()
+            if suffix not in ALLOWED_AUDIO:
+                raise ServiceError("Unsupported audio format. Use WAV, MP3, M4A, WebM, OGG, FLAC, AAC or Opus.", "unsupported_audio", 415)
+            registry.get("speech")
+            with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as output:
+                temporary = Path(output.name)
+                total = 0
+                while chunk := await file.read(1024 * 1024):
+                    total += len(chunk)
+                    if total > settings.max_upload_bytes:
+                        raise ServiceError(f"Recordings must be {settings.max_upload_bytes // (1024 * 1024)} MB or smaller on this deployment.", "upload_too_large", 413)
+                    output.write(chunk)
+            if total == 0:
+                raise ServiceError("The recording is empty. Record your symptoms first.", "empty_audio")
+            if hasattr(registry, "start_speech_job"):
+                job = await run_in_threadpool(registry.start_speech_job, str(temporary))
+                return JSONResponse(job, status_code=202)
+            text = await run_in_threadpool(registry.run, "speech", "transcribe", str(temporary))
+            return {"english_text": text, "source_language": "bn", "target_language": "en", "requires_review": True,
+                    "review_hints": ["Check that the English matches what you said: symptoms, body location, numbers, duration and negative words such as 'no' or 'not'. Voice translation can make mistakes."],
+                    "next_step": "Review, edit and confirm the English before requesting specialty prediction."}
+        finally:
+            await file.close()
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
+
+    @app.get("/api/inference-jobs/{job_id}")
+    async def inference_job(job_id: str):
+        if not hasattr(registry, "speech_job"):
+            raise ServiceError("Recording jobs are used only by the hosted model service.", "job_unavailable", 404)
+        result = await run_in_threadpool(registry.speech_job, job_id)
+        return JSONResponse(result, status_code=202 if result.get("status") in ("queued", "running") else 200)
+
+    frontend = ROOT / "frontend"
+    app.mount("/assets", StaticFiles(directory=frontend), name="assets")
+
+    @app.get("/", include_in_schema=False)
+    def index():
+        return FileResponse(frontend / "index.html")
+
+    @app.get("/symptoms", include_in_schema=False)
+    def symptoms():
+        return FileResponse(frontend / "symptoms.html")
+
+    @app.get("/partner", include_in_schema=False)
+    def partner_page():
+        return FileResponse(frontend / "partner.html")
+
+    @app.get("/privacy", include_in_schema=False)
+    @app.get("/terms", include_in_schema=False)
+    def legal():
+        return FileResponse(frontend / "legal.html")
+
+    return app
+
+
+app = create_app()

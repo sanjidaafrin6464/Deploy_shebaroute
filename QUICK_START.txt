@@ -1,0 +1,13 @@
+SHEBAROUTE - WINDOWS CPU
+
+1. Install Python 3.11 or 3.12 (64-bit).
+2. Put your complete original model export directly in backend/models/speciality_biomedbert/.
+3. Open this care-route folder in VS Code.
+4. In Terminal run: .\setup_windows.bat
+5. After setup finishes run: .\start_windows.bat
+6. Open http://127.0.0.1:8000/symptoms
+
+No Docker, WSL, GPU or Hugging Face access approval is needed.
+First startup downloads public speech/text models; wait for the services to load.
+Preserve your existing trained model, private .env and populated appointment CSV when merging.
+For Google keys, real-model verification and demo-doctor seeding, read CPU_SETUP.md and DISCOVERY_SETUP.md.

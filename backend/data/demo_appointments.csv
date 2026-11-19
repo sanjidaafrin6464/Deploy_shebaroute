@@ -1,0 +1,1 @@
+appointment_id,owner_hash,doctor_id,doctor_name,specialty,slot,patient_name,phone,status,created_at,updated_at,demo_notice,hospital,shared_summary,summary_en,summary_bn,suggested_specialty,urgency

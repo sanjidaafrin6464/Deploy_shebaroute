@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+node_modules/
+hf-space/
+backend/models/
+tests/
+training/
+evaluation/
+**/__pycache__/
+**/*.pyc
+**/*.safetensors
+**/*.bin
+backend/data/demo_appointments.csv

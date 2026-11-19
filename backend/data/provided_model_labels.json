@@ -1,0 +1,19 @@
+{
+  "source": "User-provided id2label, not inspected trained weights. Reseed from the real model config before presenting model-matched doctors.",
+  "id2label": {
+    "0": "Cardiology",
+    "1": "Dermatology",
+    "2": "ENT",
+    "3": "Emergency Medicine",
+    "4": "Endocrinology",
+    "5": "Gastroenterology",
+    "6": "Mental Health",
+    "7": "Neurology",
+    "8": "Oncology",
+    "9": "Ophthalmology",
+    "10": "Orthopedics",
+    "11": "Pulmonology",
+    "12": "Rheumatology",
+    "13": "Urology"
+  }
+}

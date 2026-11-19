@@ -1,0 +1,93 @@
+/* ShebaRoute preferences: language (Bangla / English) and theme (light / dark).
+   Loaded in <head> without defer so the saved choice applies before the first paint.
+   Page text is written in English in the HTML; elements carry their Bangla in data attributes:
+     data-bn="…"            text content
+     data-bn-html="…"       static markup (our own strings only, never user input)
+     data-bn-placeholder / data-bn-aria-label / data-bn-title / data-bn-alt   attributes
+   Other scripts read the language from <html lang> and listen for "shebaroute:lang". */
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* private mode: still works for this visit */ } };
+
+  // Bangla first: this is built for people who are most comfortable in Bangla.
+  const savedLang = read("shebaroute-lang");
+  const lang = savedLang === "en" || savedLang === "bn" ? savedLang : "bn";
+  const savedTheme = read("shebaroute-theme");
+  const theme = savedTheme === "dark" || savedTheme === "light" ? savedTheme
+    : (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  root.lang = lang;
+  root.dataset.theme = theme;
+
+  const ATTRS = ["placeholder", "aria-label", "title", "alt"];
+
+  function translate(scope = document) {
+    const bn = root.lang === "bn";
+    scope.querySelectorAll("[data-bn], [data-bn-html]").forEach(el => {
+      if (el.dataset.bnHtml !== undefined) {
+        if (el.dataset.enHtml === undefined) el.dataset.enHtml = el.innerHTML;
+        el.innerHTML = bn ? el.dataset.bnHtml : el.dataset.enHtml;
+      } else {
+        if (el.dataset.en === undefined) el.dataset.en = el.textContent;
+        el.textContent = bn ? el.dataset.bn : el.dataset.en;
+      }
+    });
+    for (const attr of ATTRS) {
+      const key = "bn" + attr.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
+      const enKey = "en" + key.slice(2);
+      scope.querySelectorAll(`[data-bn-${attr}]`).forEach(el => {
+        if (el.dataset[enKey] === undefined) el.dataset[enKey] = el.getAttribute(attr) || "";
+        el.setAttribute(attr, bn ? el.dataset[key] : el.dataset[enKey]);
+      });
+    }
+  }
+
+  function syncToggles() {
+    document.querySelectorAll("[data-lang-toggle]").forEach(button => {
+      const bn = root.lang === "bn";
+      button.setAttribute("aria-pressed", String(!bn));
+      button.setAttribute("aria-label", bn ? "Switch to English" : "বাংলায় দেখুন");
+      button.querySelector("[data-lang-current]")?.replaceChildren(bn ? "বাং" : "EN");
+      button.querySelector("[data-lang-next]")?.replaceChildren(bn ? "EN" : "বাং");
+    });
+    document.querySelectorAll("[data-theme-toggle]").forEach(button => {
+      const dark = root.dataset.theme === "dark";
+      button.setAttribute("aria-pressed", String(dark));
+      button.setAttribute("aria-label", root.lang === "bn" ? (dark ? "লাইট মোড" : "ডার্ক মোড") : (dark ? "Switch to light mode" : "Switch to dark mode"));
+    });
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = root.dataset.theme === "dark" ? "#041D23" : "#0B3F4B";
+  }
+
+  function setLang(next) {
+    root.lang = next; write("shebaroute-lang", next);
+    translate(); syncToggles();
+    document.dispatchEvent(new CustomEvent("shebaroute:lang", { detail: { lang: next } }));
+  }
+  function setTheme(next) {
+    root.dataset.theme = next; write("shebaroute-theme", next); syncToggles();
+  }
+
+  // Patient-friendly Bangla names for the model's 14 specialties.
+  const specialtyBn = {
+  "Cardiology": "হৃদরোগ বিশেষজ্ঞ", "Dermatology": "চর্মরোগ বিশেষজ্ঞ", "ENT": "নাক-কান-গলা বিশেষজ্ঞ",
+  "Emergency Medicine": "জরুরি বিভাগ", "Endocrinology": "হরমোন ও ডায়াবেটিস বিশেষজ্ঞ", "Gastroenterology": "পেট ও লিভার বিশেষজ্ঞ",
+  "Mental Health": "মানসিক স্বাস্থ্য বিশেষজ্ঞ", "Neurology": "স্নায়ুরোগ বিশেষজ্ঞ", "Oncology": "ক্যান্সার বিশেষজ্ঞ",
+  "Ophthalmology": "চক্ষু বিশেষজ্ঞ", "Orthopedics": "হাড় ও জোড়া বিশেষজ্ঞ", "Pulmonology": "বক্ষব্যাধি বিশেষজ্ঞ",
+  "Rheumatology": "বাতরোগ বিশেষজ্ঞ", "Urology": "কিডনি ও মূত্রনালি বিশেষজ্ঞ",
+};
+
+  window.ShebaRoute = Object.assign(window.ShebaRoute || {}, {
+    specialtyBn,
+    get lang() { return root.lang === "bn" ? "bn" : "en"; },
+    tx: (en, bn) => (root.lang === "bn" && bn ? bn : en),
+    translate, setLang, setTheme,
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    translate(); syncToggles();
+    document.querySelectorAll("[data-lang-toggle]").forEach(b => b.addEventListener("click", () => setLang(root.lang === "bn" ? "en" : "bn")));
+    document.querySelectorAll("[data-theme-toggle]").forEach(b => b.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark")));
+  });
+})();

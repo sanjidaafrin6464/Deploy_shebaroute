@@ -1,0 +1,15 @@
+.git
+.venv
+.claude
+.env
+node_modules
+training
+evaluation
+tests
+**/__pycache__
+*.csv.lock
+backend/models/*_v1
+backend/models/*_v2
+backend/models/*_v3
+backend/models/*_v4
+backend/models/*_v5

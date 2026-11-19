@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Trained ML models
+backend/models/*/
+
+# Model weights
+*.safetensors
+*.pt
+*.pth
+*.bin
+
+# Cache
+.cache/
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+# File locks created at runtime
+*.csv.lock
+node_modules/
+
+# Raw training datasets (not redistributable)
+training/raw/
+
+.vercel/
+public/
