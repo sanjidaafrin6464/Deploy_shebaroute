@@ -8,17 +8,23 @@
       "excludeFiles": "{hf-space/**,backend/models/**,tests/**,training/**,evaluation/**,node_modules/**,.venv/**}"
     }
   },
-  "rewrites": [
-    {"source": "/symptoms", "destination": "/symptoms.html"},
-    {"source": "/partner", "destination": "/partner.html"},
-    {"source": "/privacy", "destination": "/legal.html"},
-    {"source": "/terms", "destination": "/legal.html"}
-  ],
   "headers": [
-    {"source": "/(.*)", "headers": [
-      {"key": "X-Content-Type-Options", "value": "nosniff"},
-      {"key": "Referrer-Policy", "value": "no-referrer"},
-      {"key": "Permissions-Policy", "value": "microphone=(self), geolocation=(self)"}
-    ]}
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "microphone=(self), geolocation=(self)"
+        }
+      ]
+    }
   ]
 }
