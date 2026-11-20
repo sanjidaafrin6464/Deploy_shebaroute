@@ -1,5 +1,5 @@
 import unittest
-from backend.app.safety import recommend, urgent_reasons
+from backend.app.safety import recommend, specialist_view, urgent_reasons
 
 LABELS = ["Cardiology", "Dermatology", "ENT", "Emergency Medicine", "Endocrinology", "Gastroenterology", "Mental Health",
           "Neurology", "Oncology", "Ophthalmology", "Orthopedics", "Pulmonology", "Rheumatology", "Urology"]
@@ -83,6 +83,31 @@ class RecommendTests(unittest.TestCase):
                            ["Critical Care", "General Medicine", "Toxicology"])
         self.assertNotIn("Cardiology", result["recommended_specialties"])
         self.assertTrue(result["urgent"]["is_urgent"])
+
+
+class SpecialistViewTests(unittest.TestCase):
+    """The scores card must agree with the advice: what's suggested comes first, Emergency Medicine is never a row."""
+    SCORES = {"Emergency Medicine": .721, "Urology": .051, "Pulmonology": .037, "Cardiology": .021, "Gastroenterology": .02}
+
+    def test_rule_pick_outside_top_three_is_listed_first(self):
+        view = specialist_view(self.SCORES, ["Cardiology"], ["Cardiology"])
+        rows = view["display_scores"]
+        self.assertEqual([r["specialty"] for r in rows], ["Cardiology", "Urology", "Pulmonology"])
+        self.assertEqual((rows[0]["recommended"], rows[0]["source"]), (True, "rule"))
+        self.assertFalse(rows[1]["recommended"])
+        self.assertAlmostEqual(view["emergency_signal"], .721)
+
+    def test_emergency_medicine_is_never_a_row(self):
+        view = specialist_view(self.SCORES, ["Urology", "Pulmonology"], [])
+        names = [r["specialty"] for r in view["display_scores"]]
+        self.assertNotIn("Emergency Medicine", names)
+        self.assertEqual(names[:2], ["Urology", "Pulmonology"])
+        self.assertTrue(all(r["source"] == "model" for r in view["display_scores"]))
+
+    def test_emergency_only_advice_still_lists_best_specialists(self):
+        view = specialist_view(self.SCORES, ["Emergency Medicine"], [])
+        self.assertEqual([r["specialty"] for r in view["display_scores"]], ["Urology", "Pulmonology", "Cardiology"])
+        self.assertFalse(any(r["recommended"] for r in view["display_scores"]))
 
 
 if __name__ == "__main__":

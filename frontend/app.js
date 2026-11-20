@@ -229,7 +229,7 @@ function renderGuidance(data) {
   const why = data.explanation; const words = Array.isArray(why?.words) ? why.words.filter(w => typeof w.word === "string") : [];
   $("result-why").hidden = !words.length;
   if (words.length) {
-    const lead = say(document.createElement("span"), `Why the model leaned toward ${why.specialty}:`, `${SPECIALTY_BN[why.specialty] || why.specialty} বলার কারণ এই শব্দগুলো:`);
+    const lead = say(document.createElement("span"), `Words that point to ${why.specialty}:`, `${SPECIALTY_BN[why.specialty] || why.specialty} বলার কারণ এই শব্দগুলো:`);
     $("result-why").replaceChildren(lead, ...words.map(w => { const chip = document.createElement("mark"); chip.textContent = w.word; chip.title = tx(`Removing this word lowers the score by ${(w.weight * 100).toFixed(0)} points`, `এই শব্দটি বাদ দিলে স্কোর ${(w.weight * 100).toFixed(0)} পয়েন্ট কমে`); return chip; }));
   }
 }
@@ -238,17 +238,28 @@ function renderResults(data, scroll = true) {
     showError("The server returned an unexpected result. Please try again.", "সার্ভার থেকে অপ্রত্যাশিত ফলাফল এসেছে। আবার চেষ্টা করুন।"); return;
   }
   state.lastResult = data;
-  const cards = data.predictions.map((prediction, index) => {
-    const card = document.createElement("article"); card.className = `result-card${index === 0 ? " first" : ""}`;
+  // Rows that match the advice: recommended specialists first, Emergency Medicine never as a specialist to book.
+  const valid = rows => Array.isArray(rows) && rows.length && rows.every(p => typeof p.specialty === "string" && Number.isFinite(p.score) && p.score >= 0 && p.score <= 1);
+  const rows = valid(data.display_scores) ? data.display_scores : data.predictions.map((p, i) => ({ ...p, recommended: i === 0, source: "model" }));
+  const cards = rows.map(row => {
+    const card = document.createElement("article"); card.className = `result-card${row.recommended ? " first recommended" : ""}`;
     const rank = document.createElement("div"); rank.className = "result-rank";
-    const label = say(document.createElement("span"), index === 0 ? "HIGHEST RANKED" : `ALTERNATIVE 0${index + 1}`, index === 0 ? "সবচেয়ে বেশি মিল" : `বিকল্প ০${index === 1 ? "২" : "৩"}`);
-    const arrow = document.createElement("span"); arrow.textContent = "↗"; rank.append(label, arrow);
-    const title = say(document.createElement("h3"), prediction.specialty, SPECIALTY_BN[prediction.specialty]);
+    const label = say(document.createElement("span"), row.recommended ? "SUGGESTED" : "ALSO POSSIBLE", row.recommended ? "পরামর্শ" : "এটাও হতে পারে");
+    rank.append(label);
+    const title = say(document.createElement("h3"), row.specialty, SPECIALTY_BN[row.specialty]);
     const score = document.createElement("div"); score.className = "result-score";
     const caption = say(document.createElement("span"), "Model score", "মডেল স্কোর");
-    const value = document.createElement("strong"); value.textContent = `${(prediction.score * 100).toFixed(1)}%`; score.append(caption, value);
-    card.append(rank, title, score); return card;
+    const value = document.createElement("strong"); value.textContent = `${(row.score * 100).toFixed(1)}%`; score.append(caption, value);
+    card.append(rank, title, score);
+    if (row.source === "rule") card.append(say(Object.assign(document.createElement("p"), { className: "result-source" }), "Picked by the urgent-symptom check", "জরুরি লক্ষণ যাচাই থেকে বেছে নেওয়া"));
+    return card;
   });
+  if (Number.isFinite(data.emergency_signal)) {
+    const line = document.createElement("div"); line.className = "emergency-signal";
+    const pct = `${(data.emergency_signal * 100).toFixed(1)}%`;
+    line.append(say(document.createElement("span"), "Emergency signal · see the warning above", "জরুরি সংকেত · উপরের সতর্কতা দেখুন"), Object.assign(document.createElement("strong"), { textContent: pct }));
+    cards.push(line);
+  }
   $("result-cards").replaceChildren(...cards);
   $("result-warning").textContent = (data.warnings || []).join(" "); $("result-warning").hidden = !data.warnings?.length;
   renderGuidance(data);

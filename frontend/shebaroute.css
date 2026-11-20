@@ -767,3 +767,20 @@ a.bn-tile:active { transform: scale(.98); }
 .appointment-action { background: #B31B34; color: #fff; }
 .appointment-action:hover { background: #94162B; }
 [data-theme="dark"] .discovery-panel .live-appointment-label { color: #F58B58; }
+
+/* ---------- Result: "Who to see" card readable in both themes ---------- */
+.result-guidance p#result-guidance-text { color: var(--ink); }
+:root[data-theme="dark"] .result-guidance { background: #0A4552; color: #E3F4EF; box-shadow: inset 0 0 0 2px var(--mint); }
+:root[data-theme="dark"] .result-guidance .eyebrow { color: var(--mint); }
+:root[data-theme="dark"] .result-guidance p#result-guidance-text { color: #FFFFFF; }
+:root[data-theme="dark"] .result-guidance small { color: #CDEEE5; }
+:root[data-theme="dark"] .result-why { color: #CDEEE5; border-top-color: rgba(111, 231, 191, .3); }
+:root[data-theme="dark"] .result-why mark { background: var(--mint); color: var(--ink); }
+
+/* ---------- Result: specialist rows that match the advice ---------- */
+.board-scores .result-card.recommended h3 { font-weight: 700; color: var(--accent); }
+.board-scores .result-card.recommended .result-score strong { color: var(--accent); }
+.result-source { grid-column: 1 / -1; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--danger-text); }
+.emergency-signal { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 6px; padding: 10px 14px;
+  border-radius: 14px; background: var(--warn-soft); color: var(--warn-text); font-size: 14px; font-weight: 600; }
+.emergency-signal strong { font-size: 16px; }

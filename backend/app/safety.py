@@ -72,6 +72,28 @@ def urgent_reasons(text: str) -> list[UrgentRule]:
     return matched
 
 
+def specialist_view(scores_by_label: dict, recommended: list[str], rule_specialties: list[str], rows: int = 3) -> dict:
+    """What the result screen shows next to the advice, so the two never disagree.
+
+    scores_by_label: the model's score for every label. Emergency Medicine is not a
+    specialist to book: it is reported once as `emergency_signal`, never as a row.
+    Rows: the recommended specialties first (marked, with where the pick came from),
+    then the next-best specialists by model score.
+    """
+    specialists = sorted(((label, score) for label, score in scores_by_label.items() if label != EMERGENCY_LABEL),
+                         key=lambda item: item[1], reverse=True)
+    picked = [label for label in recommended if label != EMERGENCY_LABEL and label in scores_by_label]
+    display = [{"specialty": label, "score": float(scores_by_label[label]), "recommended": True,
+                "source": "rule" if label in rule_specialties else "model"} for label in picked]
+    for label, score in specialists:
+        if len(display) >= rows:
+            break
+        if label not in picked:
+            display.append({"specialty": label, "score": float(score), "recommended": False, "source": "model"})
+    emergency = scores_by_label.get(EMERGENCY_LABEL)
+    return {"display_scores": display, "emergency_signal": None if emergency is None else float(emergency)}
+
+
 def recommend(text: str, predictions: list[dict], labels) -> dict:
     """Combine the urgent rules with the model's ranked predictions.
 

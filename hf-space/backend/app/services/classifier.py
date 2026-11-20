@@ -3,7 +3,7 @@ from pathlib import Path
 from ..inspect_model import inspect_model
 from ..text import EnglishGuard, clean_text
 from ..errors import ServiceError
-from ..safety import recommend
+from ..safety import EMERGENCY_LABEL, recommend, specialist_view, urgent_reasons
 from ..explain import explain
 
 
@@ -46,16 +46,26 @@ class SpecialtyClassifier:
             inputs = {key: value.to(self.device) for key, value in inputs.items()}
             with self.torch.inference_mode():
                 logits = self.model(**inputs).logits
-                scores, indices = self.torch.softmax(logits.float(), dim=-1)[0].topk(3)
+                probabilities = self.torch.softmax(logits.float(), dim=-1)[0]
+                scores, indices = probabilities.topk(3)
+            # Raw top 3 stays exactly as before (evaluation and metrics read it).
             predictions = [{"rank": rank + 1, "specialty": self.labels[int(index)], "score": float(score)}
                            for rank, (score, index) in enumerate(zip(scores.cpu().tolist(), indices.cpu().tolist()))]
-            top_index = int(indices[0])
-            explanation = {"specialty": predictions[0]["specialty"], "method": "word_removal",
-                           "words": explain(text, lambda variants: self._class_scores(variants, top_index))}
+            advice = recommend(text, predictions, self.labels.values())
+            scores_by_label = {self.labels[i]: float(p) for i, p in enumerate(probabilities.cpu().tolist())}
+            # Explain the specialty the patient is told to see, not a label they are not shown.
+            explained = next((s for s in advice["recommended_specialties"] if s != EMERGENCY_LABEL), predictions[0]["specialty"])
+            explained_index = next(int(i) for i, label in self.labels.items() if label == explained)
+            explanation = {"specialty": explained, "method": "word_removal",
+                           "words": explain(text, lambda variants: self._class_scores(variants, explained_index))}
+            view = specialist_view(scores_by_label, advice["recommended_specialties"],
+                                   [rule.specialty for rule in urgent_reasons(text)])
+            if not any(p["specialty"] == EMERGENCY_LABEL for p in predictions):
+                view["emergency_signal"] = None  # only surfaced when the model ranked it in its top three
             return {"explanation": explanation,"english_symptoms": text, "top_specialty": predictions[0], "second_specialty": predictions[1],
                     "third_specialty": predictions[2], "predictions": predictions, "truncated": full_length > 256,
                     "warnings": ["Only the first 256 tokens were used. Shorten the description and include the most relevant symptoms first."] if full_length > 256 else [],
                     "score_type": "uncalibrated_model_score",
-                    **recommend(text, predictions, self.labels.values())}
+                    **advice, **view}
         finally:
             self.lock.release()
