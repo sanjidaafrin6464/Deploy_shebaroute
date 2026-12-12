@@ -784,3 +784,22 @@ a.bn-tile:active { transform: scale(.98); }
 .emergency-signal { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 6px; padding: 10px 14px;
   border-radius: 14px; background: var(--warn-soft); color: var(--warn-text); font-size: 14px; font-weight: 600; }
 .emergency-signal strong { font-size: 16px; }
+
+/* ---------- Cited care guide (RAG) ---------- */
+.care-guide { background: var(--tile); box-shadow: inset 0 0 0 1.5px var(--line); gap: 10px; }
+.care-guide .eyebrow { color: var(--accent); }
+.care-guide h3 { font-size: 22px; line-height: 1.2; }
+.care-matched { font-size: 14px; color: var(--muted); }
+.care-matched mark { background: var(--mint-soft); color: var(--ink); border-radius: 6px; padding: 0 5px; margin: 0 2px; }
+.care-section { border-radius: var(--radius-sm); padding: 12px 14px; background: var(--wash); }
+.care-section h4 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+.care-section ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.care-section li { font-size: 15px; line-height: 1.45; color: var(--text); }
+.care-section.care-warning { background: var(--warn-soft); }
+.care-section.care-warning h4, .care-section.care-warning li { color: var(--warn-text); }
+.care-cite { font-size: 12px; font-weight: 600; margin-left: 3px; text-decoration: none; vertical-align: super; color: var(--accent); }
+.care-section.care-warning .care-cite { color: var(--warn-text); }
+.care-sources { margin: 0; padding-left: 22px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.care-sources a { color: var(--accent); }
+.care-guide small { color: var(--muted); font-size: 13px; }
+.care-guide .care-loading { color: var(--muted); font-size: 15px; }

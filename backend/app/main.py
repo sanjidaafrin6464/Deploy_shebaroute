@@ -9,6 +9,8 @@ from fastapi import FastAPI, File, UploadFile, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
 from starlette.concurrency import run_in_threadpool
 
@@ -18,6 +20,7 @@ from .services.registry import ModelRegistry
 from .text import BENGALI, clean_text, english_script_check
 from .discovery_api import install_discovery
 from .translation_review import review_hints
+from .care_guide import CareGuide
 
 logger = logging.getLogger(__name__)
 ALLOWED_AUDIO = {".wav", ".mp3", ".m4a", ".webm", ".ogg", ".opus", ".flac", ".aac", ".mp4"}
@@ -49,6 +52,29 @@ class ReadbackInput(BaseModel):
             raise ValueError("Use an English description between 3 and 2,000 characters.")
         english_script_check(text)
         return text
+
+
+class CareGuideInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    english_symptoms: StrictStr
+    specialty: StrictStr | None = None
+    urgency: Literal["urgent", "caution", ""] | None = None
+
+    @field_validator("english_symptoms")
+    @classmethod
+    def valid_text(cls, value):
+        text = clean_text(value)
+        if not 11 <= len(text) <= 2000:
+            raise ValueError("Use an English symptom description between 11 and 2,000 characters.")
+        english_script_check(text)
+        return text
+
+    @field_validator("specialty")
+    @classmethod
+    def specialty_name(cls, value):
+        if value is not None and len(value) > 60:
+            raise ValueError("Invalid specialty.")
+        return value
 
 
 class BanglaInput(BaseModel):
@@ -86,6 +112,7 @@ def create_app(settings: Settings | None = None):
 
     app = FastAPI(title="ShebaRoute specialty guidance", version="1.1.0", lifespan=lifespan)
     app.state.models = registry
+    app.state.care_guide = CareGuide.from_settings(settings)
     install_discovery(app, settings)
 
     @app.exception_handler(ServiceError)
@@ -125,7 +152,13 @@ def create_app(settings: Settings | None = None):
         result["discovery"] = {"google_places_configured": bool(settings.google_places_api_key),
                                "google_maps_configured": bool(settings.google_maps_browser_key),
                                "demo_doctors": app.state.demo_doctors.health()}
+        result["care_guide"] = app.state.care_guide.health()
         return result
+
+    @app.post("/api/care-guide")
+    async def care_guide(payload: CareGuideInput):
+        # Pure retrieval over a small local index: no ML model needed, so it also works on Vercel.
+        return await run_in_threadpool(app.state.care_guide.build, payload.english_symptoms, payload.specialty, payload.urgency)
 
     @app.post("/api/predict")
     async def predict(payload: EnglishInput):

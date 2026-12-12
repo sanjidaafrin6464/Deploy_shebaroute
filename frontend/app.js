@@ -20,7 +20,7 @@ const state = { mode: "voice", busy: false, health: null, request: null, generat
   audio: null, micPending: false, recorder: null, stream: null, timer: null, recordGeneration: 0 };
 
 function showError(en, bn) { if (!en) { $("error").textContent = ""; $("error").hidden = true; return; } say("error", en, bn); $("error").hidden = false; }
-function clearResults() { $("results").hidden = true; $("result-cards").replaceChildren(); $("result-alert").hidden = true; $("result-guidance").hidden = true; document.dispatchEvent(new Event("careroute:prediction-cleared")); }
+function clearResults() { state.careGuide = null; state.careGeneration = (state.careGeneration || 0) + 1; $("care-guide").hidden = true; $("care-guide").replaceChildren(); $("results").hidden = true; $("result-cards").replaceChildren(); $("result-alert").hidden = true; $("result-guidance").hidden = true; document.dispatchEvent(new Event("careroute:prediction-cleared")); }
 function resetReview() { state.readbackGeneration = (state.readbackGeneration || 0) + 1; $("readback").hidden = true; $("readback-text").textContent = ""; $("review-section").hidden = true; $("review-input").value = ""; $("translation-confirmed").checked = false; clearResults(); }
 function serviceReady(name) { return state.health?.models?.[name]?.status === "ready"; }
 function englishText() { return (state.mode === "english" ? $("english-input").value : $("review-input").value).trim(); }
@@ -269,7 +269,74 @@ function renderResults(data, scroll = true) {
   const heard = !$("readback").hidden && !$("readback-yes").disabled ? $("readback-text").textContent : "";
   const summary = { english: englishText(), bangla: heard, specialty: recommended[0], urgency: data.urgent?.level || "" };
   document.dispatchEvent(new CustomEvent("careroute:prediction", { detail: { specialty: recommended[0], recommended, summary } }));
+  loadCareGuide(englishText(), recommended.find(s => s !== "Emergency Medicine") || recommended[0], data.urgent?.level || "");
   $("results").hidden = false; $("results").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+
+// ---- Cited care guide (RAG): guidance retrieved from WHO/NHS sources, every sentence cited ----
+const el = (tag, cls) => { const node = document.createElement(tag); if (cls) node.className = cls; return node; };
+function renderCareGuide() {
+  const box = $("care-guide"); const g = state.careGuide;
+  if (!g) { box.hidden = true; return; }
+  const parts = [say(el("span", "eyebrow"), "Care guide · from trusted sources", "যত্নের নির্দেশিকা · নির্ভরযোগ্য উৎস থেকে")];
+  if (g.loading) {
+    parts.push(say(el("p", "care-loading"), "Finding guidance from WHO and other trusted sources…", "WHO ও অন্যান্য নির্ভরযোগ্য উৎস থেকে পরামর্শ খুঁজছি…"));
+    box.replaceChildren(...parts); box.hidden = false; return;
+  }
+  if (g.status !== "ok") {
+    parts.push(say(el("p", "care-loading"), g.message_en || "No matching guidance found. Please ask your doctor.", g.message_bn));
+    box.replaceChildren(...parts); box.hidden = false; return;
+  }
+  parts.push(say(el("h3"), `What to do next: ${g.topics.map(t => t.title_en).join(" · ")}`, `এরপর কী করবেন: ${g.topics.map(t => t.title_bn).join(" · ")}`));
+  const words = g.retrieval?.matched_words || [];
+  if (words.length) {
+    const line = el("p", "care-matched");
+    line.append(say(el("span"), "Matched because you mentioned:", "যে কথাগুলোর ভিত্তিতে মেলানো হয়েছে:"), ...words.map(w => Object.assign(el("mark"), { textContent: w })));
+    parts.push(line);
+  }
+  for (const section of g.sections) {
+    const block = el("section", `care-section care-${section.key}`);
+    const list = el("ul");
+    for (const item of section.items) {
+      const li = say(el("li"), item.text_en, item.text_bn);
+      for (const n of item.citations) {
+        const cite = Object.assign(el("a", "care-cite"), { href: `#care-src-${n}`, textContent: `[${n}]` });
+        cite.setAttribute("aria-label", tx(`Source ${n}`, `উৎস ${n}`)); li.append(cite);
+      }
+      list.append(li);
+    }
+    block.append(say(el("h4"), section.title_en, section.title_bn), list); parts.push(block);
+  }
+  const sources = el("ol", "care-sources");
+  for (const src of g.sources) {
+    const li = el("li"); li.id = `care-src-${src.n}`;
+    const link = Object.assign(el("a"), { href: src.url, target: "_blank", rel: "noopener noreferrer", textContent: src.title });
+    li.append(link, document.createTextNode(` · ${src.publisher} · ${src.date}`)); sources.append(li);
+  }
+  parts.push(say(el("strong"), "Sources", "উৎস"), sources);
+  parts.push(say(el("small"), g.mode === "llm"
+    ? "Rewritten for you by AI from the sources above. Every sentence was checked against its source; anything unsupported was removed."
+    : "Each sentence comes from the sources above, not from an AI writing freely.",
+    g.mode === "llm" ? "উপরের উৎস থেকে AI আপনার জন্য সহজ করে লিখেছে। প্রতিটি বাক্য উৎসের সাথে মিলিয়ে দেখা হয়েছে; যা মেলেনি তা বাদ দেওয়া হয়েছে।"
+    : "প্রতিটি বাক্য উপরের উৎস থেকে নেওয়া, AI নিজে থেকে লেখেনি।"));
+  parts.push(say(el("small"), g.notice_en, g.notice_bn));
+  box.replaceChildren(...parts); box.hidden = false;
+}
+async function loadCareGuide(text, specialty, urgency) {
+  const generation = state.careGeneration = (state.careGeneration || 0) + 1;
+  state.careGuide = { loading: true }; renderCareGuide();
+  try {
+    const response = await fetch("/api/care-guide", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ english_symptoms: text, specialty, urgency: urgency || "" }), signal: AbortSignal.timeout(30000) });
+    const data = await response.json();
+    if (generation !== state.careGeneration) return;
+    if (!response.ok || !Array.isArray(data.sections)) throw new Error("care guide unavailable");
+    state.careGuide = data;
+  } catch {
+    if (generation !== state.careGeneration) return;
+    state.careGuide = null;
+  }
+  renderCareGuide();
 }
 $("predict-button").addEventListener("click", async () => {
   if (state.mode !== "english" && !$("translation-confirmed").checked) { showError("Confirm what we understood first.", "আগে নিশ্চিত করুন: হ্যাঁ, ঠিক আছে।"); return; }
@@ -302,6 +369,7 @@ syncControls(); checkHealth(); setInterval(() => { if (!document.hidden) checkHe
 // Language toggle: redraw the parts built from data (results, service details).
 document.addEventListener("shebaroute:lang", () => {
   if (state.lastResult && !$("results").hidden) renderResults(state.lastResult, false);
+  if (state.careGuide && !$("results").hidden) renderCareGuide();
   if (!recording()) $("record-button").setAttribute("aria-label", tx("Start recording Bangla symptoms", "বাংলায় সমস্যার কথা রেকর্ড করুন"));
   checkHealth();
 });

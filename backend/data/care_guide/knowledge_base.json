@@ -1,0 +1,908 @@
+{
+ "version": "2026-12-12",
+ "notice": "Passages are plain-language paraphrases of the public sources listed. The Bangla was written alongside the English and must be reviewed by a native speaker and, before real use, by a clinician. Keywords under 'symptoms' are used only for retrieval and are never shown to patients.",
+ "sources": {
+  "who-dengue": {
+   "title": "Dengue and severe dengue (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2025-08-21",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+  },
+  "who-cvd": {
+   "title": "Cardiovascular diseases (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2025-07-31",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)"
+  },
+  "who-hypertension": {
+   "title": "Hypertension (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2025-09-25",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+  },
+  "who-diabetes": {
+   "title": "Diabetes (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2026-11-11",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+  },
+  "who-asthma": {
+   "title": "Asthma (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2026-04-28",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/asthma"
+  },
+  "who-copd": {
+   "title": "Chronic obstructive pulmonary disease (COPD) (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2026-06-10",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)"
+  },
+  "who-tb": {
+   "title": "Tuberculosis (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2026-11-12",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+  },
+  "who-depression": {
+   "title": "Depressive disorder (depression) (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2026-09-11",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/depression"
+  },
+  "who-epilepsy": {
+   "title": "Epilepsy (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2024-02-07",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/epilepsy"
+  },
+  "who-headache": {
+   "title": "Headache disorders (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2025-10-24",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/headache-disorders"
+  },
+  "who-cancer": {
+   "title": "Cancer (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2026-07-03",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/cancer"
+  },
+  "who-vision": {
+   "title": "Blindness and vision impairment (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2026-02-10",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment"
+  },
+  "who-hearing": {
+   "title": "Deafness and hearing loss (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2026-03-03",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss"
+  },
+  "who-backpain": {
+   "title": "Low back pain (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2023-06-19",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/low-back-pain"
+  },
+  "who-ra": {
+   "title": "Rheumatoid arthritis (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2023-06-28",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/rheumatoid-arthritis"
+  },
+  "who-diarrhoea": {
+   "title": "Diarrhoeal disease (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2024-03-07",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
+  },
+  "who-scabies": {
+   "title": "Scabies (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2023-05-31",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/scabies"
+  },
+  "who-snakebite": {
+   "title": "Snakebite envenoming (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2026-09-17",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming"
+  },
+  "who-burns": {
+   "title": "Burns (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2026-10-21",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/burns"
+  },
+  "nhs-uti": {
+   "title": "Urinary tract infections (UTIs)",
+   "publisher": "NHS (UK)",
+   "date": "2025-07-11",
+   "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/"
+  },
+  "who-anxiety": {
+   "title": "Anxiety disorders (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2026-09-15",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders"
+  },
+  "who-hepatitis-b": {
+   "title": "Hepatitis B (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2026-12-11",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b"
+  },
+  "who-dementia": {
+   "title": "Dementia (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2026-10-26",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/dementia"
+  },
+  "who-parkinson": {
+   "title": "Parkinson disease (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2023-08-09",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/parkinson-disease"
+  },
+  "who-heat": {
+   "title": "Climate change, heat and health (fact sheet)",
+   "publisher": "World Health Organization",
+   "date": "2026-07-31",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health"
+  }
+ },
+ "topics": [
+  {
+   "id": "dengue",
+   "title_en": "Dengue",
+   "title_bn": "ডেঙ্গু",
+   "source": "who-dengue",
+   "specialties": [
+    "Emergency Medicine",
+    "Gastroenterology",
+    "Dermatology",
+    "Rheumatology",
+    "Neurology"
+   ],
+   "symptoms": "dengue fever high fever headache pain behind eyes eye pain muscle pain joint pain body ache bone pain rash nausea vomiting swollen glands mosquito bleeding gums gums bleeding nose bleeding severe stomach pain fever went down",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Danger signs of severe dengue often appear after the fever goes down: severe stomach pain, vomiting that does not stop, fast breathing, or bleeding from the gums or nose. Go to a hospital immediately.",
+     "bn": "জ্বর কমে যাওয়ার পরেও মারাত্মক ডেঙ্গুর বিপদ-লক্ষণ দেখা দিতে পারে: পেটে তীব্র ব্যথা, বারবার বমি, দ্রুত শ্বাস নেওয়া, বা মাড়ি বা নাক দিয়ে রক্ত পড়া। এমন হলে এখনই হাসপাতালে যান।"
+    },
+    {
+     "section": "warning",
+     "en": "Also get care immediately if there is blood in vomit or stool, extreme thirst, pale and cold skin, restlessness, or feeling very weak.",
+     "bn": "বমি বা পায়খানায় রক্ত, খুব বেশি পিপাসা, ফ্যাকাশে ও ঠান্ডা ত্বক, অস্থিরতা বা খুব দুর্বল লাগলেও এখনই চিকিৎসা নিন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Rest and drink plenty of fluids.",
+     "bn": "বিশ্রাম নিন এবং প্রচুর পানি ও তরল পান করুন।"
+    },
+    {
+     "section": "self_care",
+     "en": "For pain or fever, WHO advises paracetamol (acetaminophen).",
+     "bn": "ব্যথা বা জ্বরের জন্য WHO প্যারাসিটামল খাওয়ার পরামর্শ দেয়।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid ibuprofen and aspirin: in dengue these painkillers can increase the risk of bleeding.",
+     "bn": "আইবুপ্রোফেন ও অ্যাসপিরিন খাবেন না: ডেঙ্গুতে এই ব্যথানাশকগুলো রক্তপাতের ঝুঁকি বাড়াতে পারে।"
+    },
+    {
+     "section": "ask",
+     "en": "If you have had dengue before, tell your doctor: a second infection carries a higher risk of severe dengue.",
+     "bn": "আগে ডেঙ্গু হয়ে থাকলে ডাক্তারকে জানান: দ্বিতীয়বার হলে মারাত্মক ডেঙ্গুর ঝুঁকি বেশি।"
+    }
+   ],
+   "anchors": "dengue, pain behind the eyes, bleeding gums"
+  },
+  {
+   "id": "heart-attack",
+   "title_en": "Heart attack signs",
+   "title_bn": "হার্ট অ্যাটাকের লক্ষণ",
+   "source": "who-cvd",
+   "specialties": [
+    "Cardiology",
+    "Emergency Medicine"
+   ],
+   "symptoms": "chest pain chest discomfort chest pressure chest tightness heart left arm pain shoulder pain elbow jaw pain back pain shortness of breath breathless cold sweat sweating nausea lightheaded faint pale",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Signs of a heart attack: pain or discomfort in the centre of the chest, or in the arms, left shoulder, elbows, jaw or back. Get medical care immediately.",
+     "bn": "হার্ট অ্যাটাকের লক্ষণ: বুকের মাঝখানে ব্যথা বা অস্বস্তি, অথবা হাত, বাম কাঁধ, কনুই, চোয়াল বা পিঠে ব্যথা। এখনই চিকিৎসা নিন।"
+    },
+    {
+     "section": "warning",
+     "en": "Shortness of breath, nausea or vomiting, feeling faint, a cold sweat or turning pale can also be part of a heart attack. Women more often have breathlessness, nausea, and back or jaw pain.",
+     "bn": "শ্বাসকষ্ট, বমি ভাব বা বমি, মাথা ঝিমঝিম বা অজ্ঞান হওয়ার মতো লাগা, ঠান্ডা ঘাম বা ফ্যাকাশে হয়ে যাওয়াও হার্ট অ্যাটাকের লক্ষণ হতে পারে। নারীদের ক্ষেত্রে শ্বাসকষ্ট, বমি ভাব এবং পিঠ বা চোয়ালে ব্যথা বেশি দেখা যায়।"
+    },
+    {
+     "section": "self_care",
+     "en": "Most heart disease can be prevented: avoid tobacco, eat a healthy diet, stay active and limit alcohol.",
+     "bn": "বেশিরভাগ হৃদরোগ প্রতিরোধ করা যায়: তামাক এড়িয়ে চলুন, স্বাস্থ্যকর খাবার খান, সক্রিয় থাকুন এবং অ্যালকোহল সীমিত করুন।"
+    },
+    {
+     "section": "ask",
+     "en": "Ask your doctor to check your blood pressure, blood sugar and blood fats: high levels raise the risk of heart disease.",
+     "bn": "ডাক্তারকে রক্তচাপ, রক্তে শর্করা ও চর্বি পরীক্ষা করতে বলুন: এগুলো বেশি থাকলে হৃদরোগের ঝুঁকি বাড়ে।"
+    }
+   ],
+   "anchors": "chest pain, heart attack"
+  },
+  {
+   "id": "stroke",
+   "title_en": "Stroke signs",
+   "title_bn": "স্ট্রোকের লক্ষণ",
+   "source": "who-cvd",
+   "specialties": [
+    "Neurology",
+    "Emergency Medicine"
+   ],
+   "symptoms": "sudden weakness numbness numb face arm leg one side drooping confusion confused trouble speaking slurred speech trouble seeing vision dizziness dizzy balance trouble walking severe headache fainting",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Signs of a stroke: sudden weakness or numbness of the face, arm or leg, usually on one side, or sudden confusion or trouble speaking or understanding. Get medical care immediately.",
+     "bn": "স্ট্রোকের লক্ষণ: হঠাৎ মুখ, হাত বা পা দুর্বল বা অবশ হয়ে যাওয়া, সাধারণত এক পাশে, অথবা হঠাৎ বিভ্রান্তি বা কথা বলতে বা বুঝতে সমস্যা। এখনই চিকিৎসা নিন।"
+    },
+    {
+     "section": "warning",
+     "en": "Also urgent: sudden trouble seeing, trouble walking, dizziness or loss of balance, a severe headache with no known cause, or fainting.",
+     "bn": "এগুলোও জরুরি: হঠাৎ চোখে দেখতে সমস্যা, হাঁটতে সমস্যা, মাথা ঘোরা বা ভারসাম্য হারানো, কারণ ছাড়া তীব্র মাথাব্যথা, বা অজ্ঞান হয়ে যাওয়া।"
+    }
+   ],
+   "anchors": "drooping, slurred, stroke"
+  },
+  {
+   "id": "high-blood-pressure",
+   "title_en": "High blood pressure",
+   "title_bn": "উচ্চ রক্তচাপ",
+   "source": "who-hypertension",
+   "specialties": [
+    "Cardiology",
+    "Neurology"
+   ],
+   "symptoms": "high blood pressure hypertension pressure headache dizziness dizzy nosebleed nose bleeding blurred vision buzzing ears irregular heartbeat salt",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "If you have high blood pressure, seek care immediately for a severe headache, chest pain, dizziness, trouble breathing, blurred vision, confusion, nosebleeds or an irregular heartbeat.",
+     "bn": "উচ্চ রক্তচাপ থাকলে তীব্র মাথাব্যথা, বুকে ব্যথা, মাথা ঘোরা, শ্বাসকষ্ট, ঝাপসা দেখা, বিভ্রান্তি, নাক দিয়ে রক্ত পড়া বা অনিয়মিত হৃদস্পন্দন হলে এখনই চিকিৎসা নিন।"
+    },
+    {
+     "section": "ask",
+     "en": "Most people with high blood pressure feel nothing. Having it measured by a health worker is the only way to know.",
+     "bn": "উচ্চ রক্তচাপের বেশিরভাগ মানুষ কিছুই টের পান না। স্বাস্থ্যকর্মীর কাছে রক্তচাপ মাপানোই জানার একমাত্র উপায়।"
+    },
+    {
+     "section": "self_care",
+     "en": "Eat more vegetables and fruit, use less salt, be more active, and don't smoke.",
+     "bn": "বেশি শাকসবজি ও ফল খান, লবণ কম খান, বেশি সক্রিয় থাকুন এবং ধূমপান করবেন না।"
+    },
+    {
+     "section": "avoid",
+     "en": "If you already take blood pressure medicine, don't skip it and don't share it with others.",
+     "bn": "রক্তচাপের ওষুধ খেলে তা বাদ দেবেন না এবং অন্যকে দেবেন না।"
+    }
+   ],
+   "anchors": "blood pressure"
+  },
+  {
+   "id": "diabetes",
+   "title_en": "Diabetes",
+   "title_bn": "ডায়াবেটিস",
+   "source": "who-diabetes",
+   "specialties": [
+    "Endocrinology"
+   ],
+   "symptoms": "diabetes sugar blood sugar thirsty thirst drinking water urinating often frequent urination urine at night blurred vision tired tiredness fatigue weight loss losing weight foot ulcer",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "Common signs of diabetes are strong thirst, passing urine often, blurred vision, tiredness and weight loss you can't explain. A blood test can confirm it.",
+     "bn": "ডায়াবেটিসের সাধারণ লক্ষণ: খুব পিপাসা, ঘন ঘন প্রস্রাব, ঝাপসা দেখা, ক্লান্তি এবং অকারণে ওজন কমা। রক্ত পরীক্ষায় নিশ্চিত হওয়া যায়।"
+    },
+    {
+     "section": "ask",
+     "en": "If you have diabetes, ask for regular checks of your feet, kidneys and eyes.",
+     "bn": "ডায়াবেটিস থাকলে নিয়মিত পা, কিডনি ও চোখ পরীক্ষা করাতে বলুন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Keep a healthy weight, be active, eat less sugar and saturated fat, and don't smoke.",
+     "bn": "স্বাস্থ্যকর ওজন রাখুন, সক্রিয় থাকুন, চিনি ও চর্বিযুক্ত খাবার কম খান এবং ধূমপান করবেন না।"
+    }
+   ],
+   "anchors": "diabetes, sugar"
+  },
+  {
+   "id": "asthma",
+   "title_en": "Asthma",
+   "title_bn": "অ্যাজমা (হাঁপানি)",
+   "source": "who-asthma",
+   "specialties": [
+    "Pulmonology"
+   ],
+   "symptoms": "asthma cough coughing night cough wheeze wheezing shortness of breath breathless chest tightness dust allergy inhaler",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Asthma symptoms can suddenly get much worse (an asthma attack). A severe attack may need emergency care.",
+     "bn": "অ্যাজমার উপসর্গ হঠাৎ অনেক বেড়ে যেতে পারে (অ্যাজমা অ্যাটাক)। গুরুতর অ্যাটাকে জরুরি চিকিৎসা লাগতে পারে।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid your triggers. Common ones are dust, smoke, fumes, pollen, animal fur and feathers, strong soaps and perfume, and tobacco smoke.",
+     "bn": "যেসব জিনিসে সমস্যা বাড়ে সেগুলো এড়িয়ে চলুন। সাধারণত এগুলো হলো ধুলা, ধোঁয়া, ঝাঁঝালো গ্যাস, ফুলের রেণু, পশুর লোম ও পালক, কড়া সাবান ও সুগন্ধি, এবং তামাকের ধোঁয়া।"
+    },
+    {
+     "section": "ask",
+     "en": "Ask your doctor about inhalers, how to use a spacer, and a written asthma action plan for when symptoms get worse.",
+     "bn": "ইনহেলার, স্পেসার কীভাবে ব্যবহার করবেন, এবং উপসর্গ বাড়লে কী করবেন তার লিখিত অ্যাজমা অ্যাকশন প্ল্যান সম্পর্কে ডাক্তারকে জিজ্ঞেস করুন।"
+    }
+   ],
+   "anchors": "asthma, wheezing"
+  },
+  {
+   "id": "copd",
+   "title_en": "COPD (long-term lung disease)",
+   "title_bn": "সিওপিডি (দীর্ঘমেয়াদি ফুসফুসের রোগ)",
+   "source": "who-copd",
+   "specialties": [
+    "Pulmonology"
+   ],
+   "symptoms": "breathing trouble breathless long cough cough for months phlegm mucus wheezing tiredness smoker smoking cooking smoke fumes dust",
+   "passages": [
+    {
+     "section": "avoid",
+     "en": "Stopping smoking is the most important step. Also avoid other people's smoke and smoke from indoor cooking fires.",
+     "bn": "ধূমপান ছাড়াই সবচেয়ে গুরুত্বপূর্ণ পদক্ষেপ। অন্যের ধূমপানের ধোঁয়া এবং ঘরের ভেতরের রান্নার আগুনের ধোঁয়াও এড়িয়ে চলুন।"
+    },
+    {
+     "section": "ask",
+     "en": "A breathing test called spirometry confirms COPD. Ask about vaccines against flu and pneumonia.",
+     "bn": "স্পাইরোমেট্রি নামের শ্বাস পরীক্ষায় সিওপিডি নিশ্চিত হয়। ফ্লু ও নিউমোনিয়ার টিকা সম্পর্কে জিজ্ঞেস করুন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Stay physically active.",
+     "bn": "শারীরিকভাবে সক্রিয় থাকুন।"
+    }
+   ],
+   "anchors": "copd"
+  },
+  {
+   "id": "tuberculosis",
+   "title_en": "Tuberculosis (TB)",
+   "title_bn": "যক্ষ্মা (টিবি)",
+   "source": "who-tb",
+   "specialties": [
+    "Pulmonology"
+   ],
+   "symptoms": "tuberculosis tb long cough cough for weeks cough for months coughing blood chest pain weakness weight loss fever night sweats sweating at night",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "A cough that lasts a long time, especially with fever, night sweats or weight loss, can be TB. Ask to be tested: TB is curable.",
+     "bn": "দীর্ঘদিনের কাশি, বিশেষ করে জ্বর, রাতে ঘাম বা ওজন কমার সাথে, যক্ষ্মা হতে পারে। পরীক্ষা করাতে বলুন: যক্ষ্মা ভালো হয়।"
+    },
+    {
+     "section": "avoid",
+     "en": "If you are being treated for TB, never stop the medicines early or without your doctor's advice: this can make TB resistant to treatment.",
+     "bn": "যক্ষ্মার চিকিৎসা চললে ডাক্তারের পরামর্শ ছাড়া কখনো আগেভাগে ওষুধ বন্ধ করবেন না: এতে যক্ষ্মা ওষুধ-প্রতিরোধী হয়ে যেতে পারে।"
+    }
+   ],
+   "anchors": "tuberculosis, tb, night sweats"
+  },
+  {
+   "id": "depression",
+   "title_en": "Low mood and depression",
+   "title_bn": "মন খারাপ ও বিষণ্ণতা",
+   "source": "who-depression",
+   "specialties": [
+    "Mental Health"
+   ],
+   "symptoms": "depression depressed sad sadness low mood hopeless hopelessness no interest lost interest empty guilt worthless crying cannot sleep sleep problems appetite tired no energy lonely",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "If you have thoughts of suicide, talk to someone you trust or a health worker now. If you are in immediate danger, call 999.",
+     "bn": "আত্মহত্যার চিন্তা এলে এখনই বিশ্বস্ত কারো সাথে বা স্বাস্থ্যকর্মীর সাথে কথা বলুন। তাৎক্ষণিক বিপদে থাকলে ৯৯৯-এ কল করুন।"
+    },
+    {
+     "section": "ask",
+     "en": "Low mood or loss of interest most of the day, nearly every day, for two weeks or more is a reason to talk to a doctor.",
+     "bn": "দুই সপ্তাহ বা তার বেশি সময় ধরে প্রায় প্রতিদিন, দিনের বেশিরভাগ সময় মন খারাপ থাকা বা কিছুতে আগ্রহ না পাওয়া ডাক্তারের সাথে কথা বলার কারণ।"
+    },
+    {
+     "section": "self_care",
+     "en": "Keep doing things you enjoy, stay in touch with friends and family, walk or exercise regularly, and keep regular sleep and meal times.",
+     "bn": "ভালো লাগার কাজগুলো চালিয়ে যান, বন্ধু ও পরিবারের সাথে যোগাযোগ রাখুন, নিয়মিত হাঁটুন বা ব্যায়াম করুন, এবং নিয়মিত সময়ে ঘুমান ও খান।"
+    },
+    {
+     "section": "avoid",
+     "en": "Cut down on alcohol and avoid drugs.",
+     "bn": "অ্যালকোহল কমান এবং মাদক এড়িয়ে চলুন।"
+    }
+   ],
+   "anchors": "depression, sad, no interest, hopeless"
+  },
+  {
+   "id": "epilepsy",
+   "title_en": "Seizures and epilepsy",
+   "title_bn": "খিঁচুনি ও মৃগীরোগ",
+   "source": "who-epilepsy",
+   "specialties": [
+    "Neurology"
+   ],
+   "symptoms": "seizure seizures fits convulsion convulsions jerking shaking epilepsy blackout lose consciousness loss of awareness staring spells",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "Up to 70% of people with epilepsy can become seizure-free with the right medicine, and most can be diagnosed and treated at a primary health centre.",
+     "bn": "সঠিক ওষুধে মৃগীরোগে আক্রান্ত ৭০% পর্যন্ত মানুষ খিঁচুনিমুক্ত থাকতে পারেন, এবং বেশিরভাগের রোগ নির্ণয় ও চিকিৎসা প্রাথমিক স্বাস্থ্যকেন্দ্রেই সম্ভব।"
+    },
+    {
+     "section": "self_care",
+     "en": "Many deaths linked to epilepsy, such as from falls, drowning and burns, can be prevented.",
+     "bn": "মৃগীরোগের সাথে জড়িত অনেক মৃত্যু, যেমন পড়ে যাওয়া, পানিতে ডোবা ও পুড়ে যাওয়া থেকে, প্রতিরোধ করা যায়।"
+    },
+    {
+     "section": "self_care",
+     "en": "When a child has a fever, bringing the temperature down helps prevent seizures caused by fever.",
+     "bn": "শিশুর জ্বর হলে তাপমাত্রা কমালে জ্বরজনিত খিঁচুনি প্রতিরোধে সাহায্য হয়।"
+    }
+   ],
+   "anchors": "seizure, epilepsy, convulsion"
+  },
+  {
+   "id": "headache",
+   "title_en": "Headache and migraine",
+   "title_bn": "মাথাব্যথা ও মাইগ্রেন",
+   "source": "who-headache",
+   "specialties": [
+    "Neurology"
+   ],
+   "symptoms": "headache headaches migraine throbbing head pain one side of head behind eye light sensitivity sound sensitivity nausea tight band pressure in head neck pain aura",
+   "passages": [
+    {
+     "section": "self_care",
+     "en": "Keep a headache diary to spot patterns and triggers such as alcohol, poor sleep or certain foods.",
+     "bn": "কখন মাথাব্যথা হয় তার একটি ডায়েরি রাখুন, যাতে অ্যালকোহল, কম ঘুম বা কিছু খাবারের মতো কারণগুলো ধরা পড়ে।"
+    },
+    {
+     "section": "self_care",
+     "en": "Keep regular sleep and exercise, drink enough water and eat healthily.",
+     "bn": "নিয়মিত ঘুম ও ব্যায়াম করুন, পর্যাপ্ত পানি পান করুন এবং স্বাস্থ্যকর খাবার খান।"
+    },
+    {
+     "section": "avoid",
+     "en": "Don't take headache medicine too often: overusing it can itself cause daily headaches.",
+     "bn": "খুব ঘন ঘন মাথাব্যথার ওষুধ খাবেন না: বেশি খেলে তা নিজেই প্রতিদিনের মাথাব্যথার কারণ হতে পারে।"
+    },
+    {
+     "section": "ask",
+     "en": "Tell your doctor where the pain is, how long attacks last, and whether light, sound or nausea bother you during them: this helps tell migraine from other headaches.",
+     "bn": "ব্যথা কোথায় হয়, কতক্ষণ থাকে, এবং তখন আলো, শব্দে অস্বস্তি বা বমি ভাব হয় কিনা ডাক্তারকে জানান: এতে মাইগ্রেন অন্য মাথাব্যথা থেকে আলাদা করা যায়।"
+    }
+   ],
+   "anchors": "headache, migraine"
+  },
+  {
+   "id": "cancer-early",
+   "title_en": "Finding cancer early",
+   "title_bn": "ক্যানসার আগেভাগে ধরা",
+   "source": "who-cancer",
+   "specialties": [
+    "Oncology"
+   ],
+   "symptoms": "lump breast lump lump in breast lump in neck mass swelling growth unexplained weight loss weight loss unusual bleeding bleeding after menopause trouble swallowing tumour tumor cancer smoker tobacco",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "When you notice something abnormal in your body, see a doctor without delay and ask for prompt tests and referral.",
+     "bn": "শরীরে অস্বাভাবিক কিছু লক্ষ্য করলে দেরি না করে ডাক্তার দেখান এবং দ্রুত পরীক্ষা ও রেফারেল চান।"
+    },
+    {
+     "section": "ask",
+     "en": "Ask about screening tests that suit you, such as HPV testing for cervical cancer, or mammography for women aged 50 to 69.",
+     "bn": "আপনার জন্য উপযুক্ত স্ক্রিনিং পরীক্ষা সম্পর্কে জিজ্ঞেস করুন, যেমন জরায়ুমুখ ক্যানসারের জন্য এইচপিভি পরীক্ষা, বা ৫০ থেকে ৬৯ বছর বয়সী নারীদের জন্য ম্যামোগ্রাফি।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid tobacco and alcohol. About 38% of cancers can be prevented.",
+     "bn": "তামাক ও অ্যালকোহল এড়িয়ে চলুন। প্রায় ৩৮% ক্যানসার প্রতিরোধ করা যায়।"
+    }
+   ],
+   "anchors": "lump, tumour, cancer"
+  },
+  {
+   "id": "vision",
+   "title_en": "Vision problems",
+   "title_bn": "চোখে দেখার সমস্যা",
+   "source": "who-vision",
+   "specialties": [
+    "Ophthalmology"
+   ],
+   "symptoms": "blurred vision blurry vision cannot see clearly cloudy vision cataract eye eyes vision loss poor eyesight glasses reading difficulty eye drops",
+   "passages": [
+    {
+     "section": "avoid",
+     "en": "Don't treat your eyes yourself with eye drops or traditional remedies: unsafe self-treatment is a preventable cause of vision loss.",
+     "bn": "নিজে নিজে আই ড্রপ বা প্রচলিত টোটকা দিয়ে চোখের চিকিৎসা করবেন না: অনিরাপদ নিজ-চিকিৎসা দৃষ্টি হারানোর একটি প্রতিরোধযোগ্য কারণ।"
+    },
+    {
+     "section": "ask",
+     "en": "Glasses and cataract surgery are among the most cost-effective treatments in health care. Ask whether either could help you.",
+     "bn": "চশমা ও ছানি অপারেশন স্বাস্থ্যসেবার সবচেয়ে সাশ্রয়ী চিকিৎসাগুলোর মধ্যে পড়ে। এগুলোর কোনোটি আপনার কাজে লাগবে কিনা জিজ্ঞেস করুন।"
+    },
+    {
+     "section": "ask",
+     "en": "If you have diabetes, get your eyes checked: finding and treating diabetic eye damage early is crucial.",
+     "bn": "ডায়াবেটিস থাকলে চোখ পরীক্ষা করান: ডায়াবেটিসজনিত চোখের ক্ষতি আগেভাগে ধরা ও চিকিৎসা করা খুব জরুরি।"
+    }
+   ],
+   "anchors": "blurred vision, cataract, can't see"
+  },
+  {
+   "id": "hearing",
+   "title_en": "Hearing and ear problems",
+   "title_bn": "কানে শোনার সমস্যা",
+   "source": "who-hearing",
+   "specialties": [
+    "ENT"
+   ],
+   "symptoms": "hearing loss hard of hearing cannot hear deaf ear ears ear pain ear discharge ear infection pus from ear ringing buzzing ear wax loud noise",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "Get your hearing checked early, especially if you work around loud noise or take medicines that can affect hearing.",
+     "bn": "আগেভাগে শ্রবণশক্তি পরীক্ষা করান, বিশেষ করে উচ্চ শব্দের মধ্যে কাজ করলে বা শ্রবণে প্রভাব ফেলে এমন ওষুধ খেলে।"
+    },
+    {
+     "section": "self_care",
+     "en": "Get ear infections treated early, keep headphone and phone volume at safer levels, and use ear protection for noisy work.",
+     "bn": "কানের সংক্রমণের দ্রুত চিকিৎসা করান, হেডফোন ও ফোনের ভলিউম নিরাপদ মাত্রায় রাখুন, এবং শব্দময় কাজে কানের সুরক্ষা ব্যবহার করুন।"
+    }
+   ],
+   "anchors": "hearing loss, ear pain, deaf"
+  },
+  {
+   "id": "low-back-pain",
+   "title_en": "Low back pain",
+   "title_bn": "কোমর ও পিঠের নিচের দিকে ব্যথা",
+   "source": "who-backpain",
+   "specialties": [
+    "Orthopedics",
+    "Rheumatology"
+   ],
+   "symptoms": "back pain lower back pain backache waist pain sciatica leg pain numbness tingling stiff back lifting",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "See a doctor soon if back pain comes with leg pain, numbness, tingling or muscle weakness.",
+     "bn": "পিঠব্যথার সাথে পায়ে ব্যথা, অবশ ভাব, ঝিনঝিন বা পেশি দুর্বলতা থাকলে শিগগির ডাক্তার দেখান।"
+    },
+    {
+     "section": "self_care",
+     "en": "Most new back pain gets better on its own. Staying active, sleeping well and keeping a healthy weight help it heal and stop it coming back.",
+     "bn": "নতুন পিঠব্যথা বেশিরভাগ ক্ষেত্রে নিজে থেকেই সেরে যায়। সক্রিয় থাকা, ভালো ঘুম এবং স্বাস্থ্যকর ওজন সেরে উঠতে ও আবার হওয়া ঠেকাতে সাহায্য করে।"
+    },
+    {
+     "section": "avoid",
+     "en": "Don't rely on painkillers alone: they work best together with staying active. If you are older or have other illnesses, ask before taking pain medicine.",
+     "bn": "শুধু ব্যথানাশকের ওপর নির্ভর করবেন না: সক্রিয় থাকার সাথে মিলিয়ে এগুলো সবচেয়ে ভালো কাজ করে। বয়স বেশি হলে বা অন্য অসুখ থাকলে ব্যথার ওষুধ খাওয়ার আগে জিজ্ঞেস করুন।"
+    }
+   ],
+   "anchors": "back pain, sciatica"
+  },
+  {
+   "id": "rheumatoid-arthritis",
+   "title_en": "Joint pain and swelling",
+   "title_bn": "জয়েন্টে ব্যথা ও ফোলা",
+   "source": "who-ra",
+   "specialties": [
+    "Rheumatology",
+    "Orthopedics"
+   ],
+   "symptoms": "joint pain joints swollen joints joint swelling stiffness morning stiffness stiff fingers hands wrists feet both sides knees arthritis fatigue",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "Pain, stiffness and swelling in the same joints on both sides of the body, such as both hands or wrists, should be checked: early treatment slows the disease and helps prevent disability.",
+     "bn": "শরীরের দুই পাশের একই জয়েন্টে, যেমন দুই হাত বা কবজিতে, ব্যথা, শক্ত ভাব ও ফোলা থাকলে পরীক্ষা করান: দ্রুত চিকিৎসায় রোগ ধীর হয় এবং অক্ষমতা ঠেকানো যায়।"
+    },
+    {
+     "section": "self_care",
+     "en": "Stay active regularly, eat a nutritious diet, keep a healthy weight and avoid smoking.",
+     "bn": "নিয়মিত সক্রিয় থাকুন, পুষ্টিকর খাবার খান, স্বাস্থ্যকর ওজন রাখুন এবং ধূমপান এড়িয়ে চলুন।"
+    }
+   ],
+   "anchors": "joint pain, arthritis"
+  },
+  {
+   "id": "diarrhoea",
+   "title_en": "Diarrhoea",
+   "title_bn": "ডায়রিয়া (পাতলা পায়খানা)",
+   "source": "who-diarrhoea",
+   "specialties": [
+    "Gastroenterology",
+    "Emergency Medicine"
+   ],
+   "symptoms": "diarrhoea diarrhea loose motion loose stool watery stool stomach upset vomiting dehydration sunken eyes thirsty drowsy",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Get care if diarrhoea lasts 14 days or more, if there is blood in the stool, or if there are signs of dehydration such as sunken eyes, strong thirst or being very drowsy.",
+     "bn": "পাতলা পায়খানা ১৪ দিন বা তার বেশি চললে, পায়খানায় রক্ত গেলে, বা পানিশূন্যতার লক্ষণ যেমন চোখ বসে যাওয়া, খুব পিপাসা বা খুব ঝিমুনি থাকলে চিকিৎসা নিন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Oral rehydration solution (ORS) replaces lost water and salts. Zinc tablets can shorten an episode of diarrhoea.",
+     "bn": "খাবার স্যালাইন (ওআরএস) শরীর থেকে বেরিয়ে যাওয়া পানি ও লবণ পূরণ করে। জিংক ট্যাবলেট ডায়রিয়ার সময়কাল কমাতে পারে।"
+    },
+    {
+     "section": "self_care",
+     "en": "Drink safe water, wash your hands with soap, and keep food clean.",
+     "bn": "নিরাপদ পানি পান করুন, সাবান দিয়ে হাত ধুয়ে নিন এবং খাবার পরিষ্কার রাখুন।"
+    }
+   ],
+   "anchors": "diarrhoea, loose motion"
+  },
+  {
+   "id": "scabies",
+   "title_en": "Itchy skin and scabies",
+   "title_bn": "চুলকানি ও খোসপাঁচড়া",
+   "source": "who-scabies",
+   "specialties": [
+    "Dermatology"
+   ],
+   "symptoms": "itching itchy itch worse at night rash bumps spots between fingers wrists waist skin scabies family also itching",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "Itching that is worse at night, with small itchy bumps or lines on the fingers, wrists or waist, can be scabies. It spreads through close skin contact.",
+     "bn": "রাতে বেশি চুলকানি, আর আঙুল, কবজি বা কোমরে ছোট চুলকানিযুক্ত দানা বা দাগ হলে স্ক্যাবিস (খোসপাঁচড়া) হতে পারে। এটি কাছাকাছি ত্বকের সংস্পর্শে ছড়ায়।"
+    },
+    {
+     "section": "self_care",
+     "en": "Everyone in the household should be treated at the same time, even people without symptoms.",
+     "bn": "পরিবারের সবার একসাথে চিকিৎসা নেওয়া উচিত, যাদের উপসর্গ নেই তাদেরও।"
+    },
+    {
+     "section": "self_care",
+     "en": "Wash clothes and bedding that touched the skin in hot water and dry them in direct sun. Seal items you can't wash in a plastic bag for a week.",
+     "bn": "ত্বকের সংস্পর্শে আসা কাপড় ও বিছানার চাদর গরম পানিতে ধুয়ে কড়া রোদে শুকান। যা ধোয়া যায় না তা এক সপ্তাহ প্লাস্টিকের ব্যাগে বন্ধ করে রাখুন।"
+    }
+   ],
+   "anchors": "scabies, itching"
+  },
+  {
+   "id": "snakebite",
+   "title_en": "Snakebite",
+   "title_bn": "সাপে কাটা",
+   "source": "who-snakebite",
+   "specialties": [
+    "Emergency Medicine"
+   ],
+   "symptoms": "snake snakebite snake bite bitten by a snake",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "After a snakebite, go to a hospital immediately: antivenom given by health workers is the most effective treatment.",
+     "bn": "সাপে কাটলে এখনই হাসপাতালে যান: স্বাস্থ্যকর্মীদের দেওয়া অ্যান্টিভেনমই সবচেয়ে কার্যকর চিকিৎসা।"
+    }
+   ],
+   "anchors": "snakebite"
+  },
+  {
+   "id": "burns",
+   "title_en": "Burns",
+   "title_bn": "পুড়ে যাওয়া",
+   "source": "who-burns",
+   "specialties": [
+    "Emergency Medicine",
+    "Dermatology"
+   ],
+   "symptoms": "burn burns burned burnt scald scalded hot water hot oil fire flame chemical burn electric shock blister blisters",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Get urgent care for deep, large, electrical or chemical burns, burns on the face, hands, feet or genitals, or if smoke was breathed in.",
+     "bn": "গভীর, বড়, বিদ্যুৎ বা রাসায়নিকে পোড়া, মুখ, হাত, পা বা যৌনাঙ্গে পোড়া, বা ধোঁয়া শ্বাসে গেলে দ্রুত জরুরি চিকিৎসা নিন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Cool a burn straight away under cool running water (about 20 minutes for small burns), cover it with a clean non-stick cloth, and take off rings or tight items early.",
+     "bn": "পোড়া জায়গা সঙ্গে সঙ্গে ঠান্ডা প্রবাহিত পানির নিচে রাখুন (ছোট পোড়ায় প্রায় ২০ মিনিট), পরিষ্কার না-লাগা কাপড়ে ঢেকে দিন, এবং আংটি বা আঁটসাঁট জিনিস দ্রুত খুলে ফেলুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Never put ice, oil, butter, toothpaste or home pastes on a burn, don't pop blisters, and don't pull off anything stuck to it.",
+     "bn": "পোড়ায় কখনো বরফ, তেল, মাখন, টুথপেস্ট বা ঘরোয়া প্রলেপ দেবেন না, ফোসকা ফাটাবেন না, এবং লেগে থাকা কিছু টেনে তুলবেন না।"
+    }
+   ],
+   "anchors": "burn, scald"
+  },
+  {
+   "id": "uti",
+   "title_en": "Urine infection",
+   "title_bn": "প্রস্রাবের সংক্রমণ",
+   "source": "nhs-uti",
+   "specialties": [
+    "Urology"
+   ],
+   "symptoms": "burning urine burning when urinating pain urinating painful urination peeing often frequent urination urgent urination cloudy urine blood in urine smelly urine lower tummy pain lower abdomen back pain under ribs shivering",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Get help quickly if urine problems come with pain in your back under the ribs or in the lower tummy, blood in the urine, symptoms getting worse fast, or no improvement within 48 hours: these can be signs of a kidney infection.",
+     "bn": "প্রস্রাবের সমস্যার সাথে পাঁজরের নিচে পিঠে বা তলপেটে ব্যথা, প্রস্রাবে রক্ত, দ্রুত অবস্থা খারাপ হওয়া, বা ৪৮ ঘণ্টায় ভালো না হলে দ্রুত চিকিৎসা নিন: এগুলো কিডনি সংক্রমণের লক্ষণ হতে পারে।"
+    },
+    {
+     "section": "warning",
+     "en": "Call 999 if the person is confused, very drowsy or has trouble speaking.",
+     "bn": "রোগী বিভ্রান্ত, খুব ঝিমিয়ে পড়া বা কথা বলতে সমস্যা হলে ৯৯৯-এ কল করুন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Rest and drink enough fluids to pass pale urine regularly.",
+     "bn": "বিশ্রাম নিন এবং যথেষ্ট তরল পান করুন যাতে নিয়মিত হালকা রঙের প্রস্রাব হয়।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid fruit juice, coffee and alcohol, which can irritate the bladder.",
+     "bn": "ফলের রস, কফি ও অ্যালকোহল এড়িয়ে চলুন, এগুলো মূত্রথলিতে জ্বালা বাড়াতে পারে।"
+    },
+    {
+     "section": "ask",
+     "en": "Tell the doctor if you are pregnant, have diabetes, are a man, or are over 65: urine infections need closer care in these groups.",
+     "bn": "আপনি গর্ভবতী হলে, ডায়াবেটিস থাকলে, পুরুষ হলে বা বয়স ৬৫-এর বেশি হলে ডাক্তারকে জানান: এদের ক্ষেত্রে প্রস্রাবের সংক্রমণে বেশি যত্ন লাগে।"
+    }
+   ],
+   "anchors": "burning when peeing, blood in urine"
+  },
+  {
+   "id": "anxiety",
+   "title_en": "Anxiety and panic",
+   "title_bn": "উদ্বেগ ও প্যানিক",
+   "source": "who-anxiety",
+   "specialties": [
+    "Mental Health"
+   ],
+   "anchors": "anxiety, panic, worry, scared",
+   "symptoms": "anxiety anxious worry worried worrying panic panic attack fear scared afraid dying doom tense restless nervous racing heart palpitations sweating trembling shaking trouble sleeping cannot concentrate stress stressed",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "Intense worry or fear that is out of proportion, panic attacks, a racing heart, sweating or trembling are reasons to seek care: effective treatments exist, such as talking therapy.",
+     "bn": "অতিরিক্ত দুশ্চিন্তা বা ভয়, প্যানিক অ্যাটাক, বুক ধড়ফড়, ঘাম বা কাঁপুনি থাকলে চিকিৎসা নিন: কার্যকর চিকিৎসা আছে, যেমন কথা বলে চিকিৎসা (সাইকোথেরাপি)।"
+    },
+    {
+     "section": "self_care",
+     "en": "Try slow breathing or relaxing your muscles one group at a time, walk or exercise regularly, and keep regular meals and sleep.",
+     "bn": "ধীরে ধীরে শ্বাস নিন বা একে একে শরীরের পেশিগুলো শিথিল করুন, নিয়মিত হাঁটুন বা ব্যায়াম করুন, এবং নিয়মিত সময়ে খান ও ঘুমান।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid or cut down on alcohol and don't use drugs: they can make anxiety worse.",
+     "bn": "অ্যালকোহল এড়িয়ে চলুন বা কমান এবং মাদক নেবেন না: এগুলো উদ্বেগ আরও বাড়াতে পারে।"
+    }
+   ]
+  },
+  {
+   "id": "jaundice-hepatitis",
+   "title_en": "Yellow eyes or skin (jaundice) and hepatitis B",
+   "title_bn": "চোখ বা ত্বক হলুদ হওয়া (জন্ডিস) ও হেপাটাইটিস বি",
+   "source": "who-hepatitis-b",
+   "specialties": [
+    "Gastroenterology"
+   ],
+   "anchors": "jaundice, yellow eyes, yellow skin, hepatitis",
+   "symptoms": "jaundice yellow eyes yellow skin turned yellow dark urine hepatitis liver extreme tiredness nausea vomiting abdominal pain",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "Yellow skin or eyes, dark urine, extreme tiredness, nausea or stomach pain can come from hepatitis. Only a blood test can tell which kind, so ask to be tested.",
+     "bn": "ত্বক বা চোখ হলুদ হওয়া, গাঢ় প্রস্রাব, খুব ক্লান্তি, বমি ভাব বা পেটে ব্যথা হেপাটাইটিস থেকে হতে পারে। কোন ধরনের তা কেবল রক্ত পরীক্ষায় বোঝা যায়, তাই পরীক্ষা করাতে বলুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Don't share needles, razors used on blood, or equipment for piercing and tattoos, and wash your hands with soap after contact with blood.",
+     "bn": "সুচ এবং ফোঁড়ানো বা ট্যাটুর সরঞ্জাম কারো সাথে ভাগ করবেন না, আর রক্তের সংস্পর্শে এলে সাবান দিয়ে হাত ধুয়ে নিন।"
+    },
+    {
+     "section": "ask",
+     "en": "Ask about the hepatitis B vaccine for yourself and your family; babies should get their first dose within a day of birth.",
+     "bn": "নিজের ও পরিবারের জন্য হেপাটাইটিস বি টিকা সম্পর্কে জিজ্ঞেস করুন; জন্মের এক দিনের মধ্যে শিশুর প্রথম টিকা নেওয়া উচিত।"
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "title_en": "Memory problems",
+   "title_bn": "স্মৃতিশক্তির সমস্যা",
+   "source": "who-dementia",
+   "specialties": [
+    "Neurology",
+    "Mental Health"
+   ],
+   "anchors": "forget, forgetting, memory, dementia, lost in familiar places",
+   "symptoms": "forget forgetting forgetful memory memory loss dementia lost in familiar places getting lost misplacing things losing track of time confusion finding words",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "Forgetting recent events, misplacing things, getting lost in familiar places or losing track of time are early signs worth checking with a doctor, so that care can be planned in good time.",
+     "bn": "সাম্প্রতিক ঘটনা ভুলে যাওয়া, জিনিস হারিয়ে ফেলা, চেনা জায়গায় পথ হারানো বা সময়ের হিসাব না থাকা প্রাথমিক লক্ষণ, যা ডাক্তারকে দেখানো উচিত, যাতে সময়মতো যত্নের পরিকল্পনা করা যায়।"
+    },
+    {
+     "section": "self_care",
+     "en": "Staying physically, socially and mentally active, not smoking, and managing blood pressure and blood sugar help lower the risk. Use hearing aids if you need them.",
+     "bn": "শারীরিক, সামাজিক ও মানসিকভাবে সক্রিয় থাকা, ধূমপান না করা, এবং রক্তচাপ ও রক্তে শর্করা নিয়ন্ত্রণে রাখা ঝুঁকি কমায়। দরকার হলে শ্রবণযন্ত্র ব্যবহার করুন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Family carers should take regular breaks, ask relatives and friends for help, and look after their own health too.",
+     "bn": "পরিবারের যিনি দেখাশোনা করেন, তিনি নিয়মিত বিশ্রাম নিন, আত্মীয় ও বন্ধুদের সাহায্য চান, এবং নিজের স্বাস্থ্যেরও যত্ন নিন।"
+    }
+   ]
+  },
+  {
+   "id": "tremor",
+   "title_en": "Shaking hands and slow movement",
+   "title_bn": "হাত কাঁপা ও ধীরে চলাফেরা",
+   "source": "who-parkinson",
+   "specialties": [
+    "Neurology"
+   ],
+   "anchors": "tremor, parkinson",
+   "symptoms": "tremor tremble trembling shaking hands hands shake shake at rest slow movement walks slowly stiffness stiff poor balance trouble walking parkinson",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "Shaking, slow movement, stiffness or poor balance should be checked by a doctor. There is no cure for Parkinson disease, but medicines and rehabilitation can ease symptoms.",
+     "bn": "হাত-পা কাঁপা, ধীরে চলাফেরা, শরীর শক্ত হয়ে যাওয়া বা ভারসাম্যের সমস্যা ডাক্তারকে দেখানো উচিত। পারকিনসন রোগ পুরোপুরি সারে না, তবে ওষুধ ও পুনর্বাসনে উপসর্গ কমে।"
+    },
+    {
+     "section": "ask",
+     "en": "Ask about physiotherapy such as strength, walking and balance training: it can improve daily life.",
+     "bn": "শক্তি, হাঁটা ও ভারসাম্যের ব্যায়ামের মতো ফিজিওথেরাপি সম্পর্কে জিজ্ঞেস করুন: এতে দৈনন্দিন জীবন সহজ হতে পারে।"
+    }
+   ]
+  },
+  {
+   "id": "heat",
+   "title_en": "Heat illness",
+   "title_bn": "গরমজনিত অসুস্থতা",
+   "source": "who-heat",
+   "specialties": [
+    "Emergency Medicine"
+   ],
+   "anchors": "heatstroke, heat stroke, in the sun",
+   "symptoms": "heat heatstroke heat stroke sun worked in the sun very hot hot weather heatwave confused collapsed sweating dizzy thirsty outdoor work",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Heatstroke is a medical emergency: get urgent medical help.",
+     "bn": "হিটস্ট্রোক একটি জরুরি অবস্থা: দ্রুত চিকিৎসা সহায়তা নিন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Move to shade or a cool place, wet the skin with a damp cloth or take a cool shower, wear light loose clothes, and drink water regularly.",
+     "bn": "ছায়ায় বা ঠান্ডা জায়গায় যান, ভেজা কাপড় দিয়ে শরীর মুছুন বা ঠান্ডা পানিতে গোসল করুন, হালকা ঢিলেঢালা কাপড় পরুন, এবং নিয়মিত পানি পান করুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid hard physical work in the hottest part of the day, and never leave children in a parked vehicle.",
+     "bn": "দিনের সবচেয়ে গরম সময়ে ভারী শারীরিক কাজ এড়িয়ে চলুন, এবং পার্ক করা গাড়িতে কখনো শিশুকে রেখে যাবেন না।"
+    }
+   ]
+  }
+ ]
+}

@@ -50,6 +50,11 @@ class Settings:
     appointments_token: str = ""
     # Default: read-only doctor CSV + demo confirmation, with no request storage.
     appointments_mode: str = "demo"
+    # Optional LLM writer for the cited care guide (any OpenAI-compatible chat endpoint).
+    # Empty = the extractive writer, which shows retrieved passages verbatim and needs no key.
+    care_guide_llm_url: str = ""
+    care_guide_llm_key: str = ""
+    care_guide_llm_model: str = ""
 
     @classmethod
     def from_env(cls):
@@ -77,5 +82,8 @@ class Settings:
             max_audio_seconds=60,
             partner_access_code=os.getenv("PARTNER_ACCESS_CODE", "").strip(),
             places_demo=os.getenv("PLACES_DEMO", "0") == "1",
+            care_guide_llm_url=os.getenv("CARE_GUIDE_LLM_URL", "").strip(),
+            care_guide_llm_key=os.getenv("CARE_GUIDE_LLM_KEY", "").strip(),
+            care_guide_llm_model=os.getenv("CARE_GUIDE_LLM_MODEL", "").strip(),
             load_services=tuple(n.strip() for n in os.getenv("LOAD_SERVICES", "classifier,speech,text_translation").split(",") if n.strip()),
         )
