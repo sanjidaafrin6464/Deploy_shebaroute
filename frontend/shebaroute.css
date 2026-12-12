@@ -790,7 +790,7 @@ a.bn-tile:active { transform: scale(.98); }
 .care-guide .eyebrow { color: var(--accent); }
 .care-guide h3 { font-size: 22px; line-height: 1.2; }
 .care-matched { font-size: 14px; color: var(--muted); }
-.care-matched mark { background: var(--mint-soft); color: var(--ink); border-radius: 6px; padding: 0 5px; margin: 0 2px; }
+.care-matched mark { background: var(--mint); color: #0B3F4B; border-radius: 6px; padding: 0 5px; margin: 0 2px; }
 .care-section { border-radius: var(--radius-sm); padding: 12px 14px; background: var(--wash); }
 .care-section h4 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
 .care-section ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }

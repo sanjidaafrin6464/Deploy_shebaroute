@@ -15,7 +15,7 @@ class RetrievalTests(unittest.TestCase):
         cls.guide = CareGuide()
 
     def topics(self, text, specialty=None):
-        return [t["id"] for t in self.guide.build(text, specialty)["topics"]]
+        return [hit.topic.id for hit in self.guide.retriever.search(text, specialty)[0]]
 
     def test_knowledge_base_is_bilingual_cited_and_dose_free(self):
         for topic in self.guide.kb.topics:
@@ -45,56 +45,81 @@ class RetrievalTests(unittest.TestCase):
             self.assertEqual(out["sections"], [])
             self.assertTrue(out["message_en"] and out["message_bn"])
 
-    def test_every_item_is_cited_and_sources_are_numbered(self):
+    def test_no_llm_means_no_guide(self):
         out = self.guide.build("I am always thirsty and pass urine many times at night", "Endocrinology")
-        self.assertEqual(out["status"], "ok")
-        self.assertEqual(out["mode"], "extractive")
-        numbers = {s["n"] for s in out["sources"]}
-        self.assertEqual(numbers, set(range(1, len(numbers) + 1)))
-        for section in out["sections"]:
-            self.assertIn(section["key"], SECTION_KEYS)
-            self.assertLessEqual(len(section["items"]), 3)
-            for item in section["items"]:
-                self.assertTrue(item["citations"])
-                self.assertTrue(set(item["citations"]) <= numbers)
-                self.assertTrue(item["text_en"] and item["text_bn"])
+        self.assertEqual(out["status"], "unavailable")
+        self.assertEqual(out["sections"], [])
+        self.assertTrue(out["message_en"] and out["message_bn"])
+        self.assertEqual(out["topics"][0]["id"], "diabetes")
 
-    def test_urgent_flag_is_passed_through(self):
-        out = self.guide.build("Pressure in my chest and my left arm aches", "Cardiology", "urgent")
-        self.assertTrue(out["emergency_first"])
-        self.assertEqual(out["sections"][0]["key"], "warning")
+
+def reply(*items, section="self_care"):
+    return {"sections": {section: list(items)}}
 
 
 class LLMWriterTests(unittest.TestCase):
     def setUp(self):
-        self.llm = LLMWriter("https://example.invalid/v1/chat/completions", "key", "model")
-        self.guide = CareGuide(llm=self.llm)
+        self.guide = CareGuide(llm=LLMWriter("https://example.invalid/v1/chat/completions", "key", "model"))
         self.text = "High fever with pain behind my eyes and a rash"
 
+    def build(self, answer, text=None, specialty="Emergency Medicine", urgency=None):
+        with unittest.mock.patch.object(LLMWriter, "_call", return_value=answer):
+            return self.guide.build(text or self.text, specialty, urgency)
+
+    def test_good_sentences_are_cited_and_sources_numbered(self):
+        out = self.build({"sections": {
+            "warning": [{"en": "If the fever goes down but stomach pain becomes severe or the gums bleed, go to a hospital immediately.",
+                         "bn": "জ্বর কমার পর পেটে তীব্র ব্যথা হলে বা মাড়ি দিয়ে রক্ত পড়লে এখনই হাসপাতালে যান।", "cite": ["dengue#0"]}],
+            "self_care": [{"en": "Rest and drink plenty of fluids for your fever.", "bn": "বিশ্রাম নিন ও প্রচুর পানি পান করুন।", "cite": ["dengue#2"]}]}},
+            urgency="urgent")
+        self.assertEqual((out["status"], out["mode"]), ("ok", "llm"))
+        self.assertTrue(out["emergency_first"])
+        self.assertEqual([s["key"] for s in out["sections"]], ["warning", "self_care"])
+        self.assertEqual([s["n"] for s in out["sources"]], [1])
+        for section in out["sections"]:
+            for item in section["items"]:
+                self.assertEqual(item["citations"], [1])
+
     def test_unsupported_uncited_or_dosed_sentences_are_dropped(self):
-        reply = {"sections": {
-            "self_care": [
-                {"en": "Rest and drink plenty of fluids for your fever.", "bn": "বিশ্রাম নিন ও প্রচুর পানি পান করুন।", "cite": ["dengue#2"]},
-                {"en": "Take paracetamol 500 mg twice a day.", "bn": "প্যারাসিটামল খান।", "cite": ["dengue#3"]},
-                {"en": "Drink papaya leaf juice to raise platelets quickly.", "bn": "পেঁপে পাতার রস খান।", "cite": ["dengue#2"]},
-                {"en": "Rest well.", "bn": "বিশ্রাম নিন।", "cite": []},
-                {"en": "Rest and drink fluids.", "bn": "বিশ্রাম নিন।", "cite": ["made-up#9"]},
-            ]}}
-        with unittest.mock.patch.object(LLMWriter, "_call", return_value=reply):
-            out = self.guide.build(self.text, "Emergency Medicine")
-        self.assertEqual(out["mode"], "llm")
+        out = self.build(reply(
+            {"en": "Rest and drink plenty of fluids for your fever.", "bn": "বিশ্রাম নিন ও প্রচুর পানি পান করুন।", "cite": ["dengue#2"]},
+            {"en": "Take paracetamol 500 mg twice a day.", "bn": "প্যারাসিটামল খান।", "cite": ["dengue#3"]},
+            {"en": "Drink papaya leaf juice to raise platelets quickly.", "bn": "পেঁপে পাতার রস খান।", "cite": ["dengue#2"]},
+            {"en": "Rest well.", "bn": "বিশ্রাম নিন।", "cite": []},
+            {"en": "Rest and drink fluids.", "bn": "বিশ্রাম নিন।", "cite": ["made-up#9"]}))
         texts = [i["text_en"] for s in out["sections"] for i in s["items"]]
         self.assertEqual(texts, ["Rest and drink plenty of fluids for your fever."])
 
-    def test_llm_failure_falls_back_to_extractive(self):
-        with unittest.mock.patch.object(LLMWriter, "_call", side_effect=TimeoutError("slow")):
-            out = self.guide.build(self.text, "Emergency Medicine")
-        self.assertEqual(out["mode"], "extractive")
-        self.assertTrue(out["sections"])
+    def test_condition_names_are_never_shown_unless_the_patient_said_them(self):
+        out = self.build(reply(
+            {"en": "Rest and drink plenty of fluids, as advised for dengue.", "bn": "বিশ্রাম নিন ও প্রচুর পানি পান করুন।", "cite": ["dengue#2"]},
+            {"en": "Rest and drink plenty of fluids for your fever.", "bn": "ডেঙ্গুতে বিশ্রাম নিন ও প্রচুর পানি পান করুন।", "cite": ["dengue#2"]},
+            {"en": "Rest and drink plenty of fluids for your fever.", "bn": "বিশ্রাম নিন ও প্রচুর পানি পান করুন।", "cite": ["dengue#2"]}))
+        self.assertEqual([i["text_bn"] for s in out["sections"] for i in s["items"]], ["বিশ্রাম নিন ও প্রচুর পানি পান করুন।"])
+        # The patient named it, so repeating their own word is not a diagnosis.
+        own = self.build(reply({"en": "If you have diabetes, ask for regular checks of your feet, kidneys and eyes.",
+                                "bn": "ডায়াবেটিস থাকলে নিয়মিত পা, কিডনি ও চোখ পরীক্ষা করান।", "cite": ["diabetes#1"]}, section="ask"),
+                         text="I have diabetes and I am very thirsty all the time", specialty="Endocrinology")
+        self.assertEqual(own["status"], "ok")
 
-    def test_llm_with_nothing_valid_falls_back_to_extractive(self):
-        with unittest.mock.patch.object(LLMWriter, "_call", return_value={"sections": {"warning": [{"en": "x", "bn": "y", "cite": []}]}}):
-            self.assertEqual(self.guide.build(self.text, "Emergency Medicine")["mode"], "extractive")
+    def test_source_labels_do_not_name_a_condition(self):
+        out = self.build(reply({"en": "Rest and drink plenty of fluids for your fever.", "bn": "বিশ্রাম নিন।", "cite": ["dengue#2"]}))
+        source = out["sources"][0]
+        self.assertNotIn("title", source)
+        self.assertNotIn("engue", source["label_en"] + source["label_bn"])
+        self.assertTrue(source["url"].startswith("https://"))
+
+    def test_llm_failure_or_empty_answer_shows_no_guide(self):
+        with unittest.mock.patch.object(LLMWriter, "_call", side_effect=TimeoutError("slow")):
+            self.assertEqual(self.guide.build(self.text, "Emergency Medicine")["status"], "unavailable")
+        self.assertEqual(self.build(reply({"en": "x", "bn": "y", "cite": []}))["status"], "unavailable")
+
+    def test_prompt_contains_only_retrieved_passages(self):
+        hits, _ = self.guide.retriever.search(self.text, "Emergency Medicine")
+        prompt = self.guide.llm._prompt(self.text, hits)
+        self.assertIn("[dengue#0]", prompt)
+        self.assertNotIn("[uti#0]", prompt)
+        self.assertIn("NEVER name any disease", prompt)
 
 
 class EndpointTests(unittest.TestCase):
@@ -106,13 +131,14 @@ class EndpointTests(unittest.TestCase):
     def tearDown(self):
         self.context.__exit__(None, None, None)
 
-    def test_works_without_any_ml_model(self):
+    def test_retrieval_runs_without_any_ml_model(self):
         reply = self.client.post("/api/care-guide", json={"english_symptoms": "I have had diarrhoea and vomiting since morning", "specialty": "Gastroenterology"})
         self.assertEqual(reply.status_code, 200)
         body = reply.json()
-        self.assertEqual(body["status"], "ok")
+        # No LLM key in tests: retrieval runs, but no guide is shown without the generation step.
+        self.assertEqual(body["status"], "unavailable")
         self.assertEqual(body["topics"][0]["id"], "diarrhoea")
-        self.assertEqual(self.client.get("/api/health").json()["care_guide"]["writer"], "extractive")
+        self.assertEqual(self.client.get("/api/health").json()["care_guide"]["status"], "not_configured")
 
     def test_input_validation(self):
         self.assertEqual(self.client.post("/api/care-guide", json={"english_symptoms": "short"}).status_code, 422)

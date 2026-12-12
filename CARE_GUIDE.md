@@ -9,13 +9,15 @@ After ShebaRoute suggests a specialist, the result screen shows a short care gui
 
 Every sentence carries a numbered citation to a public health source (WHO fact sheets, plus one NHS page), and the sources are listed with links and dates.
 
+**The guide never names a disease or condition.** ShebaRoute suggests which specialist to see; it does not diagnose. The guide describes only warning signs and actions ("If the fever goes down but the gums bleed, go to a hospital"). A condition name appears only if the patient used that word themselves ("I have diabetes"). Sources are shown by publisher and a neutral label ("Public health fact sheet · World Health Organization"), because their titles often name a condition.
+
 ## How it works
 
 ```
-confirmed English symptoms ──► 1. RETRIEVE ──► 2. WRITE ──► 3. GUARD ──► cited guide (EN + BN)
-        + suggested specialty     BM25 over       extractive     no match → "ask your doctor"
-                                  26 topics /     (default) or   no doses, every sentence cited,
-                                  80 passages     LLM (optional) urgent rules still come first
+confirmed English symptoms ──► 1. RETRIEVE ──► 2. GENERATE ──► 3. VERIFY ──► cited guide (EN + BN)
+        + suggested specialty     BM25 over       LLM writes      every sentence cited and supported,
+                                  26 topics /     from retrieved  no doses, no condition names;
+                                  80 passages     passages only   no match / no LLM → no guide
 ```
 
 1. **Retrieve** (`backend/app/care_guide.py`, `Retriever`)
@@ -24,19 +26,16 @@ confirmed English symptoms ──► 1. RETRIEVE ──► 2. WRITE ──► 3.
    - Negated symptoms are ignored ("no fever but itchy skin" keeps only the itch). A negation stops at punctuation and at "but".
    - Topics that fit the specialty the classifier suggested get a ×1.5 boost. Other topics get ×0.5, so they need much stronger word evidence.
    - A topic is used only if it has real evidence (two specific symptom terms, or one anchor phrase such as "chest pain" or "yellow eyes") and a score of at least 5.0. Otherwise the patient sees "no matching guidance, please ask your doctor" instead of a guess.
-2. **Write**
-   - **Extractive (default, no API key):** shows the retrieved passages as written, sorted by how many of the patient's words they share. Each passage already exists in English and Bangla, so nothing is generated and nothing can be invented.
-   - **LLM (optional):** any OpenAI-compatible chat endpoint can rewrite the retrieved passages for this patient. It only sees the retrieved passages and must return JSON in which every sentence cites passage ids. `LLMWriter.validate` drops any sentence that:
-     - cites nothing, or cites an id it wasn't given
-     - contains a dose, frequency or pill count
-     - draws less than 60% of its words from the cited passages and the patient's own description
+2. **Generate** (`LLMWriter`): an LLM (Groq's `openai/gpt-oss-120b` by default, or any OpenAI-compatible chat endpoint) receives only the retrieved passages and the patient's description. It writes the guide in English and Bangla and returns JSON in which every sentence cites passage ids.
+3. **Verify** (`LLMWriter.validate`): a sentence is dropped if it
+   - cites nothing, or cites an id it wasn't given
+   - contains a dose, frequency or pill count
+   - names a disease or condition, in English or Bangla, that the patient didn't mention themselves
+   - draws less than 60% of its words from the cited passages and the patient's own description
 
-     If nothing survives, or the call fails, the extractive guide is shown instead.
-3. **Guard**
-   - Doses are blocked both in the knowledge base (checked when it loads) and in LLM output.
-   - The existing urgent-symptom rules (`safety.py`) still raise the red alert. The guide never replaces them.
+   If nothing relevant is retrieved, the patient sees "no matching guidance, please ask your doctor". If the LLM isn't configured, fails or hits a rate limit, no guide is shown ("The care guide isn't available right now"). The knowledge-base passages are never shown to patients directly. The existing urgent-symptom rules (`safety.py`) still raise the red alert either way.
 
-The page shows **why** a guide was chosen ("Matched because you mentioned: fever, pain behind the eyes, rash") and **how** it was written ("Each sentence comes from the sources above, not from an AI writing freely").
+The page shows **why** a guide was chosen ("Matched because you mentioned: fever, pain behind the eyes, rash") and **how** it was written ("Written for you by AI from the sources above. Every sentence was checked against its source").
 
 ## API
 
@@ -47,30 +46,30 @@ The page shows **why** a guide was chosen ("Matched because you mentioned: fever
 ```
 
 The response contains:
-- `status`: `ok` or `no_guidance`
-- `mode`: `extractive` or `llm`
-- `topics`: with their scores and matched words
+- `status`: `ok`, `no_guidance` (nothing relevant retrieved) or `unavailable` (LLM not configured or failed)
+- `topics`: internal topic ids and scores, for debugging only and not shown to patients
+- `retrieval.matched_words`: the patient's words that matched
 - `sections[]`: each item has `text_en`, `text_bn` and `citations`
-- `sources[]`: with `n`, `title`, `publisher`, `date` and `url`
+- `sources[]`: with `n`, `publisher`, `label_en`, `label_bn`, `date` and `url`
 - the notices
 
-The endpoint uses no ML model, so it runs on Vercel next to the rest of the API. `/api/health` reports it under `care_guide`.
+Retrieval runs locally with no ML model, and generation is one HTTPS call, so it runs on Vercel next to the rest of the API. `/api/health` reports it under `care_guide`: `ready`, or `not_configured` when no LLM key is set.
 
-## Turning on the LLM writer
+## Setting up the LLM (required for the guide)
 
-Set these environment variables, in `.env` locally or in the Vercel project settings:
+Set these environment variables, in `.env` locally or in the Vercel project settings. Never put the key in the code, because the repository is public.
 
 ```
-CARE_GUIDE_LLM_URL=https://api.openai.com/v1/chat/completions   # or any OpenAI-compatible endpoint (Groq, Together, Gemini's OpenAI endpoint, a local Ollama)
-CARE_GUIDE_LLM_KEY=...
-CARE_GUIDE_LLM_MODEL=gpt-4o-mini
+CARE_GUIDE_LLM_URL=https://api.groq.com/openai/v1/chat/completions   # or any OpenAI-compatible endpoint
+CARE_GUIDE_LLM_KEY=...                                                # Groq free plan: no card needed
+CARE_GUIDE_LLM_MODEL=openai/gpt-oss-120b
 ```
 
-Leave them empty to keep the extractive writer.
+On Groq's free plan this model is rate-limited, to about 8K tokens a minute, which is roughly 2–3 guides a minute. When a limit is hit, the guide is simply not shown for that request.
 
 ## Evaluation
 
-Run `python scripts/evaluate_care_guide.py`. Results are saved to `evaluation/care_guide_results.json`.
+Run `python scripts/evaluate_care_guide.py`. Results are saved to `evaluation/care_guide_results.json`. This measures the retrieval step and the knowledge base, with no API key needed. The generation step is checked on every call by the validator, and `tests/test_care_guide.py` covers it: uncited, unsupported, dosed and condition-naming sentences are all dropped.
 
 | Check | Result |
 |---|---|
@@ -80,11 +79,12 @@ Run `python scripts/evaluate_care_guide.py`. Results are saved to `evaluation/ca
 | … top topic belongs to the true specialty, using the specialty the app showed | **91.7%** |
 | … using the true specialty | 98.3% |
 | … with no specialty at all | 87.5% |
-| Shown sentences that are cited and dose-free (588 checked) | **100%** |
+| Knowledge-base passages that are bilingual, cited and dose-free | **80 / 80** |
 
 **Honest caveats:**
 - The retrieval test queries were written by the same person who tuned the retriever. Some phrasings, such as "a snake bit", "had a fit" and "bleeding gums", were added after the first run missed them. A fresh set written by others would be stronger evidence.
-- **Coverage is 43%** because the knowledge base has 26 topics. Many test sentences are about conditions it doesn't cover yet: sinus problems, sore throat, thyroid, acid reflux, injuries, kidney stones, conjunctivitis. Those patients see "no matching guidance", which is the safe outcome. Adding topics is the main way to raise coverage.
+- **Coverage is 43%** because the knowledge base has 26 topics. Many test sentences are about conditions it doesn't cover yet: sinus problems, sore throat, thyroid, acid reflux, injuries, kidney stones, conjunctivitis. Those patients see "no matching guidance", which is the safe outcome.
+- **The LLM's answers haven't been measured at scale.** The validator removes unsafe sentences, but a clinician should review a sample of real outputs before patients rely on them. Adding topics is the main way to raise coverage.
 - **Translation:** the Bangla passages were written alongside the English. They should be reviewed by a native speaker, and the medical content by a clinician, before real patients rely on them.
 
 ## Adding or updating a topic

@@ -287,7 +287,7 @@ function renderCareGuide() {
     parts.push(say(el("p", "care-loading"), g.message_en || "No matching guidance found. Please ask your doctor.", g.message_bn));
     box.replaceChildren(...parts); box.hidden = false; return;
   }
-  parts.push(say(el("h3"), `What to do next: ${g.topics.map(t => t.title_en).join(" · ")}`, `এরপর কী করবেন: ${g.topics.map(t => t.title_bn).join(" · ")}`));
+  parts.push(say(el("h3"), "What to do next", "এরপর কী করবেন"));
   const words = g.retrieval?.matched_words || [];
   if (words.length) {
     const line = el("p", "care-matched");
@@ -310,15 +310,13 @@ function renderCareGuide() {
   const sources = el("ol", "care-sources");
   for (const src of g.sources) {
     const li = el("li"); li.id = `care-src-${src.n}`;
-    const link = Object.assign(el("a"), { href: src.url, target: "_blank", rel: "noopener noreferrer", textContent: src.title });
+    // Publisher and a neutral label only: source titles often name a condition, and ShebaRoute doesn't diagnose.
+    const link = say(Object.assign(el("a"), { href: src.url, target: "_blank", rel: "noopener noreferrer" }), src.label_en, src.label_bn);
     li.append(link, document.createTextNode(` · ${src.publisher} · ${src.date}`)); sources.append(li);
   }
   parts.push(say(el("strong"), "Sources", "উৎস"), sources);
-  parts.push(say(el("small"), g.mode === "llm"
-    ? "Rewritten for you by AI from the sources above. Every sentence was checked against its source; anything unsupported was removed."
-    : "Each sentence comes from the sources above, not from an AI writing freely.",
-    g.mode === "llm" ? "উপরের উৎস থেকে AI আপনার জন্য সহজ করে লিখেছে। প্রতিটি বাক্য উৎসের সাথে মিলিয়ে দেখা হয়েছে; যা মেলেনি তা বাদ দেওয়া হয়েছে।"
-    : "প্রতিটি বাক্য উপরের উৎস থেকে নেওয়া, AI নিজে থেকে লেখেনি।"));
+  parts.push(say(el("small"), "Written for you by AI from the sources above. Every sentence was checked against its source; anything unsupported was removed.",
+    "উপরের উৎস থেকে AI আপনার জন্য লিখেছে। প্রতিটি বাক্য উৎসের সাথে মিলিয়ে দেখা হয়েছে; যা মেলেনি তা বাদ দেওয়া হয়েছে।"));
   parts.push(say(el("small"), g.notice_en, g.notice_bn));
   box.replaceChildren(...parts); box.hidden = false;
 }

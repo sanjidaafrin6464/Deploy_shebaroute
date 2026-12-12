@@ -1,15 +1,16 @@
-"""Cited Bangla care guide: retrieval-augmented guidance from trusted public health sources.
+"""Cited Bangla care guide: retrieval-augmented generation (RAG) from trusted public health sources.
 
 Pipeline (input -> processing -> output):
 1. Retrieve: BM25 search of the patient's confirmed English text over a curated knowledge
    base (backend/data/care_guide/knowledge_base.json), boosted for topics that match the
    specialty ShebaRoute suggested. Negated symptoms ("no fever") are ignored.
-2. Write: by default, an extractive writer assembles the retrieved passages, which already
-   exist in English and Bangla, into four sections. Nothing is generated, so nothing can
-   be invented. Optionally an LLM rewrites them for this patient (CARE_GUIDE_LLM_* env vars),
-   but every sentence it returns must cite a retrieved passage and pass a support check.
-3. Guard: no topic above the relevance threshold -> "no guidance" instead of a guess.
-   Medicine doses are never shown. The urgent-symptom rules stay in charge of emergencies.
+2. Generate: an LLM (any OpenAI-compatible chat endpoint, CARE_GUIDE_LLM_* env vars) writes
+   the guide in English and Bangla from the retrieved passages only.
+3. Verify: every sentence must cite a retrieved passage, draw most of its words from it,
+   contain no medicine dose and name no disease or condition (ShebaRoute suggests a
+   specialist; it does not diagnose). Anything else is dropped.
+If nothing relevant is retrieved, or the LLM is not configured or fails, no guide is shown.
+The knowledge-base passages are never shown to patients directly.
 """
 from __future__ import annotations
 
@@ -46,6 +47,34 @@ NOTICE_EN = ("General guidance from public health sources, matched to what you d
              "It is not a diagnosis and does not replace a doctor.")
 NOTICE_BN = ("আপনার বর্ণনার সাথে মিলিয়ে জনস্বাস্থ্য উৎস থেকে নেওয়া সাধারণ পরামর্শ। "
              "এটি রোগ নির্ণয় নয় এবং ডাক্তারের বিকল্প নয়।")
+
+# ShebaRoute does not diagnose, so the guide never names a disease or condition, unless the
+# patient used that word themselves ("I have diabetes"). English and Bangla.
+CONDITION_TERMS_EN = (
+    "dengue", "heart attack", "stroke", "hypertension", "high blood pressure", "diabetes", "diabetic", "asthma",
+    "copd", "pulmonary disease", "tuberculosis", "tb", "depression", "depressive", "anxiety disorder", "panic disorder",
+    "epilepsy", "epileptic", "migraine", "cancer", "tumour", "tumor", "cataract", "glaucoma", "retinopathy",
+    "hearing loss", "deafness", "sciatica", "arthritis", "rheumatoid", "diarrhoeal disease", "cholera", "scabies",
+    "hepatitis", "jaundice", "dementia", "alzheimer", "parkinson", "heatstroke", "heat stroke", "envenoming",
+    "urinary tract infection", "uti", "kidney infection", "cystitis", "sepsis", "infection",
+)
+CONDITION_TERMS_BN = (
+    "ডেঙ্গু", "হার্ট অ্যাটাক", "স্ট্রোক", "উচ্চ রক্তচাপ", "ডায়াবেটিস", "অ্যাজমা", "হাঁপানি", "সিওপিডি", "যক্ষ্মা", "টিবি",
+    "বিষণ্ণতা", "ডিপ্রেশন", "মৃগী", "মাইগ্রেন", "ক্যানসার", "ক্যান্সার", "টিউমার", "ছানি", "গ্লুকোমা", "বাত", "আর্থ্রাইটিস",
+    "স্ক্যাবিস", "খোসপাঁচড়া", "হেপাটাইটিস", "জন্ডিস", "ডিমেনশিয়া", "পারকিনসন", "হিটস্ট্রোক", "সংক্রমণ", "কলেরা",
+)
+CONDITION_EN = re.compile(r"\b(?:" + "|".join(re.escape(t) for t in CONDITION_TERMS_EN) + r")s?\b", re.IGNORECASE)
+CONDITION_BN = re.compile("|".join(re.escape(t) for t in CONDITION_TERMS_BN))
+
+
+def names_condition(en: str, bn: str, patient_text: str) -> bool:
+    """True if the sentence names a condition that the patient did not mention themselves."""
+    said = {m.group(0).lower().rstrip("s") for m in CONDITION_EN.finditer(patient_text)}
+    if any(m.group(0).lower().rstrip("s") not in said for m in CONDITION_EN.finditer(en)):
+        return True
+    # A Bangla condition word is allowed only if its English sentence names one the patient said.
+    return bool(CONDITION_BN.search(bn)) and not (said and CONDITION_EN.search(en))
+
 
 # Doses, frequencies and pill counts are never shown, whatever the source or model says.
 DOSE = re.compile(
@@ -275,30 +304,12 @@ class Retriever:
         return chosen, terms
 
 
-class ExtractiveWriter:
-    """Assembles retrieved passages as they are: grounded by construction."""
-    name = "extractive"
-
-    def write(self, text, query_terms, retrieved, kb):
-        query = set(query_terms)
-        sections = {key: [] for key in SECTION_KEYS}
-        for hit in retrieved:
-            for passage in hit.topic.passages:
-                sections[passage["section"]].append((len(query & passage["terms"]), hit.score, passage, hit.topic.source))
-        out = {}
-        for key, items in sections.items():
-            items.sort(key=lambda item: (-item[0], -item[1]))
-            out[key] = [{"en": p["en"], "bn": p["bn"], "passages": [p["id"]], "sources": [src]} for _, _, p, src in items[:MAX_ITEMS_PER_SECTION]]
-        return out
-
-
 class LLMWriter:
-    """Optional: an OpenAI-compatible chat model tailors the retrieved passages to the patient.
+    """The generation step: an OpenAI-compatible chat model writes the guide from retrieved passages.
 
     It may only rephrase and combine. Every sentence must cite passage ids it was given,
-    must not contain doses, and most of its words must come from the cited passages or
-    the patient's own description. Anything else is dropped; if nothing survives, the
-    caller falls back to the extractive writer.
+    must not contain doses or name a condition, and most of its words must come from the
+    cited passages or the patient's own description. Anything else is dropped.
     """
     name = "llm"
     MIN_SUPPORT = 0.6
@@ -314,7 +325,10 @@ class LLMWriter:
         return (
             "You write a short care guide for a patient in Bangladesh, in plain English and natural Bangla.\n"
             "Use ONLY the numbered passages below. Do not add any medical fact that is not in them.\n"
-            "Never give medicine doses, frequencies or pill counts. Do not diagnose.\n"
+            "Never give medicine doses, frequencies or pill counts.\n"
+            "Do not diagnose. NEVER name any disease or condition (for example dengue, diabetes, stroke, heart attack, asthma, "
+            "tuberculosis, cancer, hepatitis, infection) in English or Bangla, even though the passages do, unless the patient "
+            "used that word. Describe only the signs to watch for and the actions to take, e.g. 'If the fever goes down but ...'.\n"
             "Pick the passages that fit this patient and rephrase them simply, mentioning the patient's own symptoms where it helps.\n"
             f"Sections: {', '.join(SECTION_KEYS)} (warning = when to get care now; self_care = what to do while waiting; "
             "avoid = what not to do; ask = what to tell or ask the doctor). At most 3 items per section.\n"
@@ -344,6 +358,8 @@ class LLMWriter:
                 cites = [c for c in item.get("cite", []) if c in passages] if isinstance(item.get("cite"), list) else []
                 if not en or not bn or not cites or DOSE.search(en) or DOSE.search(bn):
                     continue
+                if names_condition(en, bn, text):
+                    continue
                 words = set(tokenize(en))
                 support = set().union(*(passages[c][0]["terms"] for c in cites)) | allowed_extra
                 if words and len(words & support) / len(words) < self.MIN_SUPPORT:
@@ -360,50 +376,54 @@ class CareGuide:
     def __init__(self, kb: KnowledgeBase | None = None, llm: LLMWriter | None = None):
         self.kb = kb or KnowledgeBase()
         self.retriever = Retriever(self.kb)
-        self.extractive = ExtractiveWriter()
         self.llm = llm
 
     @classmethod
     def from_settings(cls, settings):
         llm = None
         if getattr(settings, "care_guide_llm_url", "") and getattr(settings, "care_guide_llm_key", ""):
-            llm = LLMWriter(settings.care_guide_llm_url, settings.care_guide_llm_key, settings.care_guide_llm_model or "gpt-4o-mini")
+            llm = LLMWriter(settings.care_guide_llm_url, settings.care_guide_llm_key, settings.care_guide_llm_model or "openai/gpt-oss-120b")
         return cls(llm=llm)
 
     def health(self):
-        return {"status": "ready", "topics": len(self.kb.topics), "sources": len(self.kb.sources),
-                "writer": "llm" if self.llm else "extractive", "knowledge_base_version": self.kb.version}
+        return {"status": "ready" if self.llm else "not_configured", "topics": len(self.kb.topics),
+                "sources": len(self.kb.sources), "writer": "llm" if self.llm else None,
+                "knowledge_base_version": self.kb.version}
 
     def build(self, text: str, specialty: str | None = None, urgency: str | None = None) -> dict:
         retrieved, terms = self.retriever.search(text, specialty)
         base = {"specialty": specialty, "notice_en": NOTICE_EN, "notice_bn": NOTICE_BN,
-                "emergency_first": urgency == "urgent"}
+                "emergency_first": urgency == "urgent", "topics": [{"id": h.topic.id, "score": round(h.score, 2)} for h in retrieved],
+                "retrieval": {"method": "bm25+specialty_boost",
+                              "matched_words": list(dict.fromkeys(w for h in retrieved for w in h.matched))}}
         if not retrieved:
-            return {**base, "status": "no_guidance", "mode": None, "topics": [], "sections": [], "sources": [],
+            return {**base, "status": "no_guidance", "mode": None, "sections": [], "sources": [],
                     "message_en": "We couldn't find guidance from our trusted sources that matches your description. Please ask your doctor.",
-                    "message_bn": "আপনার বর্ণনার সাথে মেলে এমন পরামর্শ আমাদের নির্ভরযোগ্য উৎসে পাওয়া যায়নি। অনুগ্রহ করে ডাক্তারকে জিজ্ঞেস করুন।",
-                    "retrieval": {"method": "bm25+specialty_boost", "matched_words": []}}
-        sections, mode = None, "extractive"
+                    "message_bn": "আপনার বর্ণনার সাথে মেলে এমন পরামর্শ আমাদের নির্ভরযোগ্য উৎসে পাওয়া যায়নি। অনুগ্রহ করে ডাক্তারকে জিজ্ঞেস করুন।"}
+        sections = None
         if self.llm is not None:
             try:
                 sections = self.llm.write(text, terms, retrieved, self.kb)
-                mode = "llm"
-                if not any(sections.values()):
-                    sections = None
-            except Exception:  # Network, quota or format problems: fall back, never fail the page.
-                logger.warning("Care guide LLM writer failed; using extractive guide.", exc_info=True)
-                sections = None
-        if sections is None:
-            sections, mode = self.extractive.write(text, terms, retrieved, self.kb), "extractive"
-        return {**base, "status": "ok", "mode": mode, **self._cite(sections, retrieved)}
+            except Exception:  # Network, quota or format problems: no guide, never a broken page.
+                logger.warning("Care guide LLM call failed.", exc_info=True)
+        if not sections or not any(sections.values()):
+            return {**base, "status": "unavailable", "mode": None, "sections": [], "sources": [],
+                    "message_en": "The care guide isn't available right now. Please follow your doctor's advice.",
+                    "message_bn": "এই মুহূর্তে যত্নের নির্দেশিকা পাওয়া যাচ্ছে না। অনুগ্রহ করে ডাক্তারের পরামর্শ মেনে চলুন।"}
+        return {**base, "status": "ok", "mode": "llm", **self._cite(sections)}
 
-    def _cite(self, sections, retrieved):
+    def _cite(self, sections):
         numbers, sources = {}, []
 
         def number(source_id):
             if source_id not in numbers:
                 numbers[source_id] = len(numbers) + 1
-                sources.append({"n": numbers[source_id], "id": source_id, **self.kb.sources[source_id]})
+                src = self.kb.sources[source_id]
+                # The source title often names a condition, so patients see the publisher, not the title.
+                sources.append({"n": numbers[source_id], "id": source_id, "publisher": src["publisher"],
+                                "date": src["date"], "url": src["url"],
+                                "label_en": "Public health fact sheet" if "WHO" in src["publisher"] or "World Health" in src["publisher"] else "Patient health page",
+                                "label_bn": "জনস্বাস্থ্য তথ্যপত্র" if "WHO" in src["publisher"] or "World Health" in src["publisher"] else "রোগীদের স্বাস্থ্য তথ্য"})
             return numbers[source_id]
 
         out = []
@@ -412,8 +432,4 @@ class CareGuide:
                       "passage_ids": i["passages"]} for i in sections.get(key, [])]
             if items:
                 out.append({"key": key, "title_en": title_en, "title_bn": title_bn, "items": items})
-        matched = list(dict.fromkeys(w for hit in retrieved for w in hit.matched))
-        return {"topics": [{"id": h.topic.id, "title_en": h.topic.title_en, "title_bn": h.topic.title_bn,
-                            "score": round(h.score, 2), "matched_words": h.matched} for h in retrieved],
-                "sections": out, "sources": sources,
-                "retrieval": {"method": "bm25+specialty_boost", "matched_words": matched}}
+        return {"sections": out, "sources": sources}

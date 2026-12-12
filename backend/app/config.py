@@ -50,8 +50,8 @@ class Settings:
     appointments_token: str = ""
     # Default: read-only doctor CSV + demo confirmation, with no request storage.
     appointments_mode: str = "demo"
-    # Optional LLM writer for the cited care guide (any OpenAI-compatible chat endpoint).
-    # Empty = the extractive writer, which shows retrieved passages verbatim and needs no key.
+    # LLM for the cited care guide (any OpenAI-compatible chat endpoint, e.g. Groq).
+    # Empty = no care guide is shown; retrieval still runs. Never commit the key.
     care_guide_llm_url: str = ""
     care_guide_llm_key: str = ""
     care_guide_llm_model: str = ""

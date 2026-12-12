@@ -27,8 +27,10 @@
     "coverage": 0.4,
     "top_topic_matches_true_specialty": 0.875
   },
-  "grounding": {
-    "items_checked": 588,
-    "cited_and_dose_free": 1.0
+  "knowledge_base_checks": {
+    "passages": 80,
+    "bilingual": 80,
+    "dose_free": 80,
+    "with_source_url": 80
   }
 }

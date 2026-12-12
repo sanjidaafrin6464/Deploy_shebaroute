@@ -28,7 +28,7 @@ Open **http://127.0.0.1:8000/symptoms** for the larger symptom form. The landing
 - Bangla text translated using `facebook/m2m100_418M`, a built-in Transformers model with source `bn` and forced target `en`.
 - Microphone-only Bangla audio translated directly to English by Whisper medium INT8 CPU (`language="bn", task="translate"`), followed by editable English review before prediction. Voice bypasses M2M100. No audio-file upload or playback widget.
 - Larger dedicated `/symptoms` page and the original cream/ink/burnt-orange design.
-- **Cited Bangla care guide (RAG):** after the specialty result, warning signs, self-care, what to avoid and what to tell the doctor, retrieved from WHO/NHS sources with numbered citations, in Bangla and English. Runs with no API key; an LLM writer is optional and fact-checked against its sources. See [CARE_GUIDE.md](CARE_GUIDE.md).
+- **Cited Bangla care guide (RAG):** after the specialty result, an LLM writes warning signs, self-care, what to avoid and what to tell the doctor from passages retrieved from WHO/NHS sources, in Bangla and English. Every sentence is cited and checked against its source, and the guide never names a disease. Needs an LLM key (Groq's free plan works). See [CARE_GUIDE.md](CARE_GUIDE.md).
 - Real Google Places hospital discovery, fictional Bangladeshi-style profiles with Dhaka chamber addresses, cherry-red CSV appointment requests, request history/cancellation and double-booking prevention. Optional existing partner inbox; no payment integration.
 
 
