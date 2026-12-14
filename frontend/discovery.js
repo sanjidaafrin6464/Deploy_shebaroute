@@ -361,6 +361,16 @@
       el("my-appointments").scrollIntoView({ behavior: "smooth", block: "nearest" });
     } catch (error) { message("doctor-error", error.message); }
   }
+  // Used by the AI booking assistant (agent.js): open the normal booking form with the
+  // assistant's doctor and time already chosen. The patient still enters their details and confirms.
+  window.ShebaBooking = {
+    async open(doctorId, slot) {
+      await openBooking(doctorId);
+      if (slot && state.slots.some(s => s.starts_at === slot && s.available)) {
+        el("booking-date").value = slot.slice(0, 10); updateTimes(); el("booking-time").value = slot;
+      }
+    },
+  };
   el("show-my-appointments").addEventListener("click", loadMyAppointments);
   el("refresh-appointments").addEventListener("click", loadMyAppointments);
 })();

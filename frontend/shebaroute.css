@@ -803,3 +803,32 @@ a.bn-tile:active { transform: scale(.98); }
 .care-sources a { color: var(--accent); }
 .care-guide small { color: var(--muted); font-size: 13px; }
 .care-guide .care-loading { color: var(--muted); font-size: 15px; }
+
+/* ---------- AI booking assistant (agent) ---------- */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.care-choice.agent-choice { background: rgba(111, 231, 191, .18); color: var(--on-dark); box-shadow: inset 0 0 0 1.5px var(--mint); }
+.care-choice.agent-choice .choice-index { color: var(--mint); }
+.care-choice.agent-choice[aria-expanded="true"] { box-shadow: inset 0 0 0 3px var(--mint); }
+.agent-log { display: flex; flex-direction: column; gap: 10px; max-height: 560px; overflow-y: auto; padding: 2px; }
+.agent-msg { max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.45; }
+.agent-bot { align-self: flex-start; background: var(--tile); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); border-bottom-left-radius: 4px; }
+.agent-user { align-self: flex-end; background: var(--mint); color: #0B3F4B; border-bottom-right-radius: 4px; }
+.agent-urgent { background: var(--warn-soft); color: var(--warn-text); box-shadow: none; font-weight: 500; }
+.agent-thinking { color: var(--muted); font-style: italic; }
+.agent-steps { align-self: stretch; border-left: 3px solid var(--mint); padding: 4px 0 4px 12px; font-size: 14px; color: var(--muted); }
+.agent-steps-title { font-weight: 600; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.agent-steps ol { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.agent-step { animation: agent-in .3s ease-out; }
+@keyframes agent-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.agent-proposal { align-self: stretch; background: var(--tile); border-radius: var(--radius-sm); padding: 14px 16px; box-shadow: inset 0 0 0 2px var(--mint); display: flex; flex-direction: column; gap: 4px; color: var(--text); }
+.agent-proposal .eyebrow { color: var(--accent); }
+.agent-proposal h4 { font-size: 18px; }
+.agent-when { font-weight: 600; }
+.agent-chamber { font-size: 14px; color: var(--muted); }
+.agent-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.agent-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.agent-chip { border: 0; border-radius: 999px; padding: 8px 14px; font-size: 14px; background: var(--tile); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+.agent-chip:hover { box-shadow: inset 0 0 0 1.5px var(--mint); }
+.agent-form { display: flex; gap: 8px; }
+.agent-form input { flex: 1; min-width: 0; }
+.agent-form .primary-action { width: auto; flex: 0 0 auto; padding: 0 22px; }

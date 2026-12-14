@@ -4,6 +4,7 @@ import logging
 import tempfile
 from contextlib import asynccontextmanager
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, File, UploadFile, Request
 from fastapi.exceptions import RequestValidationError
@@ -21,6 +22,7 @@ from .text import BENGALI, clean_text, english_script_check
 from .discovery_api import install_discovery
 from .translation_review import review_hints
 from .care_guide import CareGuide
+from .booking_agent import BookingAgent
 
 logger = logging.getLogger(__name__)
 ALLOWED_AUDIO = {".wav", ".mp3", ".m4a", ".webm", ".ogg", ".opus", ".flac", ".aac", ".mp4"}
@@ -77,6 +79,45 @@ class CareGuideInput(BaseModel):
         return value
 
 
+class AgentTurn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    role: Literal["user", "assistant"]
+    content: StrictStr
+
+    @field_validator("content")
+    @classmethod
+    def short(cls, value):
+        return value[:600]
+
+
+class BookingAgentInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    message: StrictStr
+    history: list[AgentTurn] = []
+    specialty: StrictStr | None = None
+    urgency: Literal["urgent", "caution", ""] | None = None
+
+    @field_validator("message")
+    @classmethod
+    def request_text(cls, value):
+        value = " ".join(value.split())
+        if not 2 <= len(value) <= 400:
+            raise ValueError("Write your request in 2 to 400 characters.")
+        return value
+
+    @field_validator("history")
+    @classmethod
+    def recent(cls, value):
+        return value[-8:]
+
+    @field_validator("specialty")
+    @classmethod
+    def specialty_name(cls, value):
+        if value is not None and len(value) > 60:
+            raise ValueError("Invalid specialty.")
+        return value
+
+
 class BanglaInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     bangla_text: StrictStr
@@ -114,6 +155,9 @@ def create_app(settings: Settings | None = None):
     app.state.models = registry
     app.state.care_guide = CareGuide.from_settings(settings)
     install_discovery(app, settings)
+    # The booking agent uses the same LLM settings as the care guide (CARE_GUIDE_LLM_*).
+    app.state.booking_agent = BookingAgent(app.state.demo_doctors, settings.care_guide_llm_url,
+                                           settings.care_guide_llm_key, settings.care_guide_llm_model)
 
     @app.exception_handler(ServiceError)
     async def service_error(request, error):
@@ -153,7 +197,16 @@ def create_app(settings: Settings | None = None):
                                "google_maps_configured": bool(settings.google_maps_browser_key),
                                "demo_doctors": app.state.demo_doctors.health()}
         result["care_guide"] = app.state.care_guide.health()
+        result["booking_agent"] = app.state.booking_agent.health()
         return result
+
+    @app.post("/api/agent/booking")
+    async def booking_agent(payload: BookingAgentInput, request: Request):
+        origin = request.headers.get("origin")
+        if request.headers.get("sec-fetch-site") == "cross-site" or (origin and urlsplit(origin).netloc != request.url.netloc):
+            raise ServiceError("Use the booking assistant from this website.", "invalid_origin", 403)
+        return await run_in_threadpool(app.state.booking_agent.run, payload.message,
+                                       [turn.model_dump() for turn in payload.history], payload.specialty, payload.urgency)
 
     @app.post("/api/care-guide")
     async def care_guide(payload: CareGuideInput):
