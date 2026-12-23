@@ -33,3 +33,21 @@ With the cloud engine on, patients' voice recordings, which can describe health 
 ## Before relying on it: measure
 
 Record 10–15 team members reading the same known Bangla symptom sentences on a phone. Run each recording through both engines (switch `SPEECH_API_URL` on and off) and count the wrong words against the known text. Keep the engine that gets more words right. Neither engine has been measured on ShebaRoute recordings yet.
+
+## Translation (Bangla ↔ English)
+
+Both directions now use the same LLM as the care guide (`CARE_GUIDE_LLM_*`, e.g. Groq `openai/gpt-oss-120b`):
+
+- **Bangla → English:** typed Bangla, and the Bangla words from cloud speech.
+- **English → Bangla read-back:** the "What we understood" line the patient confirms.
+
+The small M2M100 model got symptom words badly wrong in testing. For example, it read back "urine" as নদী ("river") and "chest" as চোখ ("eye").
+
+The LLM is told to translate faithfully: keep every symptom, body part, number, duration and negation, and add nothing. Its output is rejected if any of these hold:
+- it's in the wrong script
+- it's empty
+- its length is far off the source's
+
+When that happens, or when the call fails, M2M100 is used instead. `/api/health` shows `llm_translation.status`. Set `TRANSLATION_LLM=off` to go back to M2M100 only.
+
+**Privacy:** with this on, the text being translated is sent to the LLM provider.

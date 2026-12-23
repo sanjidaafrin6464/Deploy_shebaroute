@@ -22,7 +22,11 @@ const state = { mode: "voice", busy: false, health: null, request: null, generat
 function showError(en, bn) { if (!en) { $("error").textContent = ""; $("error").hidden = true; return; } say("error", en, bn); $("error").hidden = false; }
 function clearResults() { state.careGuide = null; state.careGeneration = (state.careGeneration || 0) + 1; $("care-guide").hidden = true; $("care-guide").replaceChildren(); $("results").hidden = true; $("result-cards").replaceChildren(); $("result-alert").hidden = true; $("result-guidance").hidden = true; document.dispatchEvent(new Event("careroute:prediction-cleared")); }
 function resetReview() { state.readbackGeneration = (state.readbackGeneration || 0) + 1; $("readback").hidden = true; $("readback-text").textContent = ""; $("review-section").hidden = true; $("review-input").value = ""; $("translation-confirmed").checked = false; clearResults(); }
-function serviceReady(name) { return state.health?.models?.[name]?.status === "ready"; }
+function serviceReady(name) {
+  // Translation also works through the LLM translator (M2M100 is then only the backup).
+  if (name === "text_translation" && state.health?.llm_translation?.status === "ready") return true;
+  return state.health?.models?.[name]?.status === "ready";
+}
 function englishText() { return (state.mode === "english" ? $("english-input").value : $("review-input").value).trim(); }
 function recording() { return state.recorder?.state === "recording"; }
 function syncControls() {

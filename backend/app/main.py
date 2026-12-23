@@ -1,6 +1,7 @@
 import asyncio
 import contextlib
 import logging
+import os
 import tempfile
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -24,6 +25,7 @@ from .translation_review import review_hints
 from .care_guide import CareGuide
 from .booking_agent import BookingAgent
 from .services.cloud_speech import CloudSpeech, CloudSpeechError
+from .services.llm_translation import LLMTranslator, TranslationError
 
 logger = logging.getLogger(__name__)
 ALLOWED_AUDIO = {".wav", ".mp3", ".m4a", ".webm", ".ogg", ".opus", ".flac", ".aac", ".mp4"}
@@ -163,6 +165,26 @@ def create_app(settings: Settings | None = None):
             and urlsplit(settings.speech_api_url).netloc == urlsplit(settings.care_guide_llm_url).netloc:
         speech_key = settings.care_guide_llm_key  # same provider (e.g. Groq): reuse its key
     app.state.cloud_speech = CloudSpeech(settings.speech_api_url, speech_key, settings.speech_api_model)
+    # LLM translation (same endpoint as the care guide) unless TRANSLATION_LLM=off; M2M100 stays as backup.
+    use_llm = os.getenv("TRANSLATION_LLM", "on").strip().lower() not in ("off", "0", "false", "no")
+    app.state.llm_translator = LLMTranslator(settings.care_guide_llm_url, settings.care_guide_llm_key,
+                                             settings.care_guide_llm_model) if use_llm else LLMTranslator()
+
+    def translate_to_english(bangla: str) -> str:
+        if app.state.llm_translator.configured:
+            try:
+                return app.state.llm_translator.to_english(bangla)
+            except TranslationError as error:
+                logging.getLogger(__name__).warning("LLM translation unavailable (%s); using M2M100.", error)
+        return registry.run("text_translation", "translate", bangla)
+
+    def translate_to_bangla(english: str) -> str:
+        if app.state.llm_translator.configured:
+            try:
+                return app.state.llm_translator.to_bangla(english)
+            except TranslationError as error:
+                logging.getLogger(__name__).warning("LLM read-back unavailable (%s); using M2M100.", error)
+        return registry.run("text_translation", "to_bangla", english)
     app.state.booking_agent = BookingAgent(app.state.demo_doctors, settings.care_guide_llm_url,
                                            settings.care_guide_llm_key, settings.care_guide_llm_model)
 
@@ -206,6 +228,7 @@ def create_app(settings: Settings | None = None):
         result["care_guide"] = app.state.care_guide.health()
         result["booking_agent"] = app.state.booking_agent.health()
         result["cloud_speech"] = app.state.cloud_speech.health()
+        result["llm_translation"] = app.state.llm_translator.health()
         return result
 
     @app.post("/api/agent/booking")
@@ -228,13 +251,13 @@ def create_app(settings: Settings | None = None):
 
     @app.post("/api/translate")
     async def translate(payload: BanglaInput):
-        text = await run_in_threadpool(registry.run, "text_translation", "translate", payload.bangla_text)
+        text = await run_in_threadpool(translate_to_english, payload.bangla_text)
         return {"english_text": text, "source_language": "bn", "target_language": "en", "requires_review": True,
                 "review_hints": review_hints(payload.bangla_text, text)}
 
     @app.post("/api/readback")
     async def readback(payload: ReadbackInput):
-        text = await run_in_threadpool(registry.run, "text_translation", "to_bangla", payload.english_text)
+        text = await run_in_threadpool(translate_to_bangla, payload.english_text)
         return {"bangla_text": text, "source_language": "en", "target_language": "bn"}
 
     @app.post("/api/transcribe")
@@ -262,7 +285,7 @@ def create_app(settings: Settings | None = None):
                 # Any failure falls through to the app's own Whisper below.
                 try:
                     bangla = await run_in_threadpool(cloud.transcribe_bangla, str(temporary))
-                    english = await run_in_threadpool(registry.run, "text_translation", "translate", bangla)
+                    english = await run_in_threadpool(translate_to_english, bangla)
                     return {"english_text": english, "bangla_text": bangla, "speech_model": cloud.model,
                             "source_language": "bn", "target_language": "en", "requires_review": True,
                             "review_hints": [f"We heard (in Bangla): {bangla}"] + review_hints(bangla, english),
