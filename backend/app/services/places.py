@@ -15,7 +15,7 @@ SPECIALTY_QUERIES = {
     "Cardiology": "cardiology heart hospital",
     "Dermatology": "dermatology skin clinic",
     "ENT": "ENT ear nose throat hospital",
-    "Emergency Medicine": "hospital emergency",
+    "General Medicine": "medicine specialist hospital",
     "Endocrinology": "diabetes endocrinology hospital",
     "Gastroenterology": "gastroenterology liver hospital",
     "Mental Health": "psychiatry mental health hospital",

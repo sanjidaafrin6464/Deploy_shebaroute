@@ -4,7 +4,7 @@ import re
 from collections import Counter
 from pathlib import Path
 from ..errors import ServiceError
-from ..labels import labels_from_config
+from ..labels import labels_from_config, public_label, public_labels
 
 DEMO_NOTICE = "DEMO DATA. All doctor profiles, qualifications, affiliations, addresses and stored coordinates are fictional."
 
@@ -21,7 +21,7 @@ class DemoDoctors:
             self.verified = config_path.is_file()
             if not self.verified:
                 config_path = data_dir / "provided_model_labels.json"
-            mapping = labels_from_config(config_path)
+            mapping = public_labels(labels_from_config(config_path))
             self.labels = list(mapping.values())
             self.label_source = "trained_model_config" if self.verified else "user_provided_unverified"
             with (data_dir / "demo_doctors.csv").open(encoding="utf-8", newline="") as stream:
@@ -59,7 +59,7 @@ class DemoDoctors:
 
     def require(self):
         if self.label_provider is not None:
-            mapping = self.label_provider()
+            mapping = public_labels(self.label_provider())
             actual = list(mapping.values())
             counts = Counter(row["specialty"] for row in self.items.values())
             if set(counts) != set(actual) or any(counts[label] < 5 for label in actual):
@@ -74,6 +74,7 @@ class DemoDoctors:
 
     def listing(self, specialty=None):
         self.require()
+        specialty = public_label(specialty)
         if specialty is not None and specialty not in self.labels:
             raise ServiceError("This specialty is not in the saved label mapping. Check the model and reseed the CSV.")
         return {"doctors": [row for row in self.items.values() if specialty is None or row["specialty"] == specialty],

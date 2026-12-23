@@ -1,6 +1,6 @@
 {
   "is_demo": true,
-  "doctor_count": 70,
+  "doctor_count": 210,
   "specialty_count": 14,
   "id2label": {
     "0": "Cardiology",
@@ -17,6 +17,9 @@
     "11": "Pulmonology",
     "12": "Rheumatology",
     "13": "Urology"
+  },
+  "public_names": {
+    "Emergency Medicine": "General Medicine"
   },
   "label_source": "trained_model_config",
   "config_sha256": "97b32f8d15de3cf9fbd64f3aa0dac209f3a3ff4cbfbba402eef6c25fe5bd879b",

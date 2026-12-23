@@ -22,6 +22,8 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .labels import public_label
+
 logger = logging.getLogger(__name__)
 
 KB_PATH = Path(__file__).resolve().parents[1] / "data" / "care_guide" / "knowledge_base.json"
@@ -279,6 +281,7 @@ class Retriever:
         self.kb = kb
 
     def search(self, text: str, specialty: str | None = None):
+        specialty = public_label(specialty)
         terms, originals = tokenize(text, keep_original=True)
         ranked = []
         for topic in self.kb.topics:

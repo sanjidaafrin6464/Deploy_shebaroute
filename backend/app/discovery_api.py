@@ -4,6 +4,7 @@ from typing import Literal
 from urllib.parse import urlsplit
 from fastapi import APIRouter, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from .labels import public_label
 from .errors import ServiceError
 from .services.appointments import DemoAppointments
 from .services.demo_doctors import DemoDoctors
@@ -38,7 +39,7 @@ class AppointmentInput(BaseModel):
     def specialty_name(cls, value):
         if value is not None and len(value) > 60:
             raise ValueError("Invalid specialty.")
-        return value
+        return public_label(value)
 
     @field_validator("patient_name")
     @classmethod
@@ -117,7 +118,7 @@ def install_discovery(app, settings):
                radius_km: int = Query(5), specialty: str | None = Query(None, max_length=60)):
         if radius_km not in (2, 5, 10, 25):
             raise ServiceError("Choose a radius of 2, 5, 10 or 25 km.")
-        return app.state.places.nearby(latitude, longitude, radius_km, specialty)
+        return app.state.places.nearby(latitude, longitude, radius_km, public_label(specialty))
 
     @router.get("/places/locations")
     def locations(q: str = Query(..., min_length=3, max_length=160)):
@@ -131,7 +132,7 @@ def install_discovery(app, settings):
 
     @router.get("/demo/doctors")
     def doctor_list(specialty: str | None = Query(None, max_length=100)):
-        return doctors.listing(specialty)
+        return doctors.listing(public_label(specialty))
 
     @router.get("/demo/doctors/{doctor_id}")
     def doctor_details(doctor_id: str):

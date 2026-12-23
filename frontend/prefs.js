@@ -72,7 +72,7 @@
   // Patient-friendly Bangla names for the model's 14 specialties.
   const specialtyBn = {
   "Cardiology": "হৃদরোগ বিশেষজ্ঞ", "Dermatology": "চর্মরোগ বিশেষজ্ঞ", "ENT": "নাক-কান-গলা বিশেষজ্ঞ",
-  "Emergency Medicine": "জরুরি বিভাগ", "Endocrinology": "হরমোন ও ডায়াবেটিস বিশেষজ্ঞ", "Gastroenterology": "পেট ও লিভার বিশেষজ্ঞ",
+  "General Medicine": "মেডিসিন বিশেষজ্ঞ", "Emergency Medicine": "মেডিসিন বিশেষজ্ঞ", "Endocrinology": "হরমোন ও ডায়াবেটিস বিশেষজ্ঞ", "Gastroenterology": "পেট ও লিভার বিশেষজ্ঞ",
   "Mental Health": "মানসিক স্বাস্থ্য বিশেষজ্ঞ", "Neurology": "স্নায়ুরোগ বিশেষজ্ঞ", "Oncology": "ক্যান্সার বিশেষজ্ঞ",
   "Ophthalmology": "চক্ষু বিশেষজ্ঞ", "Orthopedics": "হাড় ও জোড়া বিশেষজ্ঞ", "Pulmonology": "বক্ষব্যাধি বিশেষজ্ঞ",
   "Rheumatology": "বাতরোগ বিশেষজ্ঞ", "Urology": "কিডনি ও মূত্রনালি বিশেষজ্ঞ",

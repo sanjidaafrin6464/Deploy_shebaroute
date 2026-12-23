@@ -16,6 +16,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
 from starlette.concurrency import run_in_threadpool
 
+from .labels import public_label, public_prediction
 from .config import ROOT, Settings
 from .errors import ServiceError
 from .services.registry import ModelRegistry
@@ -79,7 +80,7 @@ class CareGuideInput(BaseModel):
     def specialty_name(cls, value):
         if value is not None and len(value) > 60:
             raise ValueError("Invalid specialty.")
-        return value
+        return public_label(value)
 
 
 class AgentTurn(BaseModel):
@@ -119,7 +120,7 @@ class BookingAgentInput(BaseModel):
     def specialty_name(cls, value):
         if value is not None and len(value) > 60:
             raise ValueError("Invalid specialty.")
-        return value
+        return public_label(value)
 
 
 class BanglaInput(BaseModel):
@@ -247,7 +248,7 @@ def create_app(settings: Settings | None = None):
 
     @app.post("/api/predict")
     async def predict(payload: EnglishInput):
-        return await run_in_threadpool(registry.run, "classifier", "predict", payload.english_symptoms)
+        return public_prediction(await run_in_threadpool(registry.run, "classifier", "predict", payload.english_symptoms))
 
     @app.post("/api/translate")
     async def translate(payload: BanglaInput):

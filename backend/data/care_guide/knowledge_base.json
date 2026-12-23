@@ -160,7 +160,7 @@
    "title_bn": "ডেঙ্গু",
    "source": "who-dengue",
    "specialties": [
-    "Emergency Medicine",
+    "General Medicine",
     "Gastroenterology",
     "Dermatology",
     "Rheumatology",
@@ -208,7 +208,7 @@
    "source": "who-cvd",
    "specialties": [
     "Cardiology",
-    "Emergency Medicine"
+    "General Medicine"
    ],
    "symptoms": "chest pain chest discomfort chest pressure chest tightness heart left arm pain shoulder pain elbow jaw pain back pain shortness of breath breathless cold sweat sweating nausea lightheaded faint pale",
    "passages": [
@@ -242,7 +242,7 @@
    "source": "who-cvd",
    "specialties": [
     "Neurology",
-    "Emergency Medicine"
+    "General Medicine"
    ],
    "symptoms": "sudden weakness numbness numb face arm leg one side drooping confusion confused trouble speaking slurred speech trouble seeing vision dizziness dizzy balance trouble walking severe headache fainting",
    "passages": [
@@ -633,7 +633,7 @@
    "source": "who-diarrhoea",
    "specialties": [
     "Gastroenterology",
-    "Emergency Medicine"
+    "General Medicine"
    ],
    "symptoms": "diarrhoea diarrhea loose motion loose stool watery stool stomach upset vomiting dehydration sunken eyes thirsty drowsy",
    "passages": [
@@ -689,7 +689,7 @@
    "title_bn": "সাপে কাটা",
    "source": "who-snakebite",
    "specialties": [
-    "Emergency Medicine"
+    "General Medicine"
    ],
    "symptoms": "snake snakebite snake bite bitten by a snake",
    "passages": [
@@ -707,7 +707,7 @@
    "title_bn": "পুড়ে যাওয়া",
    "source": "who-burns",
    "specialties": [
-    "Emergency Medicine",
+    "General Medicine",
     "Dermatology"
    ],
    "symptoms": "burn burns burned burnt scald scalded hot water hot oil fire flame chemical burn electric shock blister blisters",
@@ -882,7 +882,7 @@
    "title_bn": "গরমজনিত অসুস্থতা",
    "source": "who-heat",
    "specialties": [
-    "Emergency Medicine"
+    "General Medicine"
    ],
    "anchors": "heatstroke, heat stroke, in the sun",
    "symptoms": "heat heatstroke heat stroke sun worked in the sun very hot hot weather heatwave confused collapsed sweating dizzy thirsty outdoor work",

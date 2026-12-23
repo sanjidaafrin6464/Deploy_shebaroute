@@ -12,7 +12,7 @@ import httpx
 from fastapi.testclient import TestClient
 from backend.app.config import ROOT, Settings
 from backend.app.main import create_app
-from backend.app.labels import labels_from_config
+from backend.app.labels import labels_from_config, public_label, public_labels
 from backend.app.services.demo_doctors import DemoDoctors
 from backend.app.services.appointments import DemoAppointments
 from backend.app.services.places import PlacesService
@@ -50,9 +50,9 @@ class DiscoveryTests(unittest.TestCase):
     def test_catalogue_real_labels_and_unique_fictional_profiles(self):
         data = self.client.get("/api/demo/doctors").json()
         mapping = labels_from_config(self.data / "provided_model_labels.json")
-        expected = 5 * len(mapping)
+        expected = 15 * len(mapping)  # one doctor per specialty in each of the 15 demo areas
         self.assertEqual(len(data["doctors"]), expected)
-        self.assertEqual(set(data["specialties"]), set(mapping.values()))
+        self.assertEqual(set(data["specialties"]), set(public_labels(mapping).values()))
         self.assertEqual(len({d["doctor_name"] for d in data["doctors"]}), expected)
         self.assertTrue(all(d["city"] == "Dhaka" for d in data["doctors"]))
         self.assertTrue(all("Dhaka" in d["fictional_hospital_address"] for d in data["doctors"]))
@@ -60,8 +60,8 @@ class DiscoveryTests(unittest.TestCase):
         self.assertTrue(all(d["fictional_hospital_name"].startswith("DEMO ") for d in data["doctors"]))
         for specialty in mapping.values():
             rows = self.client.get("/api/demo/doctors", params={"specialty": specialty}).json()["doctors"]
-            self.assertEqual(len(rows), 5)
-            self.assertTrue(all(d["is_demo"] and d["specialty"] == specialty for d in rows))
+            self.assertEqual(len(rows), 15)  # the model's own label (Emergency Medicine) also finds General Medicine
+            self.assertTrue(all(d["is_demo"] and d["specialty"] == public_label(specialty) for d in rows))
         self.assertEqual(self.client.get("/api/demo/doctors?specialty=not-a-label").status_code, 422)
         self.assertEqual(self.client.get("/api/demo/doctors/does-not-exist").status_code, 404)
 

@@ -15,6 +15,7 @@ const REASON_BN = {
   "Thoughts of self-harm need help right now.": "নিজের ক্ষতি করার চিন্তা এলে এখনই সাহায্য নিন।",
   "Possible poisoning or overdose needs urgent care.": "বিষক্রিয়া বা অতিরিক্ত ওষুধ খেলে দ্রুত চিকিৎসা দরকার।",
   "The model ranked Emergency Medicine first for this description.": "এই বর্ণনায় মডেল জরুরি বিভাগকে প্রথমে রেখেছে।",
+  "The model rated this description as possibly urgent.": "মডেলের মতে এই বর্ণনাটি জরুরি হতে পারে।",
 };
 const state = { mode: "voice", busy: false, health: null, request: null, generation: 0,
   audio: null, micPending: false, recorder: null, stream: null, timer: null, recordGeneration: 0 };
@@ -272,7 +273,7 @@ function renderResults(data, scroll = true) {
   // One specialist for the whole page (doctor list, hospital finder, booking assistant, care guide),
   // the same one the server explains and marks as suggested first.
   const primary = typeof data.primary_specialty === "string" && data.primary_specialty
-    ? data.primary_specialty : (recommended.find(s => s !== "Emergency Medicine") || recommended[0]);
+    ? data.primary_specialty : (recommended.find(s => s !== "General Medicine") || recommended[0]);
   // A summary the patient may choose to share with a partner hospital when booking (only with consent).
   const heard = !$("readback").hidden && !$("readback-yes").disabled ? $("readback-text").textContent : "";
   const summary = { english: englishText(), bangla: heard, specialty: primary, urgency: data.urgent?.level || "" };
