@@ -55,6 +55,11 @@ class Settings:
     care_guide_llm_url: str = ""
     care_guide_llm_key: str = ""
     care_guide_llm_model: str = ""
+    # Optional cloud Bangla speech (e.g. Groq Whisper Large v3). Empty URL = off; the app's own
+    # Whisper is used. The key falls back to CARE_GUIDE_LLM_KEY when both use the same provider.
+    speech_api_url: str = ""
+    speech_api_key: str = ""
+    speech_api_model: str = ""
 
     @classmethod
     def from_env(cls):
@@ -85,5 +90,8 @@ class Settings:
             care_guide_llm_url=os.getenv("CARE_GUIDE_LLM_URL", "").strip(),
             care_guide_llm_key=os.getenv("CARE_GUIDE_LLM_KEY", "").strip(),
             care_guide_llm_model=os.getenv("CARE_GUIDE_LLM_MODEL", "").strip(),
+            speech_api_url=os.getenv("SPEECH_API_URL", "").strip(),
+            speech_api_key=os.getenv("SPEECH_API_KEY", "").strip(),
+            speech_api_model=os.getenv("SPEECH_API_MODEL", "").strip(),
             load_services=tuple(n.strip() for n in os.getenv("LOAD_SERVICES", "classifier,speech,text_translation").split(",") if n.strip()),
         )

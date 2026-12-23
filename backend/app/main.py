@@ -23,6 +23,7 @@ from .discovery_api import install_discovery
 from .translation_review import review_hints
 from .care_guide import CareGuide
 from .booking_agent import BookingAgent
+from .services.cloud_speech import CloudSpeech, CloudSpeechError
 
 logger = logging.getLogger(__name__)
 ALLOWED_AUDIO = {".wav", ".mp3", ".m4a", ".webm", ".ogg", ".opus", ".flac", ".aac", ".mp4"}
@@ -157,6 +158,11 @@ def create_app(settings: Settings | None = None):
     app.state.care_guide = CareGuide.from_settings(settings)
     install_discovery(app, settings)
     # The booking agent uses the same LLM settings as the care guide (CARE_GUIDE_LLM_*).
+    speech_key = settings.speech_api_key
+    if not speech_key and settings.speech_api_url and settings.care_guide_llm_url \
+            and urlsplit(settings.speech_api_url).netloc == urlsplit(settings.care_guide_llm_url).netloc:
+        speech_key = settings.care_guide_llm_key  # same provider (e.g. Groq): reuse its key
+    app.state.cloud_speech = CloudSpeech(settings.speech_api_url, speech_key, settings.speech_api_model)
     app.state.booking_agent = BookingAgent(app.state.demo_doctors, settings.care_guide_llm_url,
                                            settings.care_guide_llm_key, settings.care_guide_llm_model)
 
@@ -199,6 +205,7 @@ def create_app(settings: Settings | None = None):
                                "demo_doctors": app.state.demo_doctors.health()}
         result["care_guide"] = app.state.care_guide.health()
         result["booking_agent"] = app.state.booking_agent.health()
+        result["cloud_speech"] = app.state.cloud_speech.health()
         return result
 
     @app.post("/api/agent/booking")
@@ -237,7 +244,9 @@ def create_app(settings: Settings | None = None):
             suffix = Path(file.filename or "").suffix.lower()
             if suffix not in ALLOWED_AUDIO:
                 raise ServiceError("Unsupported audio format. Use WAV, MP3, M4A, WebM, OGG, FLAC, AAC or Opus.", "unsupported_audio", 415)
-            registry.get("speech")
+            cloud = app.state.cloud_speech
+            if not cloud.configured:
+                registry.get("speech")  # the app's own Whisper must be ready
             with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as output:
                 temporary = Path(output.name)
                 total = 0
@@ -248,6 +257,19 @@ def create_app(settings: Settings | None = None):
                     output.write(chunk)
             if total == 0:
                 raise ServiceError("The recording is empty. Record your symptoms first.", "empty_audio")
+            if cloud.accepts(str(temporary)):
+                # Cloud Whisper writes the Bangla words; our own translator makes the English.
+                # Any failure falls through to the app's own Whisper below.
+                try:
+                    bangla = await run_in_threadpool(cloud.transcribe_bangla, str(temporary))
+                    english = await run_in_threadpool(registry.run, "text_translation", "translate", bangla)
+                    return {"english_text": english, "bangla_text": bangla, "speech_model": cloud.model,
+                            "source_language": "bn", "target_language": "en", "requires_review": True,
+                            "review_hints": [f"We heard (in Bangla): {bangla}"] + review_hints(bangla, english),
+                            "next_step": "Review, edit and confirm the English before requesting specialty prediction."}
+                except (CloudSpeechError, ServiceError) as error:
+                    logging.getLogger(__name__).warning("Cloud speech unavailable (%s); using the app's own Whisper.", error)
+            registry.get("speech")
             if hasattr(registry, "start_speech_job"):
                 job = await run_in_threadpool(registry.start_speech_job, str(temporary))
                 return JSONResponse(job, status_code=202)

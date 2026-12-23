@@ -136,7 +136,10 @@
         data = await response.json().catch(() => ({}));
       }
       if (!response.ok || typeof data.english_text !== "string" || !data.english_text.trim()) throw new Error(data?.error?.message || "");
-      el("agent-input").value = data.english_text.trim().slice(0, 400);
+      // Show the patient's own Bangla words when the speech service gives them (they can read and fix them);
+      // the assistant understands Bangla, so they are sent as they are.
+      const heard = typeof data.bangla_text === "string" && data.bangla_text.trim() ? data.bangla_text : data.english_text;
+      el("agent-input").value = heard.trim().slice(0, 400);
       voiceStatus("Check what we understood, fix it if needed, then press Send.", "আমরা যা বুঝেছি দেখে নিন, দরকার হলে ঠিক করে পাঠান চাপুন।");
       el("agent-input").focus();
     } catch (error) {
