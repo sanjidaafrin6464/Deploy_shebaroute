@@ -13,6 +13,11 @@ EMERGENCY_NUMBER = "999"
 CLOSE_CALL_MARGIN = 0.15
 # A second specialty is only shown when the model gives it at least this score.
 SECOND_CHOICE_MIN_SCORE = 0.15
+# The model's answer counts as clear when its #1 is a real specialist (not Emergency
+# Medicine) with at least this score. A clear answer stays first even when an urgent
+# rule fires: the rule then raises the alarm and adds its specialty second, instead of
+# replacing what the model said.
+MODEL_CLEAR_SCORE = 0.30
 
 NEGATION = re.compile(r"\b(no|not|never|without|denies|deny|don't|dont|doesn't|didn't|haven't|hasn't)\b(\W+\w+){0,3}\W*$")
 
@@ -44,7 +49,8 @@ RULES = (
           r"|\b(sudden|worst)\W+(\w+\W+){0,2}?headache",
           "Neurology"),
     _rule("Fainting, seizures or loss of consciousness need urgent care.",
-          r"\b(faint\w*|unconscious\w*|passed out|pass out|seizures?|convulsion\w*)\b",
+          r"\b(faint\w*|unconscious\w*|passed out|pass out|blacked out|seizures?|convulsion\w*|fits)\b"
+          r"|\b(lost|loss of|losing|lose)\W+consciousness\b|\b(had|has|having|get|gets|got)\W+(a\W+)?fit\b",
           "Neurology"),
     _rule("Vomiting or passing blood needs urgent care.",
           r"\b(vomit\w*|throw\w* up)\W+(\w+\W+){0,2}?blood|\bblood\W+(\w+\W+){0,2}?(vomit|stool|poop)|\bblack\W+(\w+\W+){0,1}?stools?",
@@ -55,6 +61,10 @@ RULES = (
     _rule("Thoughts of self-harm need help right now.",
           r"\b(suicid\w*|kill (myself|me)|end (my|this) life|self.?harm|hurt myself|want to die)\b",
           "Mental Health"),
+    _rule("Swelling after a sting or an allergic reaction can block breathing.",
+          r"\b(sting|stung|allerg\w*|anaphyla\w*)\b.*\b(swell\w*|swollen|breath\w*)\b"
+          r"|\b(swell\w*|swollen)\b.*\b(sting|stung|allerg\w*)\b",
+          EMERGENCY_LABEL),
     _rule("Possible poisoning or overdose needs urgent care.",
           r"\b(poison\w*|overdose\w*|swallowed (pills|medicine|tablets|chemical\w*|bleach)|snake\s?bite)\b",
           EMERGENCY_LABEL),
@@ -94,6 +104,17 @@ def specialist_view(scores_by_label: dict, recommended: list[str], rule_specialt
     return {"display_scores": display, "emergency_signal": None if emergency is None else float(emergency)}
 
 
+def primary_specialty(recommended: list[str], predictions: list[dict]) -> str | None:
+    """The one specialist every part of the page uses: the doctor list, booking,
+    the care guide and the word explanation. Emergency Medicine only when nothing else is suggested."""
+    for label in recommended:
+        if label != EMERGENCY_LABEL:
+            return label
+    if recommended:
+        return recommended[0]
+    return predictions[0]["specialty"] if predictions else None
+
+
 def recommend(text: str, predictions: list[dict], labels) -> dict:
     """Combine the urgent rules with the model's ranked predictions.
 
@@ -105,7 +126,10 @@ def recommend(text: str, predictions: list[dict], labels) -> dict:
     model_urgent = bool(predictions) and predictions[0]["specialty"] == EMERGENCY_LABEL
     others = [p for p in predictions if p["specialty"] != EMERGENCY_LABEL]
 
-    recommended = []
+    # A clear model answer comes first; urgent rules add their specialty after it.
+    # When the model points to Emergency Medicine or is unsure, the rule's specialty leads.
+    model_clear = not model_urgent and bool(others) and others[0]["score"] >= MODEL_CLEAR_SCORE
+    recommended = [others[0]["specialty"]] if model_clear else []
     for rule in rules:
         if rule.specialty != EMERGENCY_LABEL and rule.specialty in known and rule.specialty not in recommended:
             recommended.append(rule.specialty)
@@ -141,6 +165,7 @@ def recommend(text: str, predictions: list[dict], labels) -> dict:
     else:
         level, reasons, message = None, [], ""
     return {
+        "primary_specialty": primary_specialty(recommended, predictions),
         "urgent": {"is_urgent": level == "urgent", "level": level, "reasons": reasons, "message": message,
                    "source": "rules" if rules else ("model" if model_urgent else None)},
         "recommended_specialties": recommended,

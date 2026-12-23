@@ -54,7 +54,7 @@ class SpecialtyClassifier:
             advice = recommend(text, predictions, self.labels.values())
             scores_by_label = {self.labels[i]: float(p) for i, p in enumerate(probabilities.cpu().tolist())}
             # Explain the specialty the patient is told to see, not a label they are not shown.
-            explained = next((s for s in advice["recommended_specialties"] if s != EMERGENCY_LABEL), predictions[0]["specialty"])
+            explained = advice["primary_specialty"]
             explained_index = next(int(i) for i, label in self.labels.items() if label == explained)
             explanation = {"specialty": explained, "method": "word_removal",
                            "words": explain(text, lambda variants: self._class_scores(variants, explained_index))}

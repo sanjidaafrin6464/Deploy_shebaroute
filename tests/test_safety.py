@@ -1,5 +1,5 @@
 import unittest
-from backend.app.safety import recommend, specialist_view, urgent_reasons
+from backend.app.safety import primary_specialty, recommend, specialist_view, urgent_reasons
 
 LABELS = ["Cardiology", "Dermatology", "ENT", "Emergency Medicine", "Endocrinology", "Gastroenterology", "Mental Health",
           "Neurology", "Oncology", "Ophthalmology", "Orthopedics", "Pulmonology", "Rheumatology", "Urology"]
@@ -32,9 +32,20 @@ class UrgentRuleTests(unittest.TestCase):
         self.assertIn("Mental Health", self.specialties("I feel sad and I want to die"))
         self.assertIn("Emergency Medicine", self.specialties("My child swallowed bleach"))
 
+    def test_loss_of_consciousness_and_fits(self):
+        for text in ("I had a fit and lost consciousness for a few minutes", "He blacked out at work",
+                     "My son has fits", "She keeps losing consciousness"):
+            self.assertIn("Neurology", self.specialties(text), text)
+
+    def test_severe_allergic_swelling_is_an_emergency(self):
+        for text in ("My face and lips are swelling after a bee sting", "I was stung and now my throat feels swollen",
+                     "After eating prawns my allergy makes it hard to breathe"):
+            self.assertIn("Emergency Medicine", self.specialties(text), text)
+
     def test_everyday_symptoms_are_not_flagged(self):
         for text in ("I have a skin rash that itches", "My knee hurts when I climb stairs", "I cough a lot at night",
-                     "My vision is blurry", "I have burning when I urinate"):
+                     "My vision is blurry", "I have burning when I urinate", "My seasonal allergies give me a runny nose",
+                     "My face is swollen from a tooth infection", "I have a skin allergy rash"):
             self.assertEqual(self.specialties(text), [], text)
 
 
@@ -83,6 +94,38 @@ class RecommendTests(unittest.TestCase):
                            ["Critical Care", "General Medicine", "Toxicology"])
         self.assertNotIn("Cardiology", result["recommended_specialties"])
         self.assertTrue(result["urgent"]["is_urgent"])
+
+
+class ModelAndRulesAgreeTests(unittest.TestCase):
+    """A clear model answer stays the suggested doctor; an urgent rule adds the alarm and a second option."""
+
+    def test_clear_model_answer_stays_first_when_a_rule_fires(self):
+        result = recommend("My chest feels tight and I wheeze when there is dust",
+                           ranked(("Pulmonology", .62), ("Cardiology", .20), ("ENT", .05)), LABELS)
+        self.assertEqual(result["recommended_specialties"], ["Pulmonology", "Cardiology"])
+        self.assertEqual(result["primary_specialty"], "Pulmonology")
+        self.assertTrue(result["urgent"]["is_urgent"])  # the 999 warning is unchanged
+
+    def test_rule_specialty_outside_the_model_top_three_is_second(self):
+        result = recommend("I have been coughing blood and losing weight",
+                           ranked(("Oncology", .55), ("Emergency Medicine", .20), ("Endocrinology", .05)), LABELS)
+        self.assertEqual(result["recommended_specialties"], ["Oncology", "Pulmonology"])
+        self.assertTrue(result["urgent"]["is_urgent"])
+
+    def test_unsure_model_lets_the_rule_lead(self):
+        result = recommend("I have chest pain", ranked(("Pulmonology", .22), ("Gastroenterology", .18), ("ENT", .10)), LABELS)
+        self.assertEqual(result["recommended_specialties"][0], "Cardiology")
+
+    def test_rule_agreeing_with_the_model_changes_nothing(self):
+        result = recommend("I have chest pain when I walk", ranked(("Cardiology", .70), ("Pulmonology", .10), ("ENT", .05)), LABELS)
+        self.assertEqual(result["recommended_specialties"], ["Cardiology"])
+
+    def test_primary_specialty_is_never_emergency_when_a_specialist_is_suggested(self):
+        self.assertEqual(primary_specialty(["Cardiology", "Gastroenterology"], []), "Cardiology")
+        self.assertEqual(primary_specialty(["Emergency Medicine"], []), "Emergency Medicine")
+        self.assertEqual(primary_specialty([], ranked(("Urology", .4))), "Urology")
+        result = recommend("odd feeling", ranked(("Emergency Medicine", .20), ("Urology", .12), ("Pulmonology", .08)), LABELS)
+        self.assertEqual(result["primary_specialty"], "Emergency Medicine")
 
 
 class SpecialistViewTests(unittest.TestCase):

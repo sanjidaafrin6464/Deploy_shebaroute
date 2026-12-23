@@ -265,11 +265,15 @@ function renderResults(data, scroll = true) {
   renderGuidance(data);
   if (!scroll) return;
   const recommended = Array.isArray(data.recommended_specialties) && data.recommended_specialties.length ? data.recommended_specialties : [data.predictions[0].specialty];
+  // One specialist for the whole page (doctor list, hospital finder, booking assistant, care guide),
+  // the same one the server explains and marks as suggested first.
+  const primary = typeof data.primary_specialty === "string" && data.primary_specialty
+    ? data.primary_specialty : (recommended.find(s => s !== "Emergency Medicine") || recommended[0]);
   // A summary the patient may choose to share with a partner hospital when booking (only with consent).
   const heard = !$("readback").hidden && !$("readback-yes").disabled ? $("readback-text").textContent : "";
-  const summary = { english: englishText(), bangla: heard, specialty: recommended[0], urgency: data.urgent?.level || "" };
-  document.dispatchEvent(new CustomEvent("careroute:prediction", { detail: { specialty: recommended[0], recommended, summary } }));
-  loadCareGuide(englishText(), recommended.find(s => s !== "Emergency Medicine") || recommended[0], data.urgent?.level || "");
+  const summary = { english: englishText(), bangla: heard, specialty: primary, urgency: data.urgent?.level || "" };
+  document.dispatchEvent(new CustomEvent("careroute:prediction", { detail: { specialty: primary, recommended, summary } }));
+  loadCareGuide(englishText(), primary, data.urgent?.level || "");
   $("results").hidden = false; $("results").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
 
