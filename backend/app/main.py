@@ -96,6 +96,7 @@ class BookingAgentInput(BaseModel):
     history: list[AgentTurn] = []
     specialty: StrictStr | None = None
     urgency: Literal["urgent", "caution", ""] | None = None
+    reply_language: Literal["bn", "en"] | None = None
 
     @field_validator("message")
     @classmethod
@@ -206,7 +207,8 @@ def create_app(settings: Settings | None = None):
         if request.headers.get("sec-fetch-site") == "cross-site" or (origin and urlsplit(origin).netloc != request.url.netloc):
             raise ServiceError("Use the booking assistant from this website.", "invalid_origin", 403)
         return await run_in_threadpool(app.state.booking_agent.run, payload.message,
-                                       [turn.model_dump() for turn in payload.history], payload.specialty, payload.urgency)
+                                       [turn.model_dump() for turn in payload.history], payload.specialty, payload.urgency,
+                                       payload.reply_language)
 
     @app.post("/api/care-guide")
     async def care_guide(payload: CareGuideInput):

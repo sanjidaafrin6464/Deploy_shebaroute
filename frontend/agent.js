@@ -6,7 +6,7 @@
   const el = id => document.getElementById(id);
   const tx = (en, bn) => (window.ShebaRoute ? window.ShebaRoute.tx(en, bn) : en);
   const spBn = name => (window.ShebaRoute && window.ShebaRoute.specialtyBn && window.ShebaRoute.specialtyBn[name]) || name;
-  const state = { specialty: null, urgency: "", history: [], busy: false };
+  const state = { specialty: null, urgency: "", history: [], busy: false, mode: "voice" };
   const dates = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", weekday: "short", day: "numeric", month: "short" });
   const times = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit", hour12: true });
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -34,7 +34,10 @@
     const list = node("ol"); box.append(list); el("agent-log").append(box);
     for (const step of steps) {  // Shown one by one so the patient can follow the agent's work.
       await sleep(350);
-      list.append(bi("li", `agent-step agent-step-${step.kind}`, step.en, step.bn)); scroll();
+      // Server step lines name the specialty in English; show the Bangla name in the Bangla line.
+      const names = (window.ShebaRoute && window.ShebaRoute.specialtyBn) || {};
+      const bn = Object.keys(names).reduce((text, en) => text.split(en).join(names[en]), step.bn || step.en);
+      list.append(bi("li", `agent-step agent-step-${step.kind}`, step.en, bn)); scroll();
     }
   }
 
@@ -64,7 +67,8 @@
     el("agent-log").append(thinking); scroll();
     try {
       const response = await fetch("/api/agent/booking", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, history: state.history, specialty: state.specialty, urgency: state.urgency || "" }),
+        body: JSON.stringify({ message: text, history: state.history, specialty: state.specialty, urgency: state.urgency || "",
+          reply_language: state.mode === "english" ? "en" : "bn" }),
         signal: AbortSignal.timeout(60000) });
       const data = await response.json();
       if (!response.ok) throw new Error(data?.error?.message || data?.detail?.[0]?.msg || "The assistant isn't available.");
@@ -82,19 +86,112 @@
         "কিছু সমস্যা হয়েছে। \"ডাক্তারের সিরিয়াল নিন\" থেকে নিজেও ডাক্তার বেছে নিতে পারেন।");
       el("agent-error").hidden = false;
     } finally {
-      state.busy = false; el("agent-send").disabled = false; scroll();
+      state.busy = false; el("agent-send").disabled = rec.busy; scroll();
     }
   }
+
+  // ---- Three ways to ask: speak Bangla, type Bangla, type English (like the symptom page) ----
+  const PLACEHOLDERS = {
+    english: ["e.g. Saturday morning in Uttara, under 800 taka", "e.g. Saturday morning in Uttara, under 800 taka"],
+    bangla: ["যেমন: শনিবার সকালে উত্তরায়, ৮০০ টাকার মধ্যে", "যেমন: শনিবার সকালে উত্তরায়, ৮০০ টাকার মধ্যে"],
+    voice: ["Your words appear here. Check them, then press Send.", "আপনার কথা এখানে লেখা হবে। দেখে নিয়ে পাঠান চাপুন।"],
+  };
+  const rec = { recorder: null, stream: null, timer: null, busy: false, abort: null };
+  function setMode(mode) {
+    if (mode !== "voice") stopMic(true);
+    state.mode = mode;
+    document.querySelectorAll("[data-agent-mode]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.agentMode === mode)));
+    el("agent-voice").hidden = mode !== "voice";
+    const input = el("agent-input"), [en, bn] = PLACEHOLDERS[mode];
+    input.dataset.enPlaceholder = en; input.dataset.bnPlaceholder = bn; input.placeholder = tx(en, bn);
+    input.lang = mode === "english" ? "en" : "bn";
+  }
+  function voiceStatus(en, bn) { const p = el("agent-voice-status"); p.dataset.en = en; p.dataset.bn = bn; p.textContent = tx(en, bn); }
+  function micLabel(recording) {
+    const mic = el("agent-mic");
+    mic.classList.toggle("recording", recording);
+    const [en, bn] = recording ? ["Stop recording", "রেকর্ড থামান"] : ["Start recording", "রেকর্ড শুরু করুন"];
+    mic.dataset.enAriaLabel = en; mic.dataset.bnAriaLabel = bn; mic.setAttribute("aria-label", tx(en, bn));
+  }
+  function stopMic(discard = false) {
+    clearInterval(rec.timer); rec.timer = null;
+    if (discard) rec.discard = true;
+    if (rec.recorder && rec.recorder.state !== "inactive") rec.recorder.stop();
+    else if (rec.stream) { rec.stream.getTracks().forEach(t => t.stop()); rec.stream = null; }
+    if (discard && rec.abort) rec.abort.abort();
+    micLabel(false);
+  }
+  // Same speech pipeline as the symptom page: Bangla audio -> Whisper -> English text the patient checks.
+  async function transcribe(file) {
+    rec.busy = true; el("agent-mic").disabled = true; el("agent-send").disabled = true;
+    voiceStatus("Listening to your recording…", "আপনার রেকর্ডিং শুনছি…");
+    const controller = rec.abort = new AbortController();
+    try {
+      const form = new FormData(); form.append("file", file, file.name);
+      let response = await fetch("/api/transcribe", { method: "POST", body: form, signal: controller.signal });
+      let data = await response.json().catch(() => ({}));
+      for (let tries = 0; response.status === 202 && data.job_id && tries < 150; tries++) {  // hosted speech runs as a job
+        await sleep(2000);
+        response = await fetch("/api/inference-jobs/" + encodeURIComponent(data.job_id), { cache: "no-store", signal: controller.signal });
+        data = await response.json().catch(() => ({}));
+      }
+      if (!response.ok || typeof data.english_text !== "string" || !data.english_text.trim()) throw new Error(data?.error?.message || "");
+      el("agent-input").value = data.english_text.trim().slice(0, 400);
+      voiceStatus("Check what we understood, fix it if needed, then press Send.", "আমরা যা বুঝেছি দেখে নিন, দরকার হলে ঠিক করে পাঠান চাপুন।");
+      el("agent-input").focus();
+    } catch (error) {
+      if (error.name === "AbortError") return;
+      voiceStatus(error.message || "We couldn't understand the recording. Try again, or type instead.",
+        "রেকর্ডিং বোঝা যায়নি। আবার বলুন, অথবা লিখে পাঠান।");
+    } finally {
+      rec.busy = false; rec.abort = null; el("agent-mic").disabled = false; el("agent-send").disabled = state.busy;
+    }
+  }
+  async function startMic() {
+    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      voiceStatus("Recording isn't supported in this browser. Please type instead.", "এই ব্রাউজারে রেকর্ড করা যায় না। লিখে পাঠান।"); return;
+    }
+    try {
+      const stream = rec.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+      const mime = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find(t => MediaRecorder.isTypeSupported(t));
+      const recorder = rec.recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+      const chunks = []; const start = Date.now(); rec.discard = false;
+      recorder.addEventListener("dataavailable", e => { if (e.data.size) chunks.push(e.data); });
+      recorder.addEventListener("stop", () => {
+        stream.getTracks().forEach(t => t.stop()); rec.stream = null; rec.recorder = null;
+        if (rec.discard) return;
+        const type = recorder.mimeType || "audio/webm";
+        const ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
+        const file = new File(chunks, `booking-request.${ext}`, { type });
+        if (!file.size) { voiceStatus("The recording is empty. Please try again.", "রেকর্ডিং খালি। আবার চেষ্টা করুন।"); return; }
+        transcribe(file);
+      });
+      recorder.start(1000); micLabel(true);
+      voiceStatus("Recording… say when, where and your budget. Tap again to stop.", "রেকর্ড হচ্ছে… কখন, কোথায় ও কত টাকার মধ্যে বলুন। থামাতে আবার চাপুন।");
+      rec.timer = setInterval(() => { if (Date.now() - start >= 30000) stopMic(); }, 250);  // booking requests are short
+    } catch (error) {
+      stopMic(true);
+      voiceStatus(error.name === "NotAllowedError" ? "Microphone access was denied. Allow it, or type instead." : "We couldn't use your microphone. Please type instead.",
+        error.name === "NotAllowedError" ? "মাইক্রোফোনের অনুমতি দেওয়া হয়নি। অনুমতি দিন, অথবা লিখে পাঠান।" : "মাইক্রোফোন ব্যবহার করা যাচ্ছে না। লিখে পাঠান।");
+    }
+  }
+  el("agent-mic").addEventListener("click", () => {
+    if (rec.busy) return;
+    if (rec.recorder && rec.recorder.state === "recording") stopMic(); else startMic();
+  });
+  document.querySelectorAll("[data-agent-mode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.agentMode)));
+  setMode("voice");
 
   el("open-agent").addEventListener("click", () => {
     const open = el("agent-panel").hidden;
     el("agent-panel").hidden = !open; el("open-agent").setAttribute("aria-expanded", String(open));
+    if (!open) stopMic(true);
     if (open) { greet(); el("agent-input").focus(); }
   });
   el("agent-form").addEventListener("submit", event => { event.preventDefault(); send(el("agent-input").value); });
   el("agent-chips").addEventListener("click", event => {
     const chip = event.target.closest(".agent-chip");
-    if (chip) send(chip.textContent);
+    if (chip) send(state.mode === "english" ? chip.dataset.en : state.mode === "bangla" ? chip.dataset.bn : chip.textContent);
   });
   document.addEventListener("careroute:prediction", event => {
     state.specialty = event.detail.specialty || null;
