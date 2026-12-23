@@ -64,6 +64,26 @@ class AgentTests(unittest.TestCase):
         self.assertIn("error", self.agent.find_appointments("Astrology"))
 
     # ---- the agent loop ----
+    def test_proposal_written_as_json_text_becomes_a_card(self):
+        found = {}
+        def written(messages):
+            options = json.loads(messages[-1]["content"])["options"]
+            found.update(options[0])
+            text = json.dumps({"doctor_id": options[0]["doctor_id"], "slot": options[0]["free_slots"][0],
+                               "reason_en": "Evening slot.", "reason_bn": "সন্ধ্যার সময়।"}, ensure_ascii=False)
+            return {"role": "assistant", "content": text}
+        llm = ScriptedLLM(tools(call("find_appointments", specialty="Cardiology", area="Mirpur", day_part="evening")), written)
+        out = self.run_with(llm)
+        self.assertEqual(out["status"], "proposal")
+        self.assertEqual(out["proposal"]["doctor_id"], found["doctor_id"])
+        self.assertNotIn("{", out["reply_en"])
+
+    def test_raw_json_is_never_shown(self):
+        llm = ScriptedLLM({"role": "assistant", "content": '{"foo": 1}'},
+                          {"role": "assistant", "content": "Which area suits you?"})
+        out = self.run_with(llm)
+        self.assertEqual(out["reply_en"], "Which area suits you?")
+
     def test_search_then_propose(self):
         def propose_first(messages):
             options = json.loads(messages[-1]["content"])["options"]
