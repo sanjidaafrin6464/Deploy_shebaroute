@@ -31,6 +31,24 @@ class TranslatorTests(unittest.TestCase):
         with unittest.mock.patch("httpx.post", return_value=llm_reply("আমার ঘন ঘন প্রস্রাব হয় এবং বুকে ব্যথা করে।")):
             self.assertIn("প্রস্রাব", self.t.to_bangla("I pass urine very often and my chest hurts."))
 
+    def test_speech_words_are_fixed_then_translated(self):
+        content = '{"corrected_bangla": "আমার অনেক মাথাব্যথা করছে এবং বমি বমি ভাব লাগছে।", "translation": "I have a bad headache and feel nauseous."}'
+        reply = httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+        with unittest.mock.patch("httpx.post", return_value=reply) as post:
+            corrected, english = self.t.speech_to_english("আমার অনেক মাথাব্যথা কোছে এবং বোমি ভাব লাগছে।")
+        self.assertIn("বমি", corrected)
+        self.assertEqual(english, "I have a bad headache and feel nauseous.")
+        sent = post.call_args.kwargs["json"]["messages"]
+        self.assertIn("speech recognition", sent[1]["content"])
+        self.assertIn("never add a symptom", sent[0]["content"])
+
+    def test_a_correction_that_changes_too_much_is_rejected(self):
+        content = '{"corrected_bangla": "আমার বুকে প্রচণ্ড ব্যথা, শ্বাসকষ্ট, জ্বর, কাশি এবং মাথা ঘোরা আর বমি হচ্ছে", "translation": "Chest pain."}'
+        reply = httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+        with unittest.mock.patch("httpx.post", return_value=reply):
+            with self.assertRaises(TranslationError):
+                self.t.speech_to_english("বুকে ব্যথা")
+
     def test_wrong_script_empty_or_odd_length_is_rejected(self):
         cases = [(self.t.to_english, "আমার বুকে ব্যথা", llm_reply("আমার বুকে ব্যথা")),          # not English
                  (self.t.to_bangla, "My chest hurts a lot", llm_reply("My chest hurts a lot")),  # not Bangla
@@ -72,10 +90,21 @@ class EndpointTests(unittest.TestCase):
     def test_voice_path_uses_the_llm_after_cloud_speech(self):
         client = self.client(care_guide_llm_url=CHAT, care_guide_llm_key="key",
                              speech_api_url="https://api.groq.com/openai/v1/audio/transcriptions")
-        with unittest.mock.patch.object(CloudSpeech, "transcribe_bangla", return_value="আমার প্রস্রাব অনেক বেশি হয়"), \
-             unittest.mock.patch.object(LLMTranslator, "to_english", return_value="I pass a lot of urine."):
+        with unittest.mock.patch.object(CloudSpeech, "transcribe_bangla", return_value="আমার বোমি ভাব লাগছে"), \
+             unittest.mock.patch.object(LLMTranslator, "speech_to_english", return_value=("আমার বমি ভাব লাগছে", "I feel nauseous.")):
             body = client.post("/api/transcribe", files={"file": ("r.webm", io.BytesIO(b"x"), "audio/webm")}).json()
-        self.assertEqual(body["english_text"], "I pass a lot of urine.")
+        self.assertEqual(body["english_text"], "I feel nauseous.")
+        self.assertEqual(body["bangla_text"], "আমার বমি ভাব লাগছে")
+        self.assertEqual(body["review_hints"][0], "We heard (in Bangla): আমার বমি ভাব লাগছে")
+
+    def test_voice_falls_back_to_plain_translation_if_clean_up_fails(self):
+        client = self.client(care_guide_llm_url=CHAT, care_guide_llm_key="key",
+                             speech_api_url="https://api.groq.com/openai/v1/audio/transcriptions")
+        with unittest.mock.patch.object(CloudSpeech, "transcribe_bangla", return_value="আমার বমি ভাব লাগছে"), \
+             unittest.mock.patch.object(LLMTranslator, "speech_to_english", side_effect=TranslationError("bad response")), \
+             unittest.mock.patch.object(LLMTranslator, "to_english", return_value="I feel nauseous."):
+            body = client.post("/api/transcribe", files={"file": ("r.webm", io.BytesIO(b"x"), "audio/webm")}).json()
+        self.assertEqual(body["english_text"], "I feel nauseous.")
 
     def test_switch_off(self):
         with unittest.mock.patch.dict("os.environ", {"TRANSLATION_LLM": "off"}):

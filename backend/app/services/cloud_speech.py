@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 SUPPORTED = {".flac", ".mp3", ".mp4", ".mpeg", ".mpga", ".m4a", ".ogg", ".wav", ".webm"}
 # A short Bangla vocabulary hint: Whisper's prompt steers spelling toward these words.
 # Kept short because the prompt is limited to 224 tokens and Bangla uses many tokens per word.
-VOCABULARY_HINT = "জ্বর, কাশি, বুকে ব্যথা, শ্বাসকষ্ট, মাথাব্যথা, পেটে ব্যথা, বমি, চুলকানি, প্রস্রাবে জ্বালা।"
+VOCABULARY_HINT = "মাথাব্যথা করছে, জ্বর, কাশি, বুকে ব্যথা, শ্বাসকষ্ট, বমি বমি ভাব, প্রস্রাবে জ্বালাপোড়া।"
 
 
 class CloudSpeechError(Exception):

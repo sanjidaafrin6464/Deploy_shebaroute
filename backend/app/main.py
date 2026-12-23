@@ -285,7 +285,14 @@ def create_app(settings: Settings | None = None):
                 # Any failure falls through to the app's own Whisper below.
                 try:
                     bangla = await run_in_threadpool(cloud.transcribe_bangla, str(temporary))
-                    english = await run_in_threadpool(translate_to_english, bangla)
+                    english = None
+                    if app.state.llm_translator.configured:
+                        try:  # fix misheard words (বোমি -> বমি), then translate; the patient checks both
+                            bangla, english = await run_in_threadpool(app.state.llm_translator.speech_to_english, bangla)
+                        except TranslationError as error:
+                            logging.getLogger(__name__).warning("LLM speech clean-up unavailable (%s).", error)
+                    if english is None:
+                        english = await run_in_threadpool(translate_to_english, bangla)
                     return {"english_text": english, "bangla_text": bangla, "speech_model": cloud.model,
                             "source_language": "bn", "target_language": "en", "requires_review": True,
                             "review_hints": [f"We heard (in Bangla): {bangla}"] + review_hints(bangla, english),

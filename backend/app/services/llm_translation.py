@@ -21,11 +21,19 @@ BENGALI = re.compile(r"[\u0980-\u09FF]")
 RULES = (
     "You translate patients' symptom descriptions for a Bangladeshi health app.\n"
     "Translate faithfully and completely. Keep every symptom, body part, number, duration, frequency, "
-    "severity word and negation (no / not / না / নেই) exactly as meant. Do not add, explain, diagnose, "
-    "summarise or correct anything. If a phrase is unclear, translate it as literally as you can.\n"
-    "Use plain, everyday words a patient would use.\n"
-    'Reply with JSON only: {"translation": "..."}'
+    "severity word and negation (no / not / না / নেই) exactly as meant. Do not add, explain, diagnose "
+    "or summarise anything, and never add a symptom the patient did not mention.\n"
+    "Bangla input may contain spelling mistakes, especially when it comes from speech recognition, which "
+    "writes words as they sound (for example বোমি for বমি 'vomiting/nausea', চালা পোরা or জালা পোড়া for "
+    "জ্বালাপোড়া 'burning', কোছে or কোরছে for করছে, মাতা for মাথা). Read each such word as the everyday "
+    "symptom word it most likely is. If a word still makes no sense as a symptom, keep it as it sounds "
+    "instead of guessing a meaning.\n"
+    "Use plain, everyday words a patient would use."
 )
+TEXT_FORMAT = 'Reply with JSON only: {"translation": "..."}'
+
+SPEECH_FORMAT = ('Reply with JSON only: {"corrected_bangla": "the same Bangla with only the misheard or misspelt '
+                 'words fixed, nothing added or removed", "translation": "the English translation"}')
 
 
 class TranslationError(Exception):
@@ -43,7 +51,7 @@ class LLMTranslator:
     def health(self):
         return {"status": "ready" if self.configured else "not_configured", "model": self.model if self.configured else None}
 
-    def _call(self, instruction: str, text: str) -> str:
+    def _call(self, instruction: str, text: str, keys=("translation",)):
         import httpx
         try:
             reply = httpx.post(self.url, timeout=self.timeout, headers={"Authorization": f"Bearer {self.key}"}, json={
@@ -55,10 +63,11 @@ class LLMTranslator:
             raise TranslationError(f"status {reply.status_code}")
         try:
             content = reply.json()["choices"][0]["message"]["content"]
-            out = json.loads(content[content.find("{"):content.rfind("}") + 1])["translation"]
+            data = json.loads(content[content.find("{"):content.rfind("}") + 1])
+            out = [" ".join(str(data[key]).split()) for key in keys]
         except (KeyError, IndexError, ValueError, TypeError) as error:
             raise TranslationError("bad response") from error
-        return " ".join(str(out).split())
+        return out[0] if len(out) == 1 else out
 
     @staticmethod
     def _check(source: str, out: str, want_bangla: bool) -> str:
@@ -76,7 +85,18 @@ class LLMTranslator:
         return out
 
     def to_english(self, bangla: str) -> str:
-        return self._check(bangla, self._call("Translate this Bangla symptom description into English:", bangla), False)
+        return self._check(bangla, self._call(TEXT_FORMAT + "\n\nTranslate this Bangla symptom description into English:", bangla), False)
+
+    def speech_to_english(self, heard: str) -> tuple[str, str]:
+        """For Bangla written down by speech recognition: fix misheard words, then translate.
+        Returns (corrected Bangla to show the patient, English)."""
+        corrected, english = self._call("This Bangla was written down by speech recognition and may contain misheard "
+                                        "words. " + SPEECH_FORMAT + "\n\nBangla:", heard, keys=("corrected_bangla", "translation"))
+        # The fix must stay close to what was heard: same script, similar length.
+        corrected = self._check(heard, corrected, True)
+        if not 0.6 <= len(corrected) / max(1, len(heard)) <= 1.6:
+            raise TranslationError("correction changed too much")
+        return corrected, self._check(corrected, english, False)
 
     def to_bangla(self, english: str) -> str:
-        return self._check(english, self._call("Translate this English symptom description into natural Bangla:", english), True)
+        return self._check(english, self._call(TEXT_FORMAT + "\n\nTranslate this English symptom description into natural Bangla:", english), True)

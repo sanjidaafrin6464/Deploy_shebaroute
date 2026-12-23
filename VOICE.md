@@ -50,4 +50,6 @@ The LLM is told to translate faithfully: keep every symptom, body part, number, 
 
 When that happens, or when the call fails, M2M100 is used instead. `/api/health` shows `llm_translation.status`. Set `TRANSLATION_LLM=off` to go back to M2M100 only.
 
+**Misheard words:** speech recognition writes Bangla words as they sound. For example, বমি (nausea) can come out as বোমি, which a literal translation turns into "bomb". For cloud speech, the LLM first fixes misheard or misspelt words and then translates. It isn't allowed to add or remove symptoms, and a fix that changes the length too much is rejected. The patient sees the corrected Bangla ("We heard…") and the Bangla read-back, and confirms both before any prediction. If the clean-up fails, the plain translation is used.
+
 **Privacy:** with this on, the text being translated is sent to the LLM provider.
