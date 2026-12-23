@@ -94,3 +94,19 @@ class TranscribeEndpointTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BookingHintTests(unittest.TestCase):
+    def test_booking_recording_uses_the_area_hint(self):
+        import io
+        from backend.app.services.cloud_speech import BOOKING_HINT
+        from backend.app.services.llm_translation import LLMTranslator
+        app = create_app(settings(care_guide_llm_url="https://api.groq.com/openai/v1/chat/completions",
+                                  care_guide_llm_key="key", speech_api_url="https://api.groq.com/openai/v1/audio/transcriptions"))
+        with unittest.mock.patch.object(CloudSpeech, "transcribe_bangla", return_value="বনানীতে রাত আটটায়") as heard, \
+             unittest.mock.patch.object(LLMTranslator, "speech_to_english", return_value=("বনানীতে রাত আটটায়", "In Banani at 8 pm.")) as clean:
+            body = TestClient(app).post("/api/transcribe", data={"purpose": "booking"},
+                                        files={"file": ("r.webm", io.BytesIO(b"x"), "audio/webm")}).json()
+        self.assertEqual(heard.call_args.args[1], BOOKING_HINT)
+        self.assertIn("বনানী (Banani)", clean.call_args.args[1])
+        self.assertEqual(body["bangla_text"], "বনানীতে রাত আটটায়")

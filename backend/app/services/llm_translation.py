@@ -87,11 +87,12 @@ class LLMTranslator:
     def to_english(self, bangla: str) -> str:
         return self._check(bangla, self._call(TEXT_FORMAT + "\n\nTranslate this Bangla symptom description into English:", bangla), False)
 
-    def speech_to_english(self, heard: str) -> tuple[str, str]:
+    def speech_to_english(self, heard: str, context: str = "") -> tuple[str, str]:
         """For Bangla written down by speech recognition: fix misheard words, then translate.
         Returns (corrected Bangla to show the patient, English)."""
         corrected, english = self._call("This Bangla was written down by speech recognition and may contain misheard "
-                                        "words. " + SPEECH_FORMAT + "\n\nBangla:", heard, keys=("corrected_bangla", "translation"))
+                                        "words. " + (context + " " if context else "") + SPEECH_FORMAT + "\n\nBangla:", heard,
+                                        keys=("corrected_bangla", "translation"))
         # The fix must stay close to what was heard: same script, similar length.
         corrected = self._check(heard, corrected, True)
         if not 0.6 <= len(corrected) / max(1, len(heard)) <= 1.6:

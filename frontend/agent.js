@@ -127,7 +127,7 @@
     voiceStatus("Listening to your recording…", "আপনার রেকর্ডিং শুনছি…");
     const controller = rec.abort = new AbortController();
     try {
-      const form = new FormData(); form.append("file", file, file.name);
+      const form = new FormData(); form.append("file", file, file.name); form.append("purpose", "booking");
       let response = await fetch("/api/transcribe", { method: "POST", body: form, signal: controller.signal });
       let data = await response.json().catch(() => ({}));
       for (let tries = 0; response.status === 202 && data.job_id && tries < 150; tries++) {  // hosted speech runs as a job

@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from fastapi import FastAPI, File, UploadFile, Request
+from fastapi import FastAPI, File, Form, UploadFile, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -24,8 +24,8 @@ from .text import BENGALI, clean_text, english_script_check
 from .discovery_api import install_discovery
 from .translation_review import review_hints
 from .care_guide import CareGuide
-from .booking_agent import BookingAgent
-from .services.cloud_speech import CloudSpeech, CloudSpeechError
+from .booking_agent import BookingAgent, booking_speech_context
+from .services.cloud_speech import BOOKING_HINT, VOCABULARY_HINT, CloudSpeech, CloudSpeechError
 from .services.llm_translation import LLMTranslator, TranslationError
 
 logger = logging.getLogger(__name__)
@@ -262,7 +262,7 @@ def create_app(settings: Settings | None = None):
         return {"bangla_text": text, "source_language": "en", "target_language": "bn"}
 
     @app.post("/api/transcribe")
-    async def transcribe(file: UploadFile = File(...)):
+    async def transcribe(file: UploadFile = File(...), purpose: str | None = Form(None)):
         temporary = None
         try:
             suffix = Path(file.filename or "").suffix.lower()
@@ -285,11 +285,13 @@ def create_app(settings: Settings | None = None):
                 # Cloud Whisper writes the Bangla words; our own translator makes the English.
                 # Any failure falls through to the app's own Whisper below.
                 try:
-                    bangla = await run_in_threadpool(cloud.transcribe_bangla, str(temporary))
+                    booking = purpose == "booking"  # the booking assistant: expect Dhaka place names and times
+                    bangla = await run_in_threadpool(cloud.transcribe_bangla, str(temporary), BOOKING_HINT if booking else VOCABULARY_HINT)
+                    context = booking_speech_context(app.state.booking_agent.areas()) if booking else ""
                     english = None
                     if app.state.llm_translator.configured:
                         try:  # fix misheard words (বোমি -> বমি), then translate; the patient checks both
-                            bangla, english = await run_in_threadpool(app.state.llm_translator.speech_to_english, bangla)
+                            bangla, english = await run_in_threadpool(app.state.llm_translator.speech_to_english, bangla, context)
                         except TranslationError as error:
                             logging.getLogger(__name__).warning("LLM speech clean-up unavailable (%s).", error)
                     if english is None:

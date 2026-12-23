@@ -20,7 +20,10 @@ logger = logging.getLogger(__name__)
 SUPPORTED = {".flac", ".mp3", ".mp4", ".mpeg", ".mpga", ".m4a", ".ogg", ".wav", ".webm"}
 # A short Bangla vocabulary hint: Whisper's prompt steers spelling toward these words.
 # Kept short because the prompt is limited to 224 tokens and Bangla uses many tokens per word.
-VOCABULARY_HINT = "মাথাব্যথা করছে, জ্বর, কাশি, বুকে ব্যথা, শ্বাসকষ্ট, বমি বমি ভাব, প্রস্রাবে জ্বালাপোড়া।"
+VOCABULARY_HINT = "মাথাব্যথা করছে, জ্বর, কাশি, বুকে ব্যথা, শ্বাসকষ্ট, বমি বমি ভাব, প্রস্রাবে জ্বালাপোড়া।"  # 167 tokens
+# For the booking assistant: Dhaka area names (বনানী was heard as "বনা নিতে" without it).
+# 201 Whisper tokens; the remaining demo areas are fixed by the LLM clean-up step.
+BOOKING_HINT = "বনানী, গুলশান, ধানমন্ডি, উত্তরা, মিরপুর, মোহাম্মদপুর, বাড্ডা, বসুন্ধরা, খিলগাঁও, ওয়ারী, লালমাটিয়া, বনশ্রী।"
 
 
 class CloudSpeechError(Exception):
@@ -41,14 +44,14 @@ class CloudSpeech:
     def accepts(self, path: str) -> bool:
         return self.configured and Path(path).suffix.lower() in SUPPORTED
 
-    def transcribe_bangla(self, path: str) -> str:
+    def transcribe_bangla(self, path: str, hint: str = VOCABULARY_HINT) -> str:
         """Bangla text of the recording. Raises CloudSpeechError on any problem."""
         import httpx
         try:
             with open(path, "rb") as audio:
                 reply = httpx.post(self.url, timeout=self.timeout, headers={"Authorization": f"Bearer {self.key}"},
                                    files={"file": (Path(path).name, audio)},
-                                   data={"model": self.model, "language": "bn", "prompt": VOCABULARY_HINT,
+                                   data={"model": self.model, "language": "bn", "prompt": hint,
                                          "response_format": "json", "temperature": "0"})
         except httpx.HTTPError as error:
             raise CloudSpeechError(f"network: {type(error).__name__}") from error
@@ -59,6 +62,6 @@ class CloudSpeech:
         except ValueError as error:
             raise CloudSpeechError("bad response") from error
         # Whisper sometimes echoes the vocabulary hint on silence; treat that as nothing heard.
-        if len(text) < 3 or text == VOCABULARY_HINT or text in VOCABULARY_HINT:
+        if len(text) < 3 or text == hint or text in hint:
             raise CloudSpeechError("empty transcript")
         return text

@@ -189,3 +189,30 @@ class EndpointTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AreaAndTimeTests(unittest.TestCase):
+    def setUp(self):
+        self.agent = BookingAgent(DemoDoctors(ROOT / "backend" / "data", Path("/no-trained-model")), "https://example.invalid/v1/chat/completions", "key")
+
+    def test_exact_time_comes_first_and_mismatch_is_flagged(self):
+        result = self.agent.find_appointments("Gastroenterology", area="Banani", time="20:00")
+        self.assertGreaterEqual(result["matching_doctors"], 1)
+        first = result["options"][0]["free_slots"]
+        day = first[0][:10]
+        same_day = [s for s in first if s.startswith(day)]
+        gaps = [abs(int(s[11:13]) * 60 + int(s[14:16]) - 1200) for s in same_day]
+        self.assertEqual(gaps, sorted(gaps))
+        if not any(s[11:16] == "20:00" for o in result["options"] for s in o["free_slots"]):
+            self.assertIn("note", result)
+
+    def test_prompt_knows_bangla_area_names(self):
+        prompt = self.agent.system_prompt("Gastroenterology", "bn")
+        self.assertIn("Banani = বনানী", prompt)
+        self.assertIn("বনা নিতে", prompt)
+
+    def test_speech_context_lists_areas(self):
+        from backend.app.booking_agent import booking_speech_context
+        text = booking_speech_context(self.agent.areas())
+        self.assertIn("বনানী (Banani)", text)
+        self.assertIn("রাত আটটা", text)
