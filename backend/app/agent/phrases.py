@@ -12,10 +12,10 @@ from datetime import datetime
 BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
 
 FIXED = {
-    "greeting": ("আসসালামু আলাইকুম। এটি শেবারুটের স্বয়ংক্রিয় সেবা। আমি মানুষ নই। এটি একটি পরীক্ষামূলক ডেমো। খুব জরুরি হলে ফোন রেখে এখনই ৯৯৯-এ কল করুন।",
-                 "Assalamu alaikum. This is ShebaRoute's automated service. I am not a person. This is a test demo. If it is very urgent, hang up and call 999 now."),
-    "consent": ("আপনার কথা লেখায় রূপান্তর ও বিশ্লেষণ করা হবে। এতে বাইরের এআই সেবা ব্যবহার হতে পারে। যাচাইয়ের জন্য লেখাটি রাখা হতে পারে। বুকিং করলে হাসপাতাল আপনার সমস্যার সারাংশ দেখবে। রাজি হলে ১ চাপুন, না হলে ২ চাপুন।",
-                "Your words will be turned into text and analysed. An outside AI service may be used. The text may be kept for review. If you book, the hospital sees a summary of your problem. Press 1 to agree, 2 if not."),
+    "greeting": ("আসসালামু আলাইকুম। শেবারুটে স্বাগতম। এটি একটি স্বয়ংক্রিয় ডেমো সেবা, কোনো মানুষ নয়। জরুরি হলে এখনই ৯৯৯ নম্বরে কল করুন।",
+                 "Assalamu alaikum. Welcome to ShebaRoute. This is an automated demo service, not a person. If it is urgent, call 999 now."),
+    "consent": ("আপনার কথা বাইরের এআই সেবায় যেতে পারে, আর লেখাটি রাখা হতে পারে। বুকিং করলে হাসপাতাল সারাংশ দেখবে। রাজি হলে ১ চাপুন, না হলে ২ চাপুন।",
+                "Your words may go to an outside AI service, and the text may be kept. If you book, the hospital sees a summary. Press 1 to agree, 2 if not."),
     "declined": ("ঠিক আছে। আপনার কোনো কথা রাখা হয়নি। দরকার হলে কাছের হাসপাতালে যান। ধন্যবাদ।",
                  "All right. Nothing you said was kept. If you need care, go to a nearby hospital. Thank you."),
     "ask_problem": ("আপনার কী সমস্যা হচ্ছে, কত দিন ধরে, বলুন।", "Tell me what the problem is and how long you have had it."),
@@ -40,10 +40,10 @@ FIXED = {
                     "The demo request is complete. This is a test, so no real booking was made."),
     "serial": ("আপনার সিরিয়াল নম্বর", "Your serial number is"),
     "sms_coming": ("বিস্তারিত এসএমএসে দেওয়া হলো।", "The details are in an SMS."),
-    "worse_999": ("অবস্থা খারাপ হলে অপেক্ষা না করে ৯৯৯-এ কল করুন।", "If it gets worse, do not wait: call 999."),
+    "worse_999": ("অবস্থা খারাপ হলে অপেক্ষা না করে ৯৯৯ নম্বরে কল করুন।", "If it gets worse, do not wait: call 999."),
     "goodbye": ("ধন্যবাদ।", "Thank you."),
-    "urgent": ("এটি জরুরি অবস্থা হতে পারে। এখনই ৯৯৯-এ কল করুন। সংযোগ পেতে ৯ চাপুন।", "This may be an emergency. Call 999 now. Press 9 to be connected."),
-    "connecting_999": ("এটি ডেমো, তাই সত্যিকারের সংযোগ হচ্ছে না। এখনই নিজে ৯৯৯-এ কল করুন।", "This is a demo, so you are not really being connected. Call 999 yourself now."),
+    "urgent": ("এটি জরুরি অবস্থা হতে পারে। এখনই ৯৯৯ নম্বরে কল করুন। সংযোগ পেতে ৯ চাপুন।", "This may be an emergency. Call 999 now. Press 9 to be connected."),
+    "connecting_999": ("এটি ডেমো, তাই সত্যিকারের সংযোগ হচ্ছে না। এখনই নিজে ৯৯৯ নম্বরে কল করুন।", "This is a demo, so you are not really being connected. Call 999 yourself now."),
     "handoff": ("আমি নিশ্চিত হতে পারছি না, তাই আন্দাজ করছি না। একজন স্বাস্থ্যকর্মীর জন্য আপনার কলটি রেখে দেওয়া হলো।",
                 "I am not sure, so I will not guess. Your call has been passed to a health worker."),
     "handoff_demo": ("এটি ডেমো, তাই সত্যিকারের কেউ ফোন করবে না। দরকার হলে কাছের হাসপাতালে যান।",
@@ -118,15 +118,16 @@ def when(slot: str) -> list[dict]:
 
 
 def doctor_name(name: str) -> list[dict]:
+    """One clip for the whole name: names joined word by word are hard to follow."""
     words = name.removeprefix("Dr. ").split()
-    return [part("doctor", "ডাক্তার", "Dr.")] + [part("name-" + slug(w), NAME_BN.get(w, w), w) for w in words]
+    return [part("doctor-" + slug(" ".join(words)), "ডাক্তার " + " ".join(NAME_BN.get(w, w) for w in words), name)]
 
 
 def chamber(doctor: dict, area_bn: str) -> list[dict]:
-    """"DEMO Shapla Medical Chambers — Dhanmondi" as clips."""
+    """"DEMO Shapla Medical Chambers — Dhanmondi" as one clip."""
     brand = doctor["fictional_hospital_name"].removeprefix("DEMO ").split()[0]
-    return [part("chamber-" + slug(brand), f"{CHAMBER_BN.get(brand, brand)} মেডিকেল চেম্বার", f"{brand} Medical Chambers (Demo)"),
-            part("place-" + slug(doctor["area"]), area_bn, doctor["area"])]
+    return [part(f"chamber-{slug(brand)}-{slug(doctor['area'])}", f"{CHAMBER_BN.get(brand, brand)} মেডিকেল চেম্বার, {area_bn}",
+                 f"{brand} Medical Chambers (Demo), {doctor['area']}")]
 
 
 def text_bn(parts) -> str:

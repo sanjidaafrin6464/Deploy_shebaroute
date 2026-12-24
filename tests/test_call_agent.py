@@ -145,7 +145,7 @@ class JourneyTests(CallCase):
 
     def test_saved_area_is_used(self):
         self.call("1", COUGH, "1", "2", area="Mirpur")
-        self.assertIn("place-mirpur", self.ids())
+        self.assertTrue(any(i.startswith("chamber-") and i.endswith("-mirpur") for i in self.ids()), self.ids())
         self.assertNotIn("dhaka_only", self.ids())
 
     def test_second_offer_is_different_and_then_a_person(self):
@@ -566,7 +566,7 @@ class CatalogueTests(unittest.TestCase):
         clips = {p.stem for p in (ROOT / "frontend/audio/bn").glob("*.mp3")}
         import runpy
         needed = set(runpy.run_path(str(ROOT / "scripts/make_call_clips.py"), run_name="clips")["all_parts"]())
-        self.assertEqual(needed - clips, set(), "run scripts/make_call_clips.py --placeholders")
+        self.assertEqual(needed - clips, set(), "run scripts/make_call_clips.py --voice DIR")
 
     def test_clock(self):
         for value, text in ((( 9, 0), "সকাল নয়টা"), ((10, 30), "সকাল সাড়ে দশটা"), ((12, 0), "দুপুর বারোটা"), ((13, 30), "দুপুর দেড়টা"),

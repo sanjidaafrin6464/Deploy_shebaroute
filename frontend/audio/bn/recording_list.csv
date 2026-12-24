@@ -1,6 +1,6 @@
 clip_id,bangla,english
-greeting,আসসালামু আলাইকুম। এটি শেবারুটের স্বয়ংক্রিয় সেবা। আমি মানুষ নই। এটি একটি পরীক্ষামূলক ডেমো। খুব জরুরি হলে ফোন রেখে এখনই ৯৯৯-এ কল করুন।,"Assalamu alaikum. This is ShebaRoute's automated service. I am not a person. This is a test demo. If it is very urgent, hang up and call 999 now."
-consent,"আপনার কথা লেখায় রূপান্তর ও বিশ্লেষণ করা হবে। এতে বাইরের এআই সেবা ব্যবহার হতে পারে। যাচাইয়ের জন্য লেখাটি রাখা হতে পারে। বুকিং করলে হাসপাতাল আপনার সমস্যার সারাংশ দেখবে। রাজি হলে ১ চাপুন, না হলে ২ চাপুন।","Your words will be turned into text and analysed. An outside AI service may be used. The text may be kept for review. If you book, the hospital sees a summary of your problem. Press 1 to agree, 2 if not."
+greeting,"আসসালামু আলাইকুম। শেবারুটে স্বাগতম। এটি একটি স্বয়ংক্রিয় ডেমো সেবা, কোনো মানুষ নয়। জরুরি হলে এখনই ৯৯৯ নম্বরে কল করুন।","Assalamu alaikum. Welcome to ShebaRoute. This is an automated demo service, not a person. If it is urgent, call 999 now."
+consent,"আপনার কথা বাইরের এআই সেবায় যেতে পারে, আর লেখাটি রাখা হতে পারে। বুকিং করলে হাসপাতাল সারাংশ দেখবে। রাজি হলে ১ চাপুন, না হলে ২ চাপুন।","Your words may go to an outside AI service, and the text may be kept. If you book, the hospital sees a summary. Press 1 to agree, 2 if not."
 declined,ঠিক আছে। আপনার কোনো কথা রাখা হয়নি। দরকার হলে কাছের হাসপাতালে যান। ধন্যবাদ।,"All right. Nothing you said was kept. If you need care, go to a nearby hospital. Thank you."
 ask_problem,"আপনার কী সমস্যা হচ্ছে, কত দিন ধরে, বলুন।",Tell me what the problem is and how long you have had it.
 ask_again,"দুঃখিত, বুঝতে পারিনি। আপনার সমস্যাটা আবার সহজ করে বলুন।","Sorry, I did not understand. Please say your problem again, simply."
@@ -21,10 +21,10 @@ booked,আপনার অনুরোধ হাসপাতালে পাঠ�
 booked_demo,"ডেমো অনুরোধ সম্পূর্ণ হয়েছে। এটি পরীক্ষামূলক, তাই সত্যিকারের কোনো বুকিং হয়নি।","The demo request is complete. This is a test, so no real booking was made."
 serial,আপনার সিরিয়াল নম্বর,Your serial number is
 sms_coming,বিস্তারিত এসএমএসে দেওয়া হলো।,The details are in an SMS.
-worse_999,অবস্থা খারাপ হলে অপেক্ষা না করে ৯৯৯-এ কল করুন।,"If it gets worse, do not wait: call 999."
+worse_999,অবস্থা খারাপ হলে অপেক্ষা না করে ৯৯৯ নম্বরে কল করুন।,"If it gets worse, do not wait: call 999."
 goodbye,ধন্যবাদ।,Thank you.
-urgent,এটি জরুরি অবস্থা হতে পারে। এখনই ৯৯৯-এ কল করুন। সংযোগ পেতে ৯ চাপুন।,This may be an emergency. Call 999 now. Press 9 to be connected.
-connecting_999,"এটি ডেমো, তাই সত্যিকারের সংযোগ হচ্ছে না। এখনই নিজে ৯৯৯-এ কল করুন।","This is a demo, so you are not really being connected. Call 999 yourself now."
+urgent,এটি জরুরি অবস্থা হতে পারে। এখনই ৯৯৯ নম্বরে কল করুন। সংযোগ পেতে ৯ চাপুন।,This may be an emergency. Call 999 now. Press 9 to be connected.
+connecting_999,"এটি ডেমো, তাই সত্যিকারের সংযোগ হচ্ছে না। এখনই নিজে ৯৯৯ নম্বরে কল করুন।","This is a demo, so you are not really being connected. Call 999 yourself now."
 handoff,"আমি নিশ্চিত হতে পারছি না, তাই আন্দাজ করছি না। একজন স্বাস্থ্যকর্মীর জন্য আপনার কলটি রেখে দেওয়া হলো।","I am not sure, so I will not guess. Your call has been passed to a health worker."
 handoff_demo,"এটি ডেমো, তাই সত্যিকারের কেউ ফোন করবে না। দরকার হলে কাছের হাসপাতালে যান।","This is a demo, so nobody will really call you back. If you need care, go to a nearby hospital."
 symptom-cough,কাশি,a cough
@@ -132,74 +132,331 @@ specialty-orthopedics,হাড় ও জোড়া বিশেষজ্ঞ,
 specialty-pulmonology,বক্ষব্যাধি বিশেষজ্ঞ,Pulmonology
 specialty-rheumatology,বাতরোগ বিশেষজ্ঞ,Rheumatology
 specialty-urology,কিডনি ও মূত্রনালি বিশেষজ্ঞ,Urology
-doctor,ডাক্তার,Dr.
-name-arif,আরিফ,Arif
-name-hasan,হাসান,Hasan
-name-raihan,রায়হান,Raihan
-chamber-shapla,শাপলা মেডিকেল চেম্বার,Shapla Medical Chambers (Demo)
-place-dhanmondi,ধানমন্ডি,Dhanmondi
-name-nusrat,নুসরাত,Nusrat
-name-jahan,জাহান,Jahan
-name-nawar,নাওয়ার,Nawar
-chamber-meghna,মেঘনা মেডিকেল চেম্বার,Meghna Medical Chambers (Demo)
-place-uttara,উত্তরা,Uttara
-name-mahmud,মাহমুদ,Mahmud
-chamber-padma,পদ্মা মেডিকেল চেম্বার,Padma Medical Chambers (Demo)
-place-mirpur,মিরপুর,Mirpur
-name-tasnim,তাসনিম,Tasnim
-chamber-shiuli,শিউলি মেডিকেল চেম্বার,Shiuli Medical Chambers (Demo)
-place-mohammadpur,মোহাম্মদপুর,Mohammadpur
-name-tanvir,তানভীর,Tanvir
-chamber-bokul,বকুল মেডিকেল চেম্বার,Bokul Medical Chambers (Demo)
-place-gulshan,গুলশান,Gulshan
-name-rashed,রাশেদ,Rashed
-name-ahmed,আহমেদ,Ahmed
-chamber-kadam,কদম মেডিকেল চেম্বার,Kadam Medical Chambers (Demo)
-place-banani,বনানী,Banani
-name-nafisa,নাফিসা,Nafisa
-name-akter,আক্তার,Akter
-chamber-jamuna,যমুনা মেডিকেল চেম্বার,Jamuna Medical Chambers (Demo)
-place-bashundhara-r-a,বসুন্ধরা,Bashundhara R/A
-name-imran,ইমরান,Imran
-chamber-karnaphuli,কর্ণফুলী মেডিকেল চেম্বার,Karnaphuli Medical Chambers (Demo)
-place-badda,বাড্ডা,Badda
-name-sadia,সাদিয়া,Sadia
-chamber-krishnochura,কৃষ্ণচূড়া মেডিকেল চেম্বার,Krishnochura Medical Chambers (Demo)
-place-malibagh,মালিবাগ,Malibagh
-name-nafis,নাফিস,Nafis
-chamber-hasnahena,হাসনাহেনা মেডিকেল চেম্বার,Hasnahena Medical Chambers (Demo)
-place-khilgaon,খিলগাঁও,Khilgaon
-name-tahmina,তাহমিনা,Tahmina
-place-wari,ওয়ারী,Wari
-name-sajid,সাজিদ,Sajid
-place-lalmatia,লালমাটিয়া,Lalmatia
-name-ayesha,আয়েশা,Ayesha
-place-banasree,বনশ্রী,Banasree
-name-adnan,আদনান,Adnan
-place-shyamoli,শ্যামলী,Shyamoli
-name-fariha,ফারিহা,Fariha
-place-panthapath,পান্থপথ,Panthapath
-name-farzana,ফারজানা,Farzana
-name-farhan,ফারহান,Farhan
-name-samira,সামিরা,Samira
-name-shafiq,শফিক,Shafiq
-name-nabila,নাবিলা,Nabila
-name-tariq,তারিক,Tariq
-name-rumana,রুমানা,Rumana
-name-fahim,ফাহিম,Fahim
-name-tanjina,তানজিনা,Tanjina
-name-shahriar,শাহরিয়ার,Shahriar
-name-sabrina,সাবরিনা,Sabrina
-name-ashiq,আশিক,Ashiq
-name-maliha,মালিহা,Maliha
-name-saif,সাইফ,Saif
-name-sanjida,সানজিদা,Sanjida
-name-hossain,হোসেন,Hossain
-name-rahman,রহমান,Rahman
-name-islam,ইসলাম,Islam
-name-sultana,সুলতানা,Sultana
-name-nabil,নাবিল,Nabil
-name-laboni,লাবনী,Laboni
+doctor-arif-hasan-raihan,ডাক্তার আরিফ হাসান রায়হান,Dr. Arif Hasan Raihan
+chamber-shapla-dhanmondi,"শাপলা মেডিকেল চেম্বার, ধানমন্ডি","Shapla Medical Chambers (Demo), Dhanmondi"
+doctor-nusrat-jahan-nawar,ডাক্তার নুসরাত জাহান নাওয়ার,Dr. Nusrat Jahan Nawar
+chamber-meghna-uttara,"মেঘনা মেডিকেল চেম্বার, উত্তরা","Meghna Medical Chambers (Demo), Uttara"
+doctor-mahmud-hasan-raihan,ডাক্তার মাহমুদ হাসান রায়হান,Dr. Mahmud Hasan Raihan
+chamber-padma-mirpur,"পদ্মা মেডিকেল চেম্বার, মিরপুর","Padma Medical Chambers (Demo), Mirpur"
+doctor-tasnim-jahan-nawar,ডাক্তার তাসনিম জাহান নাওয়ার,Dr. Tasnim Jahan Nawar
+chamber-shiuli-mohammadpur,"শিউলি মেডিকেল চেম্বার, মোহাম্মদপুর","Shiuli Medical Chambers (Demo), Mohammadpur"
+doctor-tanvir-hasan-raihan,ডাক্তার তানভীর হাসান রায়হান,Dr. Tanvir Hasan Raihan
+chamber-bokul-gulshan,"বকুল মেডিকেল চেম্বার, গুলশান","Bokul Medical Chambers (Demo), Gulshan"
+doctor-rashed-ahmed-raihan,ডাক্তার রাশেদ আহমেদ রায়হান,Dr. Rashed Ahmed Raihan
+chamber-kadam-banani,"কদম মেডিকেল চেম্বার, বনানী","Kadam Medical Chambers (Demo), Banani"
+doctor-nafisa-akter-nawar,ডাক্তার নাফিসা আক্তার নাওয়ার,Dr. Nafisa Akter Nawar
+chamber-jamuna-bashundhara-r-a,"যমুনা মেডিকেল চেম্বার, বসুন্ধরা","Jamuna Medical Chambers (Demo), Bashundhara R/A"
+doctor-imran-ahmed-raihan,ডাক্তার ইমরান আহমেদ রায়হান,Dr. Imran Ahmed Raihan
+chamber-karnaphuli-badda,"কর্ণফুলী মেডিকেল চেম্বার, বাড্ডা","Karnaphuli Medical Chambers (Demo), Badda"
+doctor-sadia-akter-nawar,ডাক্তার সাদিয়া আক্তার নাওয়ার,Dr. Sadia Akter Nawar
+chamber-krishnochura-malibagh,"কৃষ্ণচূড়া মেডিকেল চেম্বার, মালিবাগ","Krishnochura Medical Chambers (Demo), Malibagh"
+doctor-nafis-ahmed-raihan,ডাক্তার নাফিস আহমেদ রায়হান,Dr. Nafis Ahmed Raihan
+chamber-hasnahena-khilgaon,"হাসনাহেনা মেডিকেল চেম্বার, খিলগাঁও","Hasnahena Medical Chambers (Demo), Khilgaon"
+doctor-tahmina-akter-nawar,ডাক্তার তাহমিনা আক্তার নাওয়ার,Dr. Tahmina Akter Nawar
+chamber-shapla-wari,"শাপলা মেডিকেল চেম্বার, ওয়ারী","Shapla Medical Chambers (Demo), Wari"
+doctor-sajid-ahmed-raihan,ডাক্তার সাজিদ আহমেদ রায়হান,Dr. Sajid Ahmed Raihan
+chamber-meghna-lalmatia,"মেঘনা মেডিকেল চেম্বার, লালমাটিয়া","Meghna Medical Chambers (Demo), Lalmatia"
+doctor-ayesha-akter-nawar,ডাক্তার আয়েশা আক্তার নাওয়ার,Dr. Ayesha Akter Nawar
+chamber-padma-banasree,"পদ্মা মেডিকেল চেম্বার, বনশ্রী","Padma Medical Chambers (Demo), Banasree"
+doctor-adnan-ahmed-raihan,ডাক্তার আদনান আহমেদ রায়হান,Dr. Adnan Ahmed Raihan
+chamber-shiuli-shyamoli,"শিউলি মেডিকেল চেম্বার, শ্যামলী","Shiuli Medical Chambers (Demo), Shyamoli"
+doctor-fariha-akter-nawar,ডাক্তার ফারিহা আক্তার নাওয়ার,Dr. Fariha Akter Nawar
+chamber-bokul-panthapath,"বকুল মেডিকেল চেম্বার, পান্থপথ","Bokul Medical Chambers (Demo), Panthapath"
+doctor-farzana-jahan-nawar,ডাক্তার ফারজানা জাহান নাওয়ার,Dr. Farzana Jahan Nawar
+chamber-shapla-banani,"শাপলা মেডিকেল চেম্বার, বনানী","Shapla Medical Chambers (Demo), Banani"
+doctor-farhan-hasan-raihan,ডাক্তার ফারহান হাসান রায়হান,Dr. Farhan Hasan Raihan
+chamber-meghna-bashundhara-r-a,"মেঘনা মেডিকেল চেম্বার, বসুন্ধরা","Meghna Medical Chambers (Demo), Bashundhara R/A"
+doctor-samira-jahan-nawar,ডাক্তার সামিরা জাহান নাওয়ার,Dr. Samira Jahan Nawar
+chamber-padma-badda,"পদ্মা মেডিকেল চেম্বার, বাড্ডা","Padma Medical Chambers (Demo), Badda"
+doctor-shafiq-hasan-raihan,ডাক্তার শফিক হাসান রায়হান,Dr. Shafiq Hasan Raihan
+chamber-shiuli-malibagh,"শিউলি মেডিকেল চেম্বার, মালিবাগ","Shiuli Medical Chambers (Demo), Malibagh"
+doctor-nabila-jahan-nawar,ডাক্তার নাবিলা জাহান নাওয়ার,Dr. Nabila Jahan Nawar
+chamber-bokul-khilgaon,"বকুল মেডিকেল চেম্বার, খিলগাঁও","Bokul Medical Chambers (Demo), Khilgaon"
+doctor-tariq-ahmed-raihan,ডাক্তার তারিক আহমেদ রায়হান,Dr. Tariq Ahmed Raihan
+chamber-jamuna-dhanmondi,"যমুনা মেডিকেল চেম্বার, ধানমন্ডি","Jamuna Medical Chambers (Demo), Dhanmondi"
+doctor-rumana-akter-nawar,ডাক্তার রুমানা আক্তার নাওয়ার,Dr. Rumana Akter Nawar
+chamber-karnaphuli-uttara,"কর্ণফুলী মেডিকেল চেম্বার, উত্তরা","Karnaphuli Medical Chambers (Demo), Uttara"
+doctor-fahim-ahmed-raihan,ডাক্তার ফাহিম আহমেদ রায়হান,Dr. Fahim Ahmed Raihan
+chamber-krishnochura-mirpur,"কৃষ্ণচূড়া মেডিকেল চেম্বার, মিরপুর","Krishnochura Medical Chambers (Demo), Mirpur"
+doctor-tanjina-akter-nawar,ডাক্তার তানজিনা আক্তার নাওয়ার,Dr. Tanjina Akter Nawar
+chamber-hasnahena-mohammadpur,"হাসনাহেনা মেডিকেল চেম্বার, মোহাম্মদপুর","Hasnahena Medical Chambers (Demo), Mohammadpur"
+doctor-shahriar-ahmed-raihan,ডাক্তার শাহরিয়ার আহমেদ রায়হান,Dr. Shahriar Ahmed Raihan
+chamber-shapla-gulshan,"শাপলা মেডিকেল চেম্বার, গুলশান","Shapla Medical Chambers (Demo), Gulshan"
+doctor-sabrina-akter-nawar,ডাক্তার সাবরিনা আক্তার নাওয়ার,Dr. Sabrina Akter Nawar
+chamber-meghna-wari,"মেঘনা মেডিকেল চেম্বার, ওয়ারী","Meghna Medical Chambers (Demo), Wari"
+doctor-ashiq-ahmed-raihan,ডাক্তার আশিক আহমেদ রায়হান,Dr. Ashiq Ahmed Raihan
+chamber-padma-lalmatia,"পদ্মা মেডিকেল চেম্বার, লালমাটিয়া","Padma Medical Chambers (Demo), Lalmatia"
+doctor-maliha-akter-nawar,ডাক্তার মালিহা আক্তার নাওয়ার,Dr. Maliha Akter Nawar
+chamber-shiuli-banasree,"শিউলি মেডিকেল চেম্বার, বনশ্রী","Shiuli Medical Chambers (Demo), Banasree"
+doctor-saif-ahmed-raihan,ডাক্তার সাইফ আহমেদ রায়হান,Dr. Saif Ahmed Raihan
+chamber-bokul-shyamoli,"বকুল মেডিকেল চেম্বার, শ্যামলী","Bokul Medical Chambers (Demo), Shyamoli"
+doctor-sanjida-akter-nawar,ডাক্তার সানজিদা আক্তার নাওয়ার,Dr. Sanjida Akter Nawar
+chamber-kadam-panthapath,"কদম মেডিকেল চেম্বার, পান্থপথ","Kadam Medical Chambers (Demo), Panthapath"
+doctor-rashed-hasan-raihan,ডাক্তার রাশেদ হাসান রায়হান,Dr. Rashed Hasan Raihan
+doctor-nafisa-jahan-nawar,ডাক্তার নাফিসা জাহান নাওয়ার,Dr. Nafisa Jahan Nawar
+doctor-imran-hasan-raihan,ডাক্তার ইমরান হাসান রায়হান,Dr. Imran Hasan Raihan
+doctor-sadia-jahan-nawar,ডাক্তার সাদিয়া জাহান নাওয়ার,Dr. Sadia Jahan Nawar
+doctor-nafis-hasan-raihan,ডাক্তার নাফিস হাসান রায়হান,Dr. Nafis Hasan Raihan
+doctor-arif-hossain-raihan,ডাক্তার আরিফ হোসেন রায়হান,Dr. Arif Hossain Raihan
+chamber-karnaphuli-dhanmondi,"কর্ণফুলী মেডিকেল চেম্বার, ধানমন্ডি","Karnaphuli Medical Chambers (Demo), Dhanmondi"
+doctor-nusrat-tasnim-nawar,ডাক্তার নুসরাত তাসনিম নাওয়ার,Dr. Nusrat Tasnim Nawar
+chamber-krishnochura-uttara,"কৃষ্ণচূড়া মেডিকেল চেম্বার, উত্তরা","Krishnochura Medical Chambers (Demo), Uttara"
+doctor-mahmud-hossain-raihan,ডাক্তার মাহমুদ হোসেন রায়হান,Dr. Mahmud Hossain Raihan
+chamber-hasnahena-mirpur,"হাসনাহেনা মেডিকেল চেম্বার, মিরপুর","Hasnahena Medical Chambers (Demo), Mirpur"
+doctor-tasnim-tasnim-nawar,ডাক্তার তাসনিম তাসনিম নাওয়ার,Dr. Tasnim Tasnim Nawar
+chamber-shapla-mohammadpur,"শাপলা মেডিকেল চেম্বার, মোহাম্মদপুর","Shapla Medical Chambers (Demo), Mohammadpur"
+doctor-tanvir-hossain-raihan,ডাক্তার তানভীর হোসেন রায়হান,Dr. Tanvir Hossain Raihan
+chamber-meghna-gulshan,"মেঘনা মেডিকেল চেম্বার, গুলশান","Meghna Medical Chambers (Demo), Gulshan"
+doctor-farzana-tasnim-nawar,ডাক্তার ফারজানা তাসনিম নাওয়ার,Dr. Farzana Tasnim Nawar
+chamber-padma-banani,"পদ্মা মেডিকেল চেম্বার, বনানী","Padma Medical Chambers (Demo), Banani"
+doctor-farhan-hossain-raihan,ডাক্তার ফারহান হোসেন রায়হান,Dr. Farhan Hossain Raihan
+chamber-shiuli-bashundhara-r-a,"শিউলি মেডিকেল চেম্বার, বসুন্ধরা","Shiuli Medical Chambers (Demo), Bashundhara R/A"
+doctor-samira-tasnim-nawar,ডাক্তার সামিরা তাসনিম নাওয়ার,Dr. Samira Tasnim Nawar
+chamber-bokul-badda,"বকুল মেডিকেল চেম্বার, বাড্ডা","Bokul Medical Chambers (Demo), Badda"
+doctor-shafiq-hossain-raihan,ডাক্তার শফিক হোসেন রায়হান,Dr. Shafiq Hossain Raihan
+chamber-kadam-malibagh,"কদম মেডিকেল চেম্বার, মালিবাগ","Kadam Medical Chambers (Demo), Malibagh"
+doctor-nabila-tasnim-nawar,ডাক্তার নাবিলা তাসনিম নাওয়ার,Dr. Nabila Tasnim Nawar
+chamber-jamuna-khilgaon,"যমুনা মেডিকেল চেম্বার, খিলগাঁও","Jamuna Medical Chambers (Demo), Khilgaon"
+doctor-tahmina-jahan-nawar,ডাক্তার তাহমিনা জাহান নাওয়ার,Dr. Tahmina Jahan Nawar
+doctor-sajid-hasan-raihan,ডাক্তার সাজিদ হাসান রায়হান,Dr. Sajid Hasan Raihan
+doctor-ayesha-jahan-nawar,ডাক্তার আয়েশা জাহান নাওয়ার,Dr. Ayesha Jahan Nawar
+doctor-adnan-hasan-raihan,ডাক্তার আদনান হাসান রায়হান,Dr. Adnan Hasan Raihan
+doctor-fariha-jahan-nawar,ডাক্তার ফারিহা জাহান নাওয়ার,Dr. Fariha Jahan Nawar
+doctor-rashed-hossain-raihan,ডাক্তার রাশেদ হোসেন রায়হান,Dr. Rashed Hossain Raihan
+chamber-krishnochura-banani,"কৃষ্ণচূড়া মেডিকেল চেম্বার, বনানী","Krishnochura Medical Chambers (Demo), Banani"
+doctor-nafisa-tasnim-nawar,ডাক্তার নাফিসা তাসনিম নাওয়ার,Dr. Nafisa Tasnim Nawar
+chamber-hasnahena-bashundhara-r-a,"হাসনাহেনা মেডিকেল চেম্বার, বসুন্ধরা","Hasnahena Medical Chambers (Demo), Bashundhara R/A"
+doctor-imran-hossain-raihan,ডাক্তার ইমরান হোসেন রায়হান,Dr. Imran Hossain Raihan
+chamber-shapla-badda,"শাপলা মেডিকেল চেম্বার, বাড্ডা","Shapla Medical Chambers (Demo), Badda"
+doctor-sadia-tasnim-nawar,ডাক্তার সাদিয়া তাসনিম নাওয়ার,Dr. Sadia Tasnim Nawar
+chamber-meghna-malibagh,"মেঘনা মেডিকেল চেম্বার, মালিবাগ","Meghna Medical Chambers (Demo), Malibagh"
+doctor-nafis-hossain-raihan,ডাক্তার নাফিস হোসেন রায়হান,Dr. Nafis Hossain Raihan
+chamber-padma-khilgaon,"পদ্মা মেডিকেল চেম্বার, খিলগাঁও","Padma Medical Chambers (Demo), Khilgaon"
+doctor-tahmina-tasnim-nawar,ডাক্তার তাহমিনা তাসনিম নাওয়ার,Dr. Tahmina Tasnim Nawar
+chamber-shiuli-wari,"শিউলি মেডিকেল চেম্বার, ওয়ারী","Shiuli Medical Chambers (Demo), Wari"
+doctor-sajid-hossain-raihan,ডাক্তার সাজিদ হোসেন রায়হান,Dr. Sajid Hossain Raihan
+chamber-bokul-lalmatia,"বকুল মেডিকেল চেম্বার, লালমাটিয়া","Bokul Medical Chambers (Demo), Lalmatia"
+doctor-ayesha-tasnim-nawar,ডাক্তার আয়েশা তাসনিম নাওয়ার,Dr. Ayesha Tasnim Nawar
+chamber-kadam-banasree,"কদম মেডিকেল চেম্বার, বনশ্রী","Kadam Medical Chambers (Demo), Banasree"
+doctor-adnan-hossain-raihan,ডাক্তার আদনান হোসেন রায়হান,Dr. Adnan Hossain Raihan
+chamber-jamuna-shyamoli,"যমুনা মেডিকেল চেম্বার, শ্যামলী","Jamuna Medical Chambers (Demo), Shyamoli"
+doctor-fariha-tasnim-nawar,ডাক্তার ফারিহা তাসনিম নাওয়ার,Dr. Fariha Tasnim Nawar
+chamber-karnaphuli-panthapath,"কর্ণফুলী মেডিকেল চেম্বার, পান্থপথ","Karnaphuli Medical Chambers (Demo), Panthapath"
+doctor-tariq-hasan-raihan,ডাক্তার তারিক হাসান রায়হান,Dr. Tariq Hasan Raihan
+doctor-rumana-jahan-nawar,ডাক্তার রুমানা জাহান নাওয়ার,Dr. Rumana Jahan Nawar
+doctor-fahim-hasan-raihan,ডাক্তার ফাহিম হাসান রায়হান,Dr. Fahim Hasan Raihan
+doctor-tanjina-jahan-nawar,ডাক্তার তানজিনা জাহান নাওয়ার,Dr. Tanjina Jahan Nawar
+doctor-shahriar-hasan-raihan,ডাক্তার শাহরিয়ার হাসান রায়হান,Dr. Shahriar Hasan Raihan
+doctor-tariq-hossain-raihan,ডাক্তার তারিক হোসেন রায়হান,Dr. Tariq Hossain Raihan
+chamber-hasnahena-dhanmondi,"হাসনাহেনা মেডিকেল চেম্বার, ধানমন্ডি","Hasnahena Medical Chambers (Demo), Dhanmondi"
+doctor-rumana-tasnim-nawar,ডাক্তার রুমানা তাসনিম নাওয়ার,Dr. Rumana Tasnim Nawar
+chamber-shapla-uttara,"শাপলা মেডিকেল চেম্বার, উত্তরা","Shapla Medical Chambers (Demo), Uttara"
+doctor-fahim-hossain-raihan,ডাক্তার ফাহিম হোসেন রায়হান,Dr. Fahim Hossain Raihan
+chamber-meghna-mirpur,"মেঘনা মেডিকেল চেম্বার, মিরপুর","Meghna Medical Chambers (Demo), Mirpur"
+doctor-tanjina-tasnim-nawar,ডাক্তার তানজিনা তাসনিম নাওয়ার,Dr. Tanjina Tasnim Nawar
+chamber-padma-mohammadpur,"পদ্মা মেডিকেল চেম্বার, মোহাম্মদপুর","Padma Medical Chambers (Demo), Mohammadpur"
+doctor-shahriar-hossain-raihan,ডাক্তার শাহরিয়ার হোসেন রায়হান,Dr. Shahriar Hossain Raihan
+chamber-shiuli-gulshan,"শিউলি মেডিকেল চেম্বার, গুলশান","Shiuli Medical Chambers (Demo), Gulshan"
+doctor-sabrina-tasnim-nawar,ডাক্তার সাবরিনা তাসনিম নাওয়ার,Dr. Sabrina Tasnim Nawar
+chamber-bokul-wari,"বকুল মেডিকেল চেম্বার, ওয়ারী","Bokul Medical Chambers (Demo), Wari"
+doctor-ashiq-hossain-raihan,ডাক্তার আশিক হোসেন রায়হান,Dr. Ashiq Hossain Raihan
+chamber-kadam-lalmatia,"কদম মেডিকেল চেম্বার, লালমাটিয়া","Kadam Medical Chambers (Demo), Lalmatia"
+doctor-maliha-tasnim-nawar,ডাক্তার মালিহা তাসনিম নাওয়ার,Dr. Maliha Tasnim Nawar
+chamber-jamuna-banasree,"যমুনা মেডিকেল চেম্বার, বনশ্রী","Jamuna Medical Chambers (Demo), Banasree"
+doctor-saif-hossain-raihan,ডাক্তার সাইফ হোসেন রায়হান,Dr. Saif Hossain Raihan
+chamber-karnaphuli-shyamoli,"কর্ণফুলী মেডিকেল চেম্বার, শ্যামলী","Karnaphuli Medical Chambers (Demo), Shyamoli"
+doctor-sanjida-tasnim-nawar,ডাক্তার সানজিদা তাসনিম নাওয়ার,Dr. Sanjida Tasnim Nawar
+chamber-krishnochura-panthapath,"কৃষ্ণচূড়া মেডিকেল চেম্বার, পান্থপথ","Krishnochura Medical Chambers (Demo), Panthapath"
+doctor-sabrina-jahan-nawar,ডাক্তার সাবরিনা জাহান নাওয়ার,Dr. Sabrina Jahan Nawar
+doctor-ashiq-hasan-raihan,ডাক্তার আশিক হাসান রায়হান,Dr. Ashiq Hasan Raihan
+doctor-maliha-jahan-nawar,ডাক্তার মালিহা জাহান নাওয়ার,Dr. Maliha Jahan Nawar
+doctor-saif-hasan-raihan,ডাক্তার সাইফ হাসান রায়হান,Dr. Saif Hasan Raihan
+doctor-sanjida-jahan-nawar,ডাক্তার সানজিদা জাহান নাওয়ার,Dr. Sanjida Jahan Nawar
+doctor-arif-rahman-raihan,ডাক্তার আরিফ রহমান রায়হান,Dr. Arif Rahman Raihan
+doctor-nusrat-islam-nawar,ডাক্তার নুসরাত ইসলাম নাওয়ার,Dr. Nusrat Islam Nawar
+doctor-mahmud-rahman-raihan,ডাক্তার মাহমুদ রহমান রায়হান,Dr. Mahmud Rahman Raihan
+doctor-tasnim-islam-nawar,ডাক্তার তাসনিম ইসলাম নাওয়ার,Dr. Tasnim Islam Nawar
+doctor-tanvir-rahman-raihan,ডাক্তার তানভীর রহমান রায়হান,Dr. Tanvir Rahman Raihan
+doctor-farzana-islam-nawar,ডাক্তার ফারজানা ইসলাম নাওয়ার,Dr. Farzana Islam Nawar
+doctor-farhan-rahman-raihan,ডাক্তার ফারহান রহমান রায়হান,Dr. Farhan Rahman Raihan
+doctor-samira-islam-nawar,ডাক্তার সামিরা ইসলাম নাওয়ার,Dr. Samira Islam Nawar
+doctor-shafiq-rahman-raihan,ডাক্তার শফিক রহমান রায়হান,Dr. Shafiq Rahman Raihan
+doctor-nabila-islam-nawar,ডাক্তার নাবিলা ইসলাম নাওয়ার,Dr. Nabila Islam Nawar
+doctor-arif-mahmud-raihan,ডাক্তার আরিফ মাহমুদ রায়হান,Dr. Arif Mahmud Raihan
+doctor-nusrat-sultana-nawar,ডাক্তার নুসরাত সুলতানা নাওয়ার,Dr. Nusrat Sultana Nawar
+doctor-mahmud-mahmud-raihan,ডাক্তার মাহমুদ মাহমুদ রায়হান,Dr. Mahmud Mahmud Raihan
+doctor-tasnim-sultana-nawar,ডাক্তার তাসনিম সুলতানা নাওয়ার,Dr. Tasnim Sultana Nawar
+doctor-tanvir-mahmud-raihan,ডাক্তার তানভীর মাহমুদ রায়হান,Dr. Tanvir Mahmud Raihan
+doctor-rashed-rahman-raihan,ডাক্তার রাশেদ রহমান রায়হান,Dr. Rashed Rahman Raihan
+chamber-meghna-banani,"মেঘনা মেডিকেল চেম্বার, বনানী","Meghna Medical Chambers (Demo), Banani"
+doctor-nafisa-islam-nawar,ডাক্তার নাফিসা ইসলাম নাওয়ার,Dr. Nafisa Islam Nawar
+chamber-padma-bashundhara-r-a,"পদ্মা মেডিকেল চেম্বার, বসুন্ধরা","Padma Medical Chambers (Demo), Bashundhara R/A"
+doctor-imran-rahman-raihan,ডাক্তার ইমরান রহমান রায়হান,Dr. Imran Rahman Raihan
+chamber-shiuli-badda,"শিউলি মেডিকেল চেম্বার, বাড্ডা","Shiuli Medical Chambers (Demo), Badda"
+doctor-sadia-islam-nawar,ডাক্তার সাদিয়া ইসলাম নাওয়ার,Dr. Sadia Islam Nawar
+chamber-bokul-malibagh,"বকুল মেডিকেল চেম্বার, মালিবাগ","Bokul Medical Chambers (Demo), Malibagh"
+doctor-nafis-rahman-raihan,ডাক্তার নাফিস রহমান রায়হান,Dr. Nafis Rahman Raihan
+chamber-kadam-khilgaon,"কদম মেডিকেল চেম্বার, খিলগাঁও","Kadam Medical Chambers (Demo), Khilgaon"
+doctor-tahmina-islam-nawar,ডাক্তার তাহমিনা ইসলাম নাওয়ার,Dr. Tahmina Islam Nawar
+chamber-jamuna-wari,"যমুনা মেডিকেল চেম্বার, ওয়ারী","Jamuna Medical Chambers (Demo), Wari"
+doctor-sajid-rahman-raihan,ডাক্তার সাজিদ রহমান রায়হান,Dr. Sajid Rahman Raihan
+chamber-karnaphuli-lalmatia,"কর্ণফুলী মেডিকেল চেম্বার, লালমাটিয়া","Karnaphuli Medical Chambers (Demo), Lalmatia"
+doctor-ayesha-islam-nawar,ডাক্তার আয়েশা ইসলাম নাওয়ার,Dr. Ayesha Islam Nawar
+chamber-krishnochura-banasree,"কৃষ্ণচূড়া মেডিকেল চেম্বার, বনশ্রী","Krishnochura Medical Chambers (Demo), Banasree"
+doctor-adnan-rahman-raihan,ডাক্তার আদনান রহমান রায়হান,Dr. Adnan Rahman Raihan
+chamber-hasnahena-shyamoli,"হাসনাহেনা মেডিকেল চেম্বার, শ্যামলী","Hasnahena Medical Chambers (Demo), Shyamoli"
+doctor-fariha-islam-nawar,ডাক্তার ফারিহা ইসলাম নাওয়ার,Dr. Fariha Islam Nawar
+chamber-shapla-panthapath,"শাপলা মেডিকেল চেম্বার, পান্থপথ","Shapla Medical Chambers (Demo), Panthapath"
+doctor-farzana-sultana-nawar,ডাক্তার ফারজানা সুলতানা নাওয়ার,Dr. Farzana Sultana Nawar
+doctor-farhan-mahmud-raihan,ডাক্তার ফারহান মাহমুদ রায়হান,Dr. Farhan Mahmud Raihan
+doctor-samira-sultana-nawar,ডাক্তার সামিরা সুলতানা নাওয়ার,Dr. Samira Sultana Nawar
+doctor-shafiq-mahmud-raihan,ডাক্তার শফিক মাহমুদ রায়হান,Dr. Shafiq Mahmud Raihan
+doctor-nabila-sultana-nawar,ডাক্তার নাবিলা সুলতানা নাওয়ার,Dr. Nabila Sultana Nawar
+doctor-tariq-rahman-raihan,ডাক্তার তারিক রহমান রায়হান,Dr. Tariq Rahman Raihan
+chamber-padma-dhanmondi,"পদ্মা মেডিকেল চেম্বার, ধানমন্ডি","Padma Medical Chambers (Demo), Dhanmondi"
+doctor-rumana-islam-nawar,ডাক্তার রুমানা ইসলাম নাওয়ার,Dr. Rumana Islam Nawar
+chamber-shiuli-uttara,"শিউলি মেডিকেল চেম্বার, উত্তরা","Shiuli Medical Chambers (Demo), Uttara"
+doctor-fahim-rahman-raihan,ডাক্তার ফাহিম রহমান রায়হান,Dr. Fahim Rahman Raihan
+chamber-bokul-mirpur,"বকুল মেডিকেল চেম্বার, মিরপুর","Bokul Medical Chambers (Demo), Mirpur"
+doctor-tanjina-islam-nawar,ডাক্তার তানজিনা ইসলাম নাওয়ার,Dr. Tanjina Islam Nawar
+chamber-kadam-mohammadpur,"কদম মেডিকেল চেম্বার, মোহাম্মদপুর","Kadam Medical Chambers (Demo), Mohammadpur"
+doctor-shahriar-rahman-raihan,ডাক্তার শাহরিয়ার রহমান রায়হান,Dr. Shahriar Rahman Raihan
+chamber-jamuna-gulshan,"যমুনা মেডিকেল চেম্বার, গুলশান","Jamuna Medical Chambers (Demo), Gulshan"
+doctor-sabrina-islam-nawar,ডাক্তার সাবরিনা ইসলাম নাওয়ার,Dr. Sabrina Islam Nawar
+chamber-karnaphuli-wari,"কর্ণফুলী মেডিকেল চেম্বার, ওয়ারী","Karnaphuli Medical Chambers (Demo), Wari"
+doctor-ashiq-rahman-raihan,ডাক্তার আশিক রহমান রায়হান,Dr. Ashiq Rahman Raihan
+chamber-krishnochura-lalmatia,"কৃষ্ণচূড়া মেডিকেল চেম্বার, লালমাটিয়া","Krishnochura Medical Chambers (Demo), Lalmatia"
+doctor-maliha-islam-nawar,ডাক্তার মালিহা ইসলাম নাওয়ার,Dr. Maliha Islam Nawar
+chamber-hasnahena-banasree,"হাসনাহেনা মেডিকেল চেম্বার, বনশ্রী","Hasnahena Medical Chambers (Demo), Banasree"
+doctor-saif-rahman-raihan,ডাক্তার সাইফ রহমান রায়হান,Dr. Saif Rahman Raihan
+chamber-shapla-shyamoli,"শাপলা মেডিকেল চেম্বার, শ্যামলী","Shapla Medical Chambers (Demo), Shyamoli"
+doctor-sanjida-islam-nawar,ডাক্তার সানজিদা ইসলাম নাওয়ার,Dr. Sanjida Islam Nawar
+chamber-meghna-panthapath,"মেঘনা মেডিকেল চেম্বার, পান্থপথ","Meghna Medical Chambers (Demo), Panthapath"
+doctor-rashed-mahmud-raihan,ডাক্তার রাশেদ মাহমুদ রায়হান,Dr. Rashed Mahmud Raihan
+doctor-nafisa-sultana-nawar,ডাক্তার নাফিসা সুলতানা নাওয়ার,Dr. Nafisa Sultana Nawar
+doctor-imran-mahmud-raihan,ডাক্তার ইমরান মাহমুদ রায়হান,Dr. Imran Mahmud Raihan
+doctor-sadia-sultana-nawar,ডাক্তার সাদিয়া সুলতানা নাওয়ার,Dr. Sadia Sultana Nawar
+doctor-nafis-mahmud-raihan,ডাক্তার নাফিস মাহমুদ রায়হান,Dr. Nafis Mahmud Raihan
+doctor-arif-hasan-nabil,ডাক্তার আরিফ হাসান নাবিল,Dr. Arif Hasan Nabil
+chamber-shiuli-dhanmondi,"শিউলি মেডিকেল চেম্বার, ধানমন্ডি","Shiuli Medical Chambers (Demo), Dhanmondi"
+doctor-nusrat-jahan-laboni,ডাক্তার নুসরাত জাহান লাবনী,Dr. Nusrat Jahan Laboni
+chamber-bokul-uttara,"বকুল মেডিকেল চেম্বার, উত্তরা","Bokul Medical Chambers (Demo), Uttara"
+doctor-mahmud-hasan-nabil,ডাক্তার মাহমুদ হাসান নাবিল,Dr. Mahmud Hasan Nabil
+chamber-kadam-mirpur,"কদম মেডিকেল চেম্বার, মিরপুর","Kadam Medical Chambers (Demo), Mirpur"
+doctor-tasnim-jahan-laboni,ডাক্তার তাসনিম জাহান লাবনী,Dr. Tasnim Jahan Laboni
+chamber-jamuna-mohammadpur,"যমুনা মেডিকেল চেম্বার, মোহাম্মদপুর","Jamuna Medical Chambers (Demo), Mohammadpur"
+doctor-tanvir-hasan-nabil,ডাক্তার তানভীর হাসান নাবিল,Dr. Tanvir Hasan Nabil
+chamber-karnaphuli-gulshan,"কর্ণফুলী মেডিকেল চেম্বার, গুলশান","Karnaphuli Medical Chambers (Demo), Gulshan"
+doctor-farzana-jahan-laboni,ডাক্তার ফারজানা জাহান লাবনী,Dr. Farzana Jahan Laboni
+doctor-farhan-hasan-nabil,ডাক্তার ফারহান হাসান নাবিল,Dr. Farhan Hasan Nabil
+doctor-samira-jahan-laboni,ডাক্তার সামিরা জাহান লাবনী,Dr. Samira Jahan Laboni
+doctor-shafiq-hasan-nabil,ডাক্তার শফিক হাসান নাবিল,Dr. Shafiq Hasan Nabil
+doctor-nabila-jahan-laboni,ডাক্তার নাবিলা জাহান লাবনী,Dr. Nabila Jahan Laboni
+doctor-tahmina-sultana-nawar,ডাক্তার তাহমিনা সুলতানা নাওয়ার,Dr. Tahmina Sultana Nawar
+doctor-sajid-mahmud-raihan,ডাক্তার সাজিদ মাহমুদ রায়হান,Dr. Sajid Mahmud Raihan
+doctor-ayesha-sultana-nawar,ডাক্তার আয়েশা সুলতানা নাওয়ার,Dr. Ayesha Sultana Nawar
+doctor-adnan-mahmud-raihan,ডাক্তার আদনান মাহমুদ রায়হান,Dr. Adnan Mahmud Raihan
+doctor-fariha-sultana-nawar,ডাক্তার ফারিহা সুলতানা নাওয়ার,Dr. Fariha Sultana Nawar
+doctor-rashed-hasan-nabil,ডাক্তার রাশেদ হাসান নাবিল,Dr. Rashed Hasan Nabil
+chamber-bokul-banani,"বকুল মেডিকেল চেম্বার, বনানী","Bokul Medical Chambers (Demo), Banani"
+doctor-nafisa-jahan-laboni,ডাক্তার নাফিসা জাহান লাবনী,Dr. Nafisa Jahan Laboni
+chamber-kadam-bashundhara-r-a,"কদম মেডিকেল চেম্বার, বসুন্ধরা","Kadam Medical Chambers (Demo), Bashundhara R/A"
+doctor-imran-hasan-nabil,ডাক্তার ইমরান হাসান নাবিল,Dr. Imran Hasan Nabil
+chamber-jamuna-badda,"যমুনা মেডিকেল চেম্বার, বাড্ডা","Jamuna Medical Chambers (Demo), Badda"
+doctor-sadia-jahan-laboni,ডাক্তার সাদিয়া জাহান লাবনী,Dr. Sadia Jahan Laboni
+chamber-karnaphuli-malibagh,"কর্ণফুলী মেডিকেল চেম্বার, মালিবাগ","Karnaphuli Medical Chambers (Demo), Malibagh"
+doctor-nafis-hasan-nabil,ডাক্তার নাফিস হাসান নাবিল,Dr. Nafis Hasan Nabil
+chamber-krishnochura-khilgaon,"কৃষ্ণচূড়া মেডিকেল চেম্বার, খিলগাঁও","Krishnochura Medical Chambers (Demo), Khilgaon"
+doctor-tahmina-jahan-laboni,ডাক্তার তাহমিনা জাহান লাবনী,Dr. Tahmina Jahan Laboni
+chamber-hasnahena-wari,"হাসনাহেনা মেডিকেল চেম্বার, ওয়ারী","Hasnahena Medical Chambers (Demo), Wari"
+doctor-sajid-hasan-nabil,ডাক্তার সাজিদ হাসান নাবিল,Dr. Sajid Hasan Nabil
+chamber-shapla-lalmatia,"শাপলা মেডিকেল চেম্বার, লালমাটিয়া","Shapla Medical Chambers (Demo), Lalmatia"
+doctor-ayesha-jahan-laboni,ডাক্তার আয়েশা জাহান লাবনী,Dr. Ayesha Jahan Laboni
+chamber-meghna-banasree,"মেঘনা মেডিকেল চেম্বার, বনশ্রী","Meghna Medical Chambers (Demo), Banasree"
+doctor-adnan-hasan-nabil,ডাক্তার আদনান হাসান নাবিল,Dr. Adnan Hasan Nabil
+chamber-padma-shyamoli,"পদ্মা মেডিকেল চেম্বার, শ্যামলী","Padma Medical Chambers (Demo), Shyamoli"
+doctor-fariha-jahan-laboni,ডাক্তার ফারিহা জাহান লাবনী,Dr. Fariha Jahan Laboni
+chamber-shiuli-panthapath,"শিউলি মেডিকেল চেম্বার, পান্থপথ","Shiuli Medical Chambers (Demo), Panthapath"
+doctor-tariq-mahmud-raihan,ডাক্তার তারিক মাহমুদ রায়হান,Dr. Tariq Mahmud Raihan
+doctor-rumana-sultana-nawar,ডাক্তার রুমানা সুলতানা নাওয়ার,Dr. Rumana Sultana Nawar
+doctor-fahim-mahmud-raihan,ডাক্তার ফাহিম মাহমুদ রায়হান,Dr. Fahim Mahmud Raihan
+doctor-tanjina-sultana-nawar,ডাক্তার তানজিনা সুলতানা নাওয়ার,Dr. Tanjina Sultana Nawar
+doctor-shahriar-mahmud-raihan,ডাক্তার শাহরিয়ার মাহমুদ রায়হান,Dr. Shahriar Mahmud Raihan
+doctor-tariq-hasan-nabil,ডাক্তার তারিক হাসান নাবিল,Dr. Tariq Hasan Nabil
+chamber-kadam-dhanmondi,"কদম মেডিকেল চেম্বার, ধানমন্ডি","Kadam Medical Chambers (Demo), Dhanmondi"
+doctor-rumana-jahan-laboni,ডাক্তার রুমানা জাহান লাবনী,Dr. Rumana Jahan Laboni
+chamber-jamuna-uttara,"যমুনা মেডিকেল চেম্বার, উত্তরা","Jamuna Medical Chambers (Demo), Uttara"
+doctor-fahim-hasan-nabil,ডাক্তার ফাহিম হাসান নাবিল,Dr. Fahim Hasan Nabil
+chamber-karnaphuli-mirpur,"কর্ণফুলী মেডিকেল চেম্বার, মিরপুর","Karnaphuli Medical Chambers (Demo), Mirpur"
+doctor-tanjina-jahan-laboni,ডাক্তার তানজিনা জাহান লাবনী,Dr. Tanjina Jahan Laboni
+chamber-krishnochura-mohammadpur,"কৃষ্ণচূড়া মেডিকেল চেম্বার, মোহাম্মদপুর","Krishnochura Medical Chambers (Demo), Mohammadpur"
+doctor-shahriar-hasan-nabil,ডাক্তার শাহরিয়ার হাসান নাবিল,Dr. Shahriar Hasan Nabil
+chamber-hasnahena-gulshan,"হাসনাহেনা মেডিকেল চেম্বার, গুলশান","Hasnahena Medical Chambers (Demo), Gulshan"
+doctor-sabrina-jahan-laboni,ডাক্তার সাবরিনা জাহান লাবনী,Dr. Sabrina Jahan Laboni
+doctor-ashiq-hasan-nabil,ডাক্তার আশিক হাসান নাবিল,Dr. Ashiq Hasan Nabil
+doctor-maliha-jahan-laboni,ডাক্তার মালিহা জাহান লাবনী,Dr. Maliha Jahan Laboni
+doctor-saif-hasan-nabil,ডাক্তার সাইফ হাসান নাবিল,Dr. Saif Hasan Nabil
+doctor-sanjida-jahan-laboni,ডাক্তার সানজিদা জাহান লাবনী,Dr. Sanjida Jahan Laboni
+doctor-sabrina-sultana-nawar,ডাক্তার সাবরিনা সুলতানা নাওয়ার,Dr. Sabrina Sultana Nawar
+doctor-ashiq-mahmud-raihan,ডাক্তার আশিক মাহমুদ রায়হান,Dr. Ashiq Mahmud Raihan
+doctor-maliha-sultana-nawar,ডাক্তার মালিহা সুলতানা নাওয়ার,Dr. Maliha Sultana Nawar
+doctor-saif-mahmud-raihan,ডাক্তার সাইফ মাহমুদ রায়হান,Dr. Saif Mahmud Raihan
+doctor-sanjida-sultana-nawar,ডাক্তার সানজিদা সুলতানা নাওয়ার,Dr. Sanjida Sultana Nawar
+doctor-arif-mahmud-nabil,ডাক্তার আরিফ মাহমুদ নাবিল,Dr. Arif Mahmud Nabil
+doctor-nusrat-sultana-laboni,ডাক্তার নুসরাত সুলতানা লাবনী,Dr. Nusrat Sultana Laboni
+doctor-mahmud-mahmud-nabil,ডাক্তার মাহমুদ মাহমুদ নাবিল,Dr. Mahmud Mahmud Nabil
+doctor-tasnim-sultana-laboni,ডাক্তার তাসনিম সুলতানা লাবনী,Dr. Tasnim Sultana Laboni
+doctor-tanvir-mahmud-nabil,ডাক্তার তানভীর মাহমুদ নাবিল,Dr. Tanvir Mahmud Nabil
+doctor-farzana-sultana-laboni,ডাক্তার ফারজানা সুলতানা লাবনী,Dr. Farzana Sultana Laboni
+doctor-farhan-mahmud-nabil,ডাক্তার ফারহান মাহমুদ নাবিল,Dr. Farhan Mahmud Nabil
+doctor-samira-sultana-laboni,ডাক্তার সামিরা সুলতানা লাবনী,Dr. Samira Sultana Laboni
+doctor-shafiq-mahmud-nabil,ডাক্তার শফিক মাহমুদ নাবিল,Dr. Shafiq Mahmud Nabil
+doctor-nabila-sultana-laboni,ডাক্তার নাবিলা সুলতানা লাবনী,Dr. Nabila Sultana Laboni
+doctor-arif-ahmed-raihan,ডাক্তার আরিফ আহমেদ রায়হান,Dr. Arif Ahmed Raihan
+doctor-nusrat-akter-nawar,ডাক্তার নুসরাত আক্তার নাওয়ার,Dr. Nusrat Akter Nawar
+doctor-mahmud-ahmed-raihan,ডাক্তার মাহমুদ আহমেদ রায়হান,Dr. Mahmud Ahmed Raihan
+doctor-tasnim-akter-nawar,ডাক্তার তাসনিম আক্তার নাওয়ার,Dr. Tasnim Akter Nawar
+doctor-tanvir-ahmed-raihan,ডাক্তার তানভীর আহমেদ রায়হান,Dr. Tanvir Ahmed Raihan
+doctor-rashed-mahmud-nabil,ডাক্তার রাশেদ মাহমুদ নাবিল,Dr. Rashed Mahmud Nabil
+chamber-karnaphuli-banani,"কর্ণফুলী মেডিকেল চেম্বার, বনানী","Karnaphuli Medical Chambers (Demo), Banani"
+doctor-nafisa-sultana-laboni,ডাক্তার নাফিসা সুলতানা লাবনী,Dr. Nafisa Sultana Laboni
+chamber-krishnochura-bashundhara-r-a,"কৃষ্ণচূড়া মেডিকেল চেম্বার, বসুন্ধরা","Krishnochura Medical Chambers (Demo), Bashundhara R/A"
+doctor-imran-mahmud-nabil,ডাক্তার ইমরান মাহমুদ নাবিল,Dr. Imran Mahmud Nabil
+chamber-hasnahena-badda,"হাসনাহেনা মেডিকেল চেম্বার, বাড্ডা","Hasnahena Medical Chambers (Demo), Badda"
+doctor-sadia-sultana-laboni,ডাক্তার সাদিয়া সুলতানা লাবনী,Dr. Sadia Sultana Laboni
+chamber-shapla-malibagh,"শাপলা মেডিকেল চেম্বার, মালিবাগ","Shapla Medical Chambers (Demo), Malibagh"
+doctor-nafis-mahmud-nabil,ডাক্তার নাফিস মাহমুদ নাবিল,Dr. Nafis Mahmud Nabil
+chamber-meghna-khilgaon,"মেঘনা মেডিকেল চেম্বার, খিলগাঁও","Meghna Medical Chambers (Demo), Khilgaon"
+doctor-tahmina-sultana-laboni,ডাক্তার তাহমিনা সুলতানা লাবনী,Dr. Tahmina Sultana Laboni
+chamber-padma-wari,"পদ্মা মেডিকেল চেম্বার, ওয়ারী","Padma Medical Chambers (Demo), Wari"
+doctor-sajid-mahmud-nabil,ডাক্তার সাজিদ মাহমুদ নাবিল,Dr. Sajid Mahmud Nabil
+chamber-shiuli-lalmatia,"শিউলি মেডিকেল চেম্বার, লালমাটিয়া","Shiuli Medical Chambers (Demo), Lalmatia"
+doctor-ayesha-sultana-laboni,ডাক্তার আয়েশা সুলতানা লাবনী,Dr. Ayesha Sultana Laboni
+chamber-bokul-banasree,"বকুল মেডিকেল চেম্বার, বনশ্রী","Bokul Medical Chambers (Demo), Banasree"
+doctor-adnan-mahmud-nabil,ডাক্তার আদনান মাহমুদ নাবিল,Dr. Adnan Mahmud Nabil
+chamber-kadam-shyamoli,"কদম মেডিকেল চেম্বার, শ্যামলী","Kadam Medical Chambers (Demo), Shyamoli"
+doctor-fariha-sultana-laboni,ডাক্তার ফারিহা সুলতানা লাবনী,Dr. Fariha Sultana Laboni
+chamber-jamuna-panthapath,"যমুনা মেডিকেল চেম্বার, পান্থপথ","Jamuna Medical Chambers (Demo), Panthapath"
+doctor-farzana-akter-nawar,ডাক্তার ফারজানা আক্তার নাওয়ার,Dr. Farzana Akter Nawar
+doctor-farhan-ahmed-raihan,ডাক্তার ফারহান আহমেদ রায়হান,Dr. Farhan Ahmed Raihan
+doctor-samira-akter-nawar,ডাক্তার সামিরা আক্তার নাওয়ার,Dr. Samira Akter Nawar
+doctor-shafiq-ahmed-raihan,ডাক্তার শফিক আহমেদ রায়হান,Dr. Shafiq Ahmed Raihan
+doctor-nabila-akter-nawar,ডাক্তার নাবিলা আক্তার নাওয়ার,Dr. Nabila Akter Nawar
+doctor-tariq-mahmud-nabil,ডাক্তার তারিক মাহমুদ নাবিল,Dr. Tariq Mahmud Nabil
+chamber-krishnochura-dhanmondi,"কৃষ্ণচূড়া মেডিকেল চেম্বার, ধানমন্ডি","Krishnochura Medical Chambers (Demo), Dhanmondi"
+doctor-rumana-sultana-laboni,ডাক্তার রুমানা সুলতানা লাবনী,Dr. Rumana Sultana Laboni
+chamber-hasnahena-uttara,"হাসনাহেনা মেডিকেল চেম্বার, উত্তরা","Hasnahena Medical Chambers (Demo), Uttara"
+doctor-fahim-mahmud-nabil,ডাক্তার ফাহিম মাহমুদ নাবিল,Dr. Fahim Mahmud Nabil
+chamber-shapla-mirpur,"শাপলা মেডিকেল চেম্বার, মিরপুর","Shapla Medical Chambers (Demo), Mirpur"
+doctor-tanjina-sultana-laboni,ডাক্তার তানজিনা সুলতানা লাবনী,Dr. Tanjina Sultana Laboni
+chamber-meghna-mohammadpur,"মেঘনা মেডিকেল চেম্বার, মোহাম্মদপুর","Meghna Medical Chambers (Demo), Mohammadpur"
+doctor-shahriar-mahmud-nabil,ডাক্তার শাহরিয়ার মাহমুদ নাবিল,Dr. Shahriar Mahmud Nabil
+chamber-padma-gulshan,"পদ্মা মেডিকেল চেম্বার, গুলশান","Padma Medical Chambers (Demo), Gulshan"
+doctor-sabrina-sultana-laboni,ডাক্তার সাবরিনা সুলতানা লাবনী,Dr. Sabrina Sultana Laboni
+doctor-ashiq-mahmud-nabil,ডাক্তার আশিক মাহমুদ নাবিল,Dr. Ashiq Mahmud Nabil
+doctor-maliha-sultana-laboni,ডাক্তার মালিহা সুলতানা লাবনী,Dr. Maliha Sultana Laboni
+doctor-saif-mahmud-nabil,ডাক্তার সাইফ মাহমুদ নাবিল,Dr. Saif Mahmud Nabil
+doctor-sanjida-sultana-laboni,ডাক্তার সানজিদা সুলতানা লাবনী,Dr. Sanjida Sultana Laboni
 date-1,১ তারিখ,1 January
 date-2,২ তারিখ,2 January
 date-3,৩ তারিখ,3 January

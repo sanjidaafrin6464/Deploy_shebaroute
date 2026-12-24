@@ -51,7 +51,11 @@ The LLM is asked only where there is a real choice (after classification), to sa
 
 ## Voice clips
 
-`frontend/audio/bn/` holds **synthetic placeholder clips** (espeak-ng). No Bangla speaker has checked them. `recording_list.csv` lists each line to record; save a recording as `<clip_id>.mp3` to replace one. Run `python scripts/make_call_clips.py --placeholders` after changing `phrases.py`.
+`frontend/audio/bn/` holds clips from an open neural Bangla voice (`vits-coqui-bn-custom_female`, Apache 2.0). They replaced espeak-ng clips that listeners could not follow. On 6 fixed lines, a speech recogniser (Whisper turbo) recovered about 74% of the letters from this voice and 21% from the old one. That is a rough check by one machine: **no Bangla speaker has approved the clips.**
+
+The voice says য় as a hard "j", so the script respells it as a vowel. If a word still sounds wrong, change `spoken()` in `scripts/make_call_clips.py`, delete that clip and run the script again. To use a person's voice, record the lines in `recording_list.csv` as `<clip_id>.mp3`; start with the fixed lines (`greeting` to `handoff_demo`) and the questions.
+
+After changing `phrases.py`, run `python scripts/make_call_clips.py --voice DIR`; its header says where to get the voice.
 
 ## What was measured (24 December 2026)
 

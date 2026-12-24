@@ -35,6 +35,7 @@
   }
   async function play(parts) {
     hush(); const mine = playback;
+    for (const part of parts) if (part.audio) new Audio(part.audio).preload = "auto";  // no pause between clips
     for (const part of parts) {
       if (mine !== playback || !el("sound-on").checked) return;
       const voice = bangla();
