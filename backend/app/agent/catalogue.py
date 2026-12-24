@@ -22,27 +22,48 @@ def _rows(path: Path) -> list[dict]:
         return list(csv.DictReader(stream))
 
 
+# "@pain(head)" in the CSV: the body part close to a pain word, in either order
+# ("my head has been aching", "a lot of pain in my head"), without crossing into the next complaint.
+_PAIN = r"(?:pain\w*|ach(?:e|es|ing|y)|hurt(?:s|ing)?|sore|cramp\w*|burning|throb\w*|discomfort|tender|stiff)"
+_SAME_COMPLAINT = r"(?:(?!(?:and|but|or|no|not)\b)\w+\W+){0,5}?"
+
+
+def _with_pain(pattern: str) -> str:
+    near = lambda m: (rf"(?:\b(?:{m.group(1)})\b\W+{_SAME_COMPLAINT}{_PAIN}\b|\b{_PAIN}\W+{_SAME_COMPLAINT}(?:{m.group(1)})\b)")
+    return re.sub(r"@pain\(([^()]*)\)", near, pattern)
+
+
 class Symptoms:
+    """What the caller can be heard to say. Rows marked general ("a stomach problem") are only
+    used when nothing specific matched, so an unusual wording is read back instead of rejected."""
+
     def __init__(self, data_dir: Path):
         self.items = {}
         for row in _rows(data_dir / "call_symptoms.csv"):
             self.items[row["symptom_id"]] = {**row, "bn": re.compile(normalize_bangla(row["words_bn"])),
-                                             "en": re.compile(row["words_en"], re.IGNORECASE)}
+                                             "en": re.compile(_with_pain(row["words_en"]), re.IGNORECASE)}
 
     def match(self, bangla: str, english: str) -> list[str]:
-        """Symptoms the caller named and did not deny, in the order they were said."""
-        bangla, found = normalize_bangla(bangla), {}
+        """Symptoms the caller named and did not deny, in the order they were said. Specific
+        before general; the caller's own Bangla before the translation."""
+        bangla = normalize_bangla(bangla)
+        for general in ("", "yes"):
+            for language, text in (("bn", bangla), ("en", english)):
+                if found := self._find(language, text, general):
+                    return found
+        return []
+
+    def _find(self, language, text, general) -> list[str]:
+        found = {}
         for name, item in self.items.items():
-            for m in item["bn"].finditer(bangla):
-                if not _BN_DENIED.search(bangla[m.end():m.end() + 60]):
+            if item["general"] != general or not text:
+                continue
+            for m in item[language].finditer(text):
+                denied = _BN_DENIED.search(text[m.end():m.end() + 60]) if language == "bn" else \
+                    NEGATION.search(text[max(0, m.start() - 80):m.start()])
+                if not denied:
                     found.setdefault(name, m.start())
-            if not bangla:
-                for m in item["en"].finditer(english):
-                    if not NEGATION.search(english[max(0, m.start() - 80):m.start()]):
-                        found.setdefault(name, m.start())
-        if bangla and not found:  # words our Bangla list lacks may still be clear in the translation
-            return self.match("", english) if english else []
-        return sorted(found, key=found.get)[:MAX_PLAYED_BACK]
+        return sorted(found, key=found.get)[:MAX_PLAYED_BACK if not general else 1]
 
     def english(self, ids) -> str:
         return "I have " + " and ".join(self.items[i]["name_en"] for i in ids) + "."

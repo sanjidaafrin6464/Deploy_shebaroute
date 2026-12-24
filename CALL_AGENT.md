@@ -65,6 +65,8 @@ After changing `phrases.py`, run `python scripts/make_call_clips.py --voice DIR`
 - The 10 urgent calls and the rules had the same author, so 10 of 10 is optimistic.
 - **On wording the rules had not seen, they caught 16 of 38 urgent phrases, and after a round of fixes 14 of 30 new ones.** Those phrases were then added to the rules and to `evaluation/urgent_phrases.csv`, so the file no longer tells how the rules do on new wording. Expect misses. The danger sign question is the second net.
 
+- **Understanding ordinary complaints:** the word list first missed 29% of the 419 routine English example sentences in this repository. After widening it, it misses none of them, but on 40 new sentences it understood 30. Those were then added to `evaluation/symptom_phrases.csv`. A caller who is not understood is asked again, then handed to a person.
+
 Not measured yet: routing accuracy with and without follow-up questions, speech accuracy on phone audio, and the LLM planner with a real model. Run the script with `--model local` or `--model space` for the first. Its scripted caller gives ideal answers to follow-up questions, so read the result as an upper bound.
 
 ## Before any real caller

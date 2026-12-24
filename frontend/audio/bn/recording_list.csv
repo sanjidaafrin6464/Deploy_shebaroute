@@ -76,6 +76,22 @@ symptom-feeling-cold,সব সময় ঠান্ডা লাগা,always 
 symptom-body-pain,শরীর ব্যথা,body pain
 symptom-mouth-sore,মুখে ঘা,a mouth sore
 symptom-face-pain,মুখমণ্ডলে ব্যথা,face pain
+symptom-appetite,খেতে না পারা বা রুচি কমা,poor appetite
+symptom-stomach-general,পেটের সমস্যা,a stomach problem
+symptom-heart-general,হার্টের সমস্যা,a heart problem
+symptom-lung-general,ফুসফুস বা শ্বাসের সমস্যা,a lung or breathing problem
+symptom-skin-general,চামড়ার সমস্যা,a skin problem
+symptom-head-general,মাথার সমস্যা,a head problem
+symptom-mouth-general,মুখের সমস্যা,a mouth problem
+symptom-limb-general,হাত বা পায়ের সমস্যা,an arm or leg problem
+symptom-back-general,পিঠ বা ঘাড়ের সমস্যা,a back or neck problem
+symptom-balance,হাঁটতে বা ভারসাম্য রাখতে সমস্যা,trouble walking or balancing
+symptom-hormone-general,হরমোনের সমস্যা,a hormone problem
+symptom-women-general,স্তন বা জরায়ুর সমস্যা,a breast or womb problem
+symptom-mood-general,মনের কষ্ট,emotional distress
+symptom-cancer-general,টিউমার বা ক্যান্সার পরীক্ষা,a tumour or cancer test
+symptom-pain-general,ব্যথা,pain
+symptom-unwell,শরীর খারাপ লাগা,feeling unwell
 question-q01,আপনার কি কাশি বা জ্বর আছে?,Do you have a cough or fever?
 question-q02,আপনার কি পা ফোলে বা বুক ধড়ফড় করে?,Do your legs swell or does your heart race?
 question-q03,খাওয়ার পরে কি কষ্টটা বাড়ে?,Does it get worse after eating?

@@ -173,6 +173,14 @@ class JourneyTests(CallCase):
         self.assertEqual(len(self.bookings()), 1)
 
 
+class SpokenWordingTests(CallCase):
+    def test_reported_calls_that_were_rejected(self):
+        for text in ("My head has been aching for a long time.", "My stomach is aching and it's cold."):
+            self.call("1", text)
+            self.assertEqual(self.reply["stage"], "confirm", text)
+            self.assertEqual(self.turn("1")["stage"], "danger")
+
+
 class SafetyTests(CallCase):
     def test_urgent_words_win_at_every_spoken_stage(self):
         for steps in ([], [COUGH], [COUGH, "1"], [COUGH, "1", "2"], [COUGH, "1", "2", "মিরপুর"]):
@@ -553,6 +561,20 @@ class CatalogueTests(unittest.TestCase):
                                ("পেটে খুব ব্যথা আর বমি", ["stomach_pain", "vomiting"]), ("আজ আবহাওয়া ভালো", [])):
             self.assertEqual(self.symptoms.match(text, ""), expected, text)
         self.assertEqual(self.symptoms.match("", "I have no fever but I cough"), ["cough"])
+
+    def test_everyday_wordings_are_understood(self):
+        """evaluation/symptom_phrases.csv: add every wording a caller had rejected here before fixing the word list."""
+        import csv
+        with (ROOT / "evaluation/symptom_phrases.csv").open(encoding="utf-8") as stream:
+            for row in csv.DictReader(stream):
+                text, bangla = row["text"], row["text"][0] >= "\u0980"
+                found = self.symptoms.match(text if bangla else "", "" if bangla else text) or check_utterance(text, text)
+                self.assertEqual(bool(found), row["symptom"] == "yes", text)
+
+    def test_pain_belongs_to_its_own_body_part(self):
+        for text, expected in (("My head is fine but my knee hurts", ["knee_pain"]), ("I have no headache but my stomach aches", ["stomach_pain"]),
+                               ("There is a lot of pain in my waist", ["back_pain"]), ("I have a problem with my stomach", ["stomach_general"])):
+            self.assertEqual(self.symptoms.match("", text), expected, text)
 
     def test_places(self):
         for text, expected in (("মিরপুরে থাকি", "Mirpur"), ("মিরপুর ১০", "Mirpur 10"), ("আমি সিরাজগঞ্জের", "Sirajganj"), ("উত্তরা, ঢাকা", "Uttara"),
