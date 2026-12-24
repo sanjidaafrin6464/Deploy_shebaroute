@@ -39,7 +39,7 @@ The LLM is asked only where there is a real choice (after classification), to sa
 | `APPOINTMENTS_MODE` | `demo` | `demo` saves nothing. `csv` and `hf_dataset` save bookings and call records |
 | `REVIEW_ACCESS_CODE` | empty | Turns on the review queue. Separate from the hospitals' code |
 | `CALL_PLANNER_LLM` | `on` | `off` = rules only. Also rules when no `CARE_GUIDE_LLM_*` is set |
-| `VOICE_STATE_SECRET` | empty | Signs call tokens. If empty, another server key is used; with none, tokens stop working on restart or across servers |
+| `VOICE_STATE_SECRET` | empty | Signs call tokens. If empty, another server key is used. Demo mode needs none. In `csv` mode with no key at all, running calls end when the server restarts |
 | `SMS_MODE` | `demo` | Only `demo` exists |
 
 ## Differences from the plan

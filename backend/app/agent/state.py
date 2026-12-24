@@ -22,6 +22,7 @@ CONSENT, PROBLEM, CONFIRM, DANGER, FOLLOWUP, AREA, OFFER, URGENT, ENDED = (
 KEYS = {CONSENT: ["1", "2"], CONFIRM: ["1", "2"], DANGER: ["1", "2"], FOLLOWUP: ["1", "2"], OFFER: ["1", "2"], URGENT: ["9"]}
 SPOKEN = (PROBLEM, AREA)
 TOKEN_SECONDS = 3600
+MAX_STATE_BYTES = 512 * 1024
 
 
 @dataclass
@@ -80,7 +81,14 @@ class TokenSigner:
         # Bytes: compare_digest refuses non-ASCII text.
         if not body or not hmac.compare_digest(signature.encode(), self._sign(body).encode()):
             raise ServiceError("This call isn't valid. Please call again.", "invalid_call", 400)
-        state = CallState(**json.loads(zlib.decompress(base64.urlsafe_b64decode(body))))
+        try:
+            unzip = zlib.decompressobj()
+            raw = unzip.decompress(base64.urlsafe_b64decode(body), MAX_STATE_BYTES)
+            if unzip.unconsumed_tail:
+                raise ValueError("too large")
+            state = CallState(**json.loads(raw))
+        except (ValueError, TypeError, zlib.error):
+            raise ServiceError("This call isn't valid. Please call again.", "invalid_call", 400) from None
         if time.time() - state.started_at > TOKEN_SECONDS:
             raise ServiceError("This call has ended. Please call again.", "call_expired", 410)
         return state

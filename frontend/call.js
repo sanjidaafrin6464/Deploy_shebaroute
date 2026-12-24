@@ -69,6 +69,7 @@
     const main = document.createElement("span"); main.lang = "bn"; main.textContent = bn || en; item.append(main);
     if (bn && en && bn !== en) { const small = document.createElement("small"); small.lang = "en"; small.textContent = en; item.append(small); }
     el("transcript").append(item);
+    return item;
   }
   const TOOLS = {
     confirm: ["Read back the symptom", "উপসর্গ শুনিয়ে নিশ্চিত করেছে"], ask_danger_signs: ["Asked the danger sign question", "বিপদচিহ্নের প্রশ্ন করেছে"],
@@ -118,10 +119,10 @@
   async function request(url, options) {
     const reply = await fetch(url, { method: "POST", signal: AbortSignal.timeout(150000), ...options });
     const data = await reply.json().catch(() => ({}));
-    if (!reply.ok) throw Object.assign(new Error(data.error?.message || "The call could not continue. Please try again."), { shown: true });
+    if (!reply.ok) throw Object.assign(new Error(data.error?.message || "The call could not continue. Please try again."), { shown: true, over: ["invalid_call", "call_expired"].includes(data.error?.code) });
     return data;
   }
-  async function exchange(work) {
+  async function exchange(work, bubble) {
     const mine = call.generation;
     call.busy = true; error(""); controls();
     try {
@@ -129,6 +130,11 @@
       if (mine === call.generation) { call.busy = false; show(reply); }
     } catch (problem) {
       if (mine !== call.generation) return;
+      bubble?.remove();  // it never reached the agent, so do not show it as said
+      if (problem.over) {
+        error("This call was cut off. Please press Call to start again.", "কলটি কেটে গেছে। আবার কল করুন বোতাম চাপুন।");
+        call.generation += 1; call.busy = false; ended(); return;
+      }
       error(problem.shown ? problem.message : "No connection. Check the internet and try again.", problem.shown ? "কলটি এগোনো যায়নি। আবার চেষ্টা করুন।" : "সংযোগ নেই। ইন্টারনেট দেখে আবার চেষ্টা করুন।");
       if (!call.token) ended();
     } finally {
@@ -138,10 +144,10 @@
   function sendTurn(fields, shown) {
     if (!call.on || call.busy) return;
     hush(); call.voice = Boolean(fields.file);
-    if (shown) line("caller", "", shown);
+    const bubble = shown ? line("caller", "", shown) : null;
     const body = new FormData(); body.append("call_token", call.token);
     for (const [name, value] of Object.entries(fields)) body.append(name, value);
-    return exchange(() => request("/api/voice/turn", { body }));
+    return exchange(() => request("/api/voice/turn", { body }), bubble);
   }
 
   el("call-button").addEventListener("click", () => {

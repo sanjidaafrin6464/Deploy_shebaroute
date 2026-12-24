@@ -352,6 +352,14 @@ class ApiTests(CallCase):
             reply = self.client.post("/api/voice/turn", data={"call_token": token, "digit": "1"})
             self.assertIn(reply.status_code, (400, 422), token[:20])
 
+    def test_a_signed_but_broken_token_is_refused(self):
+        import base64, zlib
+        signer = TokenSigner("key")
+        for raw in (b"{}", b"[1]", b"not json", b'{"phone":"x","unknown":1}', b" " * 5_000_000):
+            body = base64.urlsafe_b64encode(zlib.compress(raw)).decode()
+            with self.assertRaises(ServiceError):
+                signer.unpack(f"{body}.{signer._sign(body)}")
+
     def test_bad_requests(self):
         self.assertEqual(self.client.post("/api/voice/start", json={"phone": "999"}).status_code, 422)
         self.call("1")

@@ -70,8 +70,10 @@ def install_voice(app, settings, listen_in_cloud, translate_to_english):
     runner = app.state.call_agent = CallRunner(tools, planner)
     calls = app.state.call_log = call_log_from(settings)
     # Every server instance must agree on this key: use the setting, else another server-side key.
-    signer = TokenSigner(settings.voice_state_secret or settings.care_guide_llm_key or settings.appointments_token
-                         or settings.hf_api_token or secrets.token_hex(32))
+    # Demo mode may have no key at all, and Vercel's copies of the app share no memory, so a random key
+    # would cut calls off mid-way. There a fixed one is enough: nothing is saved, so a forged token gains nothing.
+    signer = TokenSigner(settings.voice_state_secret or settings.care_guide_llm_key or settings.appointments_token or settings.hf_api_token
+                         or ("demo-calls-save-nothing" if settings.appointments_mode == "demo" else secrets.token_hex(32)))
     router = APIRouter(prefix="/api/voice")
 
     def same_origin(request):
