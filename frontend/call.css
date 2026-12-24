@@ -1,0 +1,46 @@
+/* Simulated button phone for the call agent (/call). Colours come from shebaroute.css. */
+.call-main { display: grid; gap: 28px; padding-top: 28px; }
+.call-intro { display: grid; gap: 12px; max-width: 720px; }
+.call-intro h1 { font-size: clamp(30px, 6vw, 44px); }
+.call-note { padding: 12px 16px; border-radius: var(--radius-sm); background: var(--warn-soft); color: var(--warn-text); font-size: 15px; }
+.phone { justify-self: center; width: min(100%, 340px); padding: 22px 20px 18px; border-radius: 36px; background: #0B3F4B; color: #fff; display: grid; gap: 14px; align-self: start; }
+.phone-screen { background: #C9EFE2; color: #0B3F4B; border-radius: 14px; padding: 12px 14px; min-height: 210px; display: flex; flex-direction: column; gap: 8px; }
+.phone-bar { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+.phone-line { font-size: 17px; line-height: 1.55; flex: 1; overflow-wrap: anywhere; }
+.phone-hint { font-size: 14px; font-weight: 600; min-height: 1.6em; }
+.phone.urgent .phone-screen { background: #FBE3E0; color: #7E1710; }
+.phone-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.phone-actions button, .keypad button { min-height: 50px; border: 0; border-radius: 14px; font-weight: 600; }
+.phone-call { background: var(--mint); color: #0B3F4B; }
+.phone-speak { background: #fff; color: #0B3F4B; }
+.phone-speak.recording { background: #FFD9A0; }
+.phone-end { background: #B3261E; color: #fff; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.keypad button { background: #1C5865; color: #fff; font-size: 21px; font-family: var(--sans); }
+.keypad button:not(:disabled):hover { background: #2A6D7B; }
+.keypad button.wanted { background: var(--mint); color: #0B3F4B; }
+.phone :focus-visible { outline-color: #fff; }
+.phone-mute { display: flex; gap: 8px; align-items: center; justify-content: center; min-height: 36px; font-size: 14px; }
+.call-side { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.call-side h2 { font-size: 22px; margin-top: 8px; }
+.call-type { display: grid; gap: 6px; }
+.call-type-row { display: flex; gap: 8px; }
+.call-side input[type="text"], .call-side input[type="tel"] { min-height: var(--tap); padding: 0 14px; border: 1.5px solid var(--line); border-radius: var(--radius-sm); background: var(--field); min-width: 0; }
+.call-type-row input { flex: 1; }
+.call-phone-label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.call-examples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.call-examples button { min-height: 40px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 999px; background: transparent; }
+.transcript { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.transcript li { max-width: 88%; padding: 10px 14px; border-radius: 16px; background: var(--tile); overflow-wrap: anywhere; }
+.transcript li.caller { justify-self: end; background: #C9EFE2; color: #0B3F4B; }
+.transcript li.alert { background: var(--danger-soft); color: var(--danger-text); font-weight: 600; }
+.transcript small { display: block; opacity: .85; }
+.sms { padding: 12px 16px; margin-top: 8px; border-radius: 16px; background: var(--tile); border: 1.5px dashed var(--line); }
+.sms strong { display: block; font-size: 14px; }
+.call-steps summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.call-steps ol { margin: 0; padding-left: 22px; font-size: 15px; }
+@media (min-width: 900px) {
+  .call-main { grid-template-columns: 360px 1fr; column-gap: 48px; }
+  .call-intro { grid-column: 1 / -1; }
+  .phone { position: sticky; top: 84px; }
+}

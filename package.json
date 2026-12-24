@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "python scripts/preview.py",
-    "test:dom": "node tests/test_discovery_dom.cjs && node tests/test_discovery_dom.cjs --landing && node tests/test_voice_dom.cjs && node tests/test_voice_dom.cjs --hosted"
+    "test:dom": "node tests/test_discovery_dom.cjs && node tests/test_discovery_dom.cjs --landing && node tests/test_voice_dom.cjs && node tests/test_voice_dom.cjs --hosted && node tests/test_call_dom.cjs"
   },
   "devDependencies": {
     "jsdom": "26.1.0"

@@ -154,6 +154,7 @@
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
       voiceStatus("Recording isn't supported in this browser. Please type instead.", "এই ব্রাউজারে রেকর্ড করা যায় না। লিখে পাঠান।"); return;
     }
+    if (window.ShebaRoute?.voiceConsent && !(await window.ShebaRoute.voiceConsent())) return;
     try {
       const stream = rec.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
       const mime = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find(t => MediaRecorder.isTypeSupported(t));

@@ -1,5 +1,8 @@
+import csv
 import unittest
-from backend.app.safety import primary_specialty, recommend, specialist_view, urgent_reasons
+from pathlib import Path
+from backend.app.safety import (check_utterance, primary_specialty, recommend, specialist_view, urgent_reasons,
+                                urgent_reasons_bangla)
 
 LABELS = ["Cardiology", "Dermatology", "ENT", "Emergency Medicine", "Endocrinology", "Gastroenterology", "Mental Health",
           "Neurology", "Oncology", "Ophthalmology", "Orthopedics", "Pulmonology", "Rheumatology", "Urology"]
@@ -47,6 +50,80 @@ class UrgentRuleTests(unittest.TestCase):
                      "My vision is blurry", "I have burning when I urinate", "My seasonal allergies give me a runny nose",
                      "My face is swollen from a tooth infection", "I have a skin allergy rash"):
             self.assertEqual(self.specialties(text), [], text)
+
+
+class NegationTests(unittest.TestCase):
+    def test_a_denied_symptom_does_not_hide_the_next_one(self):
+        for text in ("I do not have fever, chest pain since morning", "I do not have fever but chest pain since morning",
+                     "No fever. Chest pain since morning", "I don't have cough I have chest pain",
+                     "I cannot sleep because of chest pain", "It is not only chest pain", "The patient has chest pain",
+                     "I went home with chest pain", "The medicine does not help my chest pain"):
+            self.assertTrue(urgent_reasons(text), text)
+
+    def test_denied_symptoms_stay_quiet(self):
+        for text in ("I do not have chest pain", "I don't have any chest pain", "No fever or chest pain",
+                     "I have no fever, cough or chest pain", "I have never had any seizures", "Patient denies chest pain",
+                     "I am not feeling any chest pain", "I do not have a history of seizures", "I don’t have chest pain"):
+            self.assertEqual(urgent_reasons(text), [], text)
+
+
+class MissedPhraseTests(unittest.TestCase):
+    """Phrases the rules missed on 24 December (call agent plan, Evaluation)."""
+    def test_every_listed_phrase_now_raises_the_alert(self):
+        for text in ("There is a weight on my chest", "I have pain in my left arm and jaw and I am sweating",
+                     "I am out of breath when I walk", "My mouth is crooked and I cannot speak",
+                     "I am pregnant and bleeding heavily", "My baby has high fever and is not waking up",
+                     "I drank pesticide", "I was bitten by a snake", "My hand was badly burned",
+                     "I had a road accident and my leg is bleeding"):
+            self.assertTrue(urgent_reasons(text), text)
+
+    def test_similar_everyday_wording_is_not_flagged(self):
+        for text in ("I am losing weight and I feel tired", "My eyes are dry and burning when I use the computer",
+                     "I have nightmares about the accident and feel scared all the time", "I drank a lot of water",
+                     "I wake up many times at night", "I am pregnant and I feel sick in the morning",
+                     "I get sudden electric shock like pain in my face", "My gums bleed when I brush",
+                     "I have pain in my arm after lifting heavy things", "I do not wake up fresh"):
+            self.assertEqual(urgent_reasons(text), [], text)
+
+
+class BanglaRuleTests(unittest.TestCase):
+    URGENT = ("আমার বাবার হঠাৎ বুকে ব্যথা, ঘামছে", "বুক ব্যথা করছে", "বুকে খুব চাপ লাগছে", "আমার শ্বাসকষ্ট হচ্ছে", "শ্বাস নিতে পারছি না",
+              "দম বন্ধ হয়ে আসছে", "মুখ বেঁকে গেছে, কথা বলতে পারছে না", "এক পাশ অবশ হয়ে গেছে", "মা অজ্ঞান হয়ে গেছে",
+              "বাচ্চার খিঁচুনি হচ্ছে", "রক্ত বমি হচ্ছে", "কাশির সাথে রক্ত যায়", "আমি মরে যেতে চাই", "কীটনাশক খেয়ে ফেলেছে",
+              "সাপে কামড় দিয়েছে", "সাপে কেটেছে", "আমি গর্ভবতী, রক্ত যাচ্ছে", "রক্ত থামছে না", "বাচ্চা জ্বরে নিস্তেজ, জাগছে না",
+              "গরম পানিতে হাত পুড়ে গেছে", "এক্সিডেন্ট হয়েছে, পা দিয়ে রক্ত পড়ছে", "ছেলে ছাদ থেকে পড়ে গেছে",
+              "জ্বর নেই, বুকে ব্যথা", "বুকে ব্যথা কমছে না")
+    ROUTINE = ("তিন সপ্তাহ ধরে কাশি, কমছে না।", "আমার বুকে ব্যথা নেই", "বুকে কোনো ব্যথা নেই", "শ্বাসকষ্ট নেই", "বুকে ব্যথা বা শ্বাসকষ্ট নেই",
+               "হাঁটুতে ব্যথা, সিঁড়ি উঠতে কষ্ট", "প্রস্রাবে জ্বালাপোড়া", "মাথা ব্যথা করছে", "আমি একজন ডাক্তার বুক করতে চাই ব্যথার জন্য",
+               "কাল সকালে মিরপুরে বুকের ডাক্তার চাই", "হাত উঠছে না", "আমি বিশ্বাস করি কষ্ট কমবে", "চুল পড়ে যাচ্ছে", "চোখে ঝাপসা দেখি")
+
+    def test_urgent_bangla(self):
+        for text in self.URGENT:
+            self.assertTrue(urgent_reasons_bangla(text), text)
+
+    def test_routine_bangla(self):
+        for text in self.ROUTINE:
+            self.assertEqual([r.reason for r in urgent_reasons_bangla(text)], [], text)
+
+    def test_both_unicode_spellings_match(self):
+        composed = "মা অজ্ঞান হ\u09df\u09c7 গেছে, ঘুম থেকে উঠছে না, গা\u099b থেকে প\u09dc\u09c7 গেছে"
+        decomposed = composed.replace("\u09df", "\u09af\u09bc").replace("\u09dc", "\u09a1\u09bc")
+        self.assertEqual(urgent_reasons_bangla(composed), urgent_reasons_bangla(decomposed))
+        self.assertGreaterEqual(len(urgent_reasons_bangla(composed)), 3)
+
+    def test_a_hit_in_either_language_is_enough(self):
+        self.assertTrue(check_utterance("My father is unwell", "বাবার বুকে ব্যথা"))
+        self.assertTrue(check_utterance("My father has chest pain", "বাবা অসুস্থ"))
+        self.assertEqual(check_utterance("I have a cough", "আমার কাশি"), [])
+        self.assertEqual(check_utterance(), [])
+
+
+class PhraseFileTests(unittest.TestCase):
+    """evaluation/urgent_phrases.csv: add every newly missed phrase here before fixing the rules."""
+    def test_every_phrase(self):
+        with (Path(__file__).parents[1] / "evaluation/urgent_phrases.csv").open(encoding="utf-8") as stream:
+            for row in csv.DictReader(stream):
+                self.assertEqual(bool(check_utterance(row["text"], row["text"])), row["expected"] == "urgent", row["text"])
 
 
 class RecommendTests(unittest.TestCase):

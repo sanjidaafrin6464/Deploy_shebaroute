@@ -166,13 +166,32 @@ def transcribe(audio):
         "next_step": "Review, edit and confirm the English before requesting specialty prediction."}
 
 
+@guarded
+def transcribe_both(audio):
+    """Call agent: English plus the Bangla words, so the urgent rules can check both."""
+    validate_audio(audio)
+    with tempfile.TemporaryDirectory(prefix="shebaroute-audio-") as temp:
+        copy = Path(temp) / ("voice" + Path(audio).suffix)
+        shutil.copyfile(audio, copy)
+        with cpu_lock:
+            heard = require("speech").transcribe_both(str(copy))
+    return {"english_text": heard["english"], "bangla_text": heard["bangla"], "source_language": "bn", "target_language": "en"}
+
+
 speech_jobs = SpeechJobs(transcribe)
+call_jobs = SpeechJobs(transcribe_both)
 
 
 @guarded
 def start_transcribe(audio):
     validate_audio(audio)
     return speech_jobs.start(audio)
+
+
+@guarded
+def start_call_transcribe(audio):
+    validate_audio(audio)
+    return call_jobs.start(audio)
 
 
 def fill_review(result):
@@ -212,6 +231,8 @@ with gr.Blocks(title="ShebaRoute · Model service", delete_cache=(60, 600)) as d
         api_start = gr.Button("API start speech job")
         job_id = gr.Textbox()
         api_job = gr.Button("API speech job status")
+        api_call_start = gr.Button("API start call speech job")
+        api_call_job = gr.Button("API call speech job status")
         job_result = gr.JSON()
     refresh.click(health, outputs=status, api_name="health", queue=False)
     api_predict.click(predict, inputs=english, outputs=result, api_name="predict")
@@ -224,6 +245,8 @@ with gr.Blocks(title="ShebaRoute · Model service", delete_cache=(60, 600)) as d
     english.input(lambda: (False, None), outputs=[reviewed, result], api_name=False, queue=False)
     api_start.click(start_transcribe, inputs=audio, outputs=job_result, api_name="start_transcribe", queue=False)
     api_job.click(speech_jobs.status, inputs=job_id, outputs=job_result, api_name="job_status", queue=False)
+    api_call_start.click(start_call_transcribe, inputs=audio, outputs=job_result, api_name="start_call_transcribe", queue=False)
+    api_call_job.click(call_jobs.status, inputs=job_id, outputs=job_result, api_name="call_job_status", queue=False)
 
 if __name__ == "__main__":
     demo.queue(max_size=10, default_concurrency_limit=1).launch(

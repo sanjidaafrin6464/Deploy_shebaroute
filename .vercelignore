@@ -14,3 +14,4 @@ evaluation/
 **/*.safetensors
 **/*.bin
 backend/data/demo_appointments.csv
+backend/data/calls/

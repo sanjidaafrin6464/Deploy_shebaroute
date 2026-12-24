@@ -57,6 +57,47 @@ class HostedTests(unittest.TestCase):
                 self.assertEqual(response.status_code, 202)
                 self.assertEqual(response.json()["status"], "running")
 
+    def test_call_recording_waits_for_both_languages_and_works_with_an_older_space(self):
+        done = {"status": "completed", "result": {"english_text": "I have a cough", "bangla_text": "কাশি"}}
+        for old_space in (False, True):
+            remote, calls = RemoteModels(Settings.from_env()), []
+            def call(self, api, *args, **kwargs):
+                calls.append(api)
+                if api == "/start_call_transcribe" and old_space:
+                    raise ServiceError("no such endpoint", "model_service_unavailable", 503)
+                if api.startswith("/start"):
+                    return {"job_id": "a" * 48, "status": "queued"}
+                if old_space:
+                    return {"status": "completed", "result": {"english_text": "I have a cough"}}
+                return done
+            with patch.object(RemoteModels, "get", return_value=None), patch.object(RemoteModels, "call", call), \
+                 patch.dict("sys.modules", {"gradio_client": SimpleNamespace(handle_file=lambda p: p)}):
+                heard = remote.transcribe_both("voice.wav")
+            self.assertEqual(heard, {"english": "I have a cough", "bangla": "" if old_space else "কাশি"})
+            self.assertEqual(calls[-1], "/job_status" if old_space else "/call_job_status")
+
+    def test_call_records_need_a_private_dataset(self):
+        from backend.app.agent.state import CallState
+        from backend.app.services.call_log import HubCallLog
+        state = CallState(phone="01700000000", outcome="urgent")
+        with self.assertRaises(ServiceError):
+            HubCallLog("", "").save(state)
+        class Api:
+            private, files = False, []
+            def __init__(self, token=None): pass
+            def repo_info(self, *a, **k): return SimpleNamespace(private=Api.private)
+            def list_repo_files(self, *a, **k): return []
+            def upload_file(self, **k): Api.files.append(k["path_in_repo"])
+        from huggingface_hub.errors import EntryNotFoundError
+        with patch("huggingface_hub.HfApi", Api), patch.object(HubCallLog, "_download", side_effect=EntryNotFoundError("none")):
+            log = HubCallLog("me/private", "token")
+            with self.assertRaises(ServiceError):
+                log.save(state)
+            Api.private = True
+            log.save(CallState(phone="01700000000"))  # still running: no commit
+            log.save(state)
+        self.assertEqual(Api.files, [f"calls/{state.call_id}.json"])
+
     def test_booking_storage_fails_closed_without_credentials(self):
         store = HubAppointments(ROOT / "backend/data", None, "", "")
         with self.assertRaises(ServiceError) as caught:

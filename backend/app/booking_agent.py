@@ -12,8 +12,9 @@ How it works (an agent loop):
    patient opens the booking form (pre-filled), enters their details and confirms.
 
 Safety: the agent only has read-only tools and cannot book on its own. The patient's symptom
-text is never sent to it, only the suggested specialty. Urgent cases are answered with
-"call 999" without calling the LLM. Every proposal is validated against the catalogue.
+text is never sent to it, only the suggested specialty. Every message is checked against the
+urgent rules (safety.py) on the server; urgent cases are answered with "call 999" without
+calling the LLM. Every proposal is validated against the catalogue.
 """
 from __future__ import annotations
 
@@ -22,6 +23,7 @@ import logging
 from datetime import datetime, timedelta
 
 from .errors import ServiceError
+from .safety import check_utterance
 from .services.appointments import TZ, DemoAppointments
 
 logger = logging.getLogger(__name__)
@@ -216,7 +218,10 @@ class BookingAgent:
     # ---- Agent loop --------------------------------------------------------------------
     def run(self, message: str, history=(), specialty: str | None = None, urgency: str | None = None,
             reply_language: str | None = None) -> dict:
-        if urgency == "urgent":
+        # The urgent rules run here on every message (Bangla and English), whatever the page sent as
+        # `urgency`. Earlier patient messages count too: "tomorrow then" must not undo "chest pain".
+        said = [message] + [h["content"] for h in history if h.get("role") == "user"]
+        if urgency == "urgent" or any(check_utterance(text) for text in said):
             return {"status": "urgent", "reply_en": URGENT_EN, "reply_bn": URGENT_BN, "steps": [], "proposal": None}
         if not self.configured:
             return {"status": "unavailable", "reply_en": BUSY_EN, "reply_bn": BUSY_BN, "steps": [], "proposal": None}

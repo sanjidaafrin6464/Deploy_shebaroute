@@ -239,3 +239,41 @@ class RemoteModels:
             return self.unwrap(response["result"])
 
         return response
+
+    def transcribe_both(self, path, wait_seconds=90):
+        """Call agent: wait for the Bangla and English of one recording.
+
+        A Space deployed before this endpoint existed only returns English; that still works,
+        with "bangla" empty."""
+        from gradio_client import handle_file
+
+        self.get("speech")
+        status = "/call_job_status"
+
+        try:
+            job = self.call("/start_call_transcribe", handle_file(path), timeout=30)
+        except ServiceError as error:
+            if error.code != "model_service_unavailable":
+                raise
+            job, status = self.start_speech_job(path), "/job_status"
+
+        job_id = str(job.get("job_id", ""))
+        deadline = time.monotonic() + wait_seconds
+
+        while time.monotonic() < deadline:
+            reply = self.call(status, job_id, timeout=15)
+
+            if reply.get("status") in ("completed", "failed"):
+                result = self.unwrap(reply["result"])
+                return {
+                    "english": str(result.get("english_text", "")),
+                    "bangla": str(result.get("bangla_text") or ""),
+                }
+
+            time.sleep(1)
+
+        raise ServiceError(
+            "The model service is taking too long.",
+            "model_timeout",
+            504,
+        )

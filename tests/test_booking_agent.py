@@ -126,6 +126,18 @@ class AgentTests(unittest.TestCase):
         self.assertIn("৯৯৯", out["reply_bn"])
         self.assertEqual(llm.seen, [])
 
+    def test_urgent_words_in_any_message_are_caught_on_the_server(self):
+        for message, history in (("I have chest pain, book tomorrow", []), ("আমার বুকে ব্যথা, কাল সকালে ডাক্তার চাই", []),
+                                 ("কাল সকালে", [{"role": "user", "content": "বুকে ব্যথা করছে"}, {"role": "assistant", "content": "999"}])):
+            llm = ScriptedLLM()
+            out = self.run_with(llm, message=message, history=history, urgency="")
+            self.assertEqual((out["status"], llm.seen), ("urgent", []), message)
+
+    def test_booking_words_are_not_mistaken_for_symptoms(self):
+        for message in ("কাল সকালে মিরপুরে বুকের ডাক্তার বুক করতে চাই", "Book a heart doctor tomorrow", "বনানীতে সন্ধ্যায় হাজার টাকার মধ্যে"):
+            out = self.run_with(ScriptedLLM({"role": "assistant", "content": "Which day?"}), message=message)
+            self.assertEqual(out["status"], "question", message)
+
     def test_rate_limit_or_error_is_a_friendly_busy_message(self):
         with unittest.mock.patch.object(BookingAgent, "_chat", side_effect=AgentUnavailable("rate_limited")):
             self.assertEqual(self.agent.run("Tomorrow morning", specialty="Cardiology")["status"], "busy")

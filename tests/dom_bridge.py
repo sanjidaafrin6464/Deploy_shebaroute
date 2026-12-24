@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as temp:
     for name in ('demo_doctors.csv', 'provided_model_labels.json'):
         shutil.copy(ROOT / 'backend/data' / name, data / name)
     settings = replace(Settings.from_env(), load_models=False, model_dir=Path('/missing-trained-model'),
-                       data_dir=data, google_places_api_key='', google_maps_browser_key='')
+                       data_dir=data, google_places_api_key='', google_maps_browser_key='', appointments_mode='csv')
     with TestClient(create_app(settings)) as client:
         for line in sys.stdin:
             try:

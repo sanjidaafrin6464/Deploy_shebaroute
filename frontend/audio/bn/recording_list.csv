@@ -1,0 +1,265 @@
+clip_id,bangla,english
+greeting,আসসালামু আলাইকুম। এটি শেবারুটের স্বয়ংক্রিয় সেবা। আমি মানুষ নই। এটি একটি পরীক্ষামূলক ডেমো। খুব জরুরি হলে ফোন রেখে এখনই ৯৯৯-এ কল করুন।,"Assalamu alaikum. This is ShebaRoute's automated service. I am not a person. This is a test demo. If it is very urgent, hang up and call 999 now."
+consent,"আপনার কথা লেখায় রূপান্তর ও বিশ্লেষণ করা হবে। এতে বাইরের এআই সেবা ব্যবহার হতে পারে। যাচাইয়ের জন্য লেখাটি রাখা হতে পারে। বুকিং করলে হাসপাতাল আপনার সমস্যার সারাংশ দেখবে। রাজি হলে ১ চাপুন, না হলে ২ চাপুন।","Your words will be turned into text and analysed. An outside AI service may be used. The text may be kept for review. If you book, the hospital sees a summary of your problem. Press 1 to agree, 2 if not."
+declined,ঠিক আছে। আপনার কোনো কথা রাখা হয়নি। দরকার হলে কাছের হাসপাতালে যান। ধন্যবাদ।,"All right. Nothing you said was kept. If you need care, go to a nearby hospital. Thank you."
+ask_problem,"আপনার কী সমস্যা হচ্ছে, কত দিন ধরে, বলুন।",Tell me what the problem is and how long you have had it.
+ask_again,"দুঃখিত, বুঝতে পারিনি। আপনার সমস্যাটা আবার সহজ করে বলুন।","Sorry, I did not understand. Please say your problem again, simply."
+you_said,আপনি বলেছেন,You said:
+confirm_keys,"ঠিক হলে ১ চাপুন, আবার বলতে ২ চাপুন।","Press 1 if that is right, 2 to say it again."
+danger_question,"আপনার কি বুকে ব্যথা, শ্বাসকষ্ট, অজ্ঞান হওয়া, অনেক রক্তপাত, বা হঠাৎ শরীর অবশ হওয়া আছে? থাকলে ১ চাপুন, না থাকলে ২ চাপুন।","Do you have chest pain, trouble breathing, fainting, heavy bleeding or sudden weakness? Press 1 for yes, 2 for no."
+yes_no_keys,"হ্যাঁ হলে ১ চাপুন, না হলে ২ চাপুন।","Press 1 for yes, 2 for no."
+one_moment,একটু অপেক্ষা করুন।,"One moment, please."
+press_key,"দুঃখিত, বুঝতে পারিনি। ফোনের বোতাম চাপুন।","Sorry, I did not get that. Please press a key on your phone."
+please_speak,"দুঃখিত, বুঝতে পারিনি। বোতাম না চেপে মুখে বলুন।","Sorry, I did not get that. Please speak instead of pressing a key."
+ask_area,"আপনি কোন এলাকায় বা কোন জেলায় আছেন, বলুন।",Tell me which area or district you are in.
+area_again,"দুঃখিত, এলাকাটা চিনতে পারিনি। কাছের বড় এলাকা বা জেলার নাম বলুন।","Sorry, I did not recognise the area. Say the nearest large area or your district."
+see,আপনার জন্য উপযুক্ত ডাক্তার হতে পারেন,The right department may be
+dhaka_only,এই ডেমোতে শুধু ঢাকার চেম্বার আছে।,This demo only has chambers in Dhaka.
+offer_keys,"বুকিংয়ের অনুরোধ করতে ১ চাপুন, অন্য সময় শুনতে ২ চাপুন।","Press 1 to request this booking, 2 to hear another."
+slot_taken,"দুঃখিত, এই সময়টি এইমাত্র নেওয়া হয়ে গেছে।","Sorry, that time has just been taken."
+booked,আপনার অনুরোধ হাসপাতালে পাঠানো হয়েছে। হাসপাতাল নিশ্চিত করলে তবেই অ্যাপয়েন্টমেন্ট পাকা হবে।,Your request was sent to the hospital. The appointment is final only when the hospital confirms it.
+booked_demo,"ডেমো অনুরোধ সম্পূর্ণ হয়েছে। এটি পরীক্ষামূলক, তাই সত্যিকারের কোনো বুকিং হয়নি।","The demo request is complete. This is a test, so no real booking was made."
+serial,আপনার সিরিয়াল নম্বর,Your serial number is
+sms_coming,বিস্তারিত এসএমএসে দেওয়া হলো।,The details are in an SMS.
+worse_999,অবস্থা খারাপ হলে অপেক্ষা না করে ৯৯৯-এ কল করুন।,"If it gets worse, do not wait: call 999."
+goodbye,ধন্যবাদ।,Thank you.
+urgent,এটি জরুরি অবস্থা হতে পারে। এখনই ৯৯৯-এ কল করুন। সংযোগ পেতে ৯ চাপুন।,This may be an emergency. Call 999 now. Press 9 to be connected.
+connecting_999,"এটি ডেমো, তাই সত্যিকারের সংযোগ হচ্ছে না। এখনই নিজে ৯৯৯-এ কল করুন।","This is a demo, so you are not really being connected. Call 999 yourself now."
+handoff,"আমি নিশ্চিত হতে পারছি না, তাই আন্দাজ করছি না। একজন স্বাস্থ্যকর্মীর জন্য আপনার কলটি রেখে দেওয়া হলো।","I am not sure, so I will not guess. Your call has been passed to a health worker."
+handoff_demo,"এটি ডেমো, তাই সত্যিকারের কেউ ফোন করবে না। দরকার হলে কাছের হাসপাতালে যান।","This is a demo, so nobody will really call you back. If you need care, go to a nearby hospital."
+symptom-cough,কাশি,a cough
+symptom-fever,জ্বর,a fever
+symptom-wheeze,বুকে সাঁই সাঁই শব্দ,wheezing
+symptom-snoring,ঘুমের মধ্যে নাক ডাকা,snoring
+symptom-headache,মাথা ব্যথা,a headache
+symptom-dizziness,মাথা ঘোরা,dizziness
+symptom-stomach-pain,পেট ব্যথা,stomach pain
+symptom-acidity,গ্যাস বা বুক জ্বালা,gas or acidity
+symptom-diarrhoea,পাতলা পায়খানা,loose motions
+symptom-constipation,কোষ্ঠকাঠিন্য,constipation
+symptom-vomiting,বমি বা বমি ভাব,vomiting or nausea
+symptom-jaundice,চোখ বা শরীর হলুদ হওয়া,yellow eyes or skin
+symptom-rash,চামড়ায় দাগ বা চুলকানি,a skin rash or itching
+symptom-hair-loss,চুল পড়া,hair loss
+symptom-ear,কানের সমস্যা,an ear problem
+symptom-nose,নাক বা সাইনাসের সমস্যা,a nose or sinus problem
+symptom-throat,গলা ব্যথা,a throat problem
+symptom-eye,চোখের সমস্যা,an eye problem
+symptom-tooth,দাঁত বা মাড়ির ব্যথা,tooth or gum pain
+symptom-joint-pain,গিরা বা জোড়ায় ব্যথা,joint pain
+symptom-knee-pain,হাঁটু ব্যথা,knee pain
+symptom-back-pain,কোমর বা পিঠ ব্যথা,back pain
+symptom-neck-pain,ঘাড় ব্যথা,neck pain
+symptom-limb-pain,"হাত, পা বা কাঁধে ব্যথা","pain in the arm, leg or shoulder"
+symptom-numbness,হাত-পা ঝিনঝিন বা অবশ লাগা,numbness or tingling
+symptom-trembling,হাত কাঁপা,trembling hands
+symptom-forgetful,ভুলে যাওয়া,forgetfulness
+symptom-palpitations,বুক ধড়ফড় করা,a racing heart
+symptom-blood-pressure,রক্তচাপের সমস্যা,a blood pressure problem
+symptom-heart-history,হৃদরোগের সমস্যা,a heart problem
+symptom-swelling-legs,পা ফুলে যাওয়া,swollen legs
+symptom-sugar,ডায়াবেটিস বা রক্তে চিনি,diabetes or high blood sugar
+symptom-thirst,বেশি পিপাসা,a lot of thirst
+symptom-weight-loss,ওজন কমে যাওয়া,weight loss
+symptom-weight-gain,ওজন বেড়ে যাওয়া,weight gain
+symptom-thyroid,গলায় ফোলা বা থাইরয়েড,a neck swelling or thyroid problem
+symptom-periods,মাসিকের সমস্যা,a period problem
+symptom-urine-burn,প্রস্রাবে জ্বালাপোড়া,burning urine
+symptom-urine-other,প্রস্রাবের সমস্যা,a urine problem
+symptom-lump,শরীরে চাকা বা গোটা,a lump
+symptom-cancer,ক্যান্সারের চিন্তা,a cancer concern
+symptom-low-mood,মন খারাপ বা হতাশা,low mood
+symptom-worry,দুশ্চিন্তা বা ভয়,worry or fear
+symptom-sleep,ঘুমের সমস্যা,trouble sleeping
+symptom-tiredness,দুর্বলতা বা ক্লান্তি,tiredness or weakness
+symptom-feeling-cold,সব সময় ঠান্ডা লাগা,always feeling cold
+symptom-body-pain,শরীর ব্যথা,body pain
+symptom-mouth-sore,মুখে ঘা,a mouth sore
+symptom-face-pain,মুখমণ্ডলে ব্যথা,face pain
+question-q01,আপনার কি কাশি বা জ্বর আছে?,Do you have a cough or fever?
+question-q02,আপনার কি পা ফোলে বা বুক ধড়ফড় করে?,Do your legs swell or does your heart race?
+question-q03,খাওয়ার পরে কি কষ্টটা বাড়ে?,Does it get worse after eating?
+question-q04,কাশির সাথে কি কফ বের হয়?,Do you bring up phlegm when you cough?
+question-q05,আপনার কি নাক বন্ধ থাকে বা গলা ব্যথা করে?,Is your nose blocked or your throat sore?
+question-q06,মাথা ঘোরার সাথে কি কানে শব্দ হয় বা কম শোনেন?,"With the dizziness, is there ringing in your ears or poor hearing?"
+question-q07,আপনার কি হাত-পা ঝিনঝিন করে বা হাত কাঁপে?,Do your hands or feet tingle or shake?
+question-q08,চশমা পরলে বা চোখ বিশ্রাম দিলে কি আরাম হয়?,Does wearing glasses or resting your eyes help?
+question-q09,আলো বা শব্দে কি মাথা ব্যথা বাড়ে?,Does light or noise make the headache worse?
+question-q10,ব্যথার সাথে কি হাত বা পা ঝিনঝিন করে?,"With the pain, does your arm or leg tingle?"
+question-q11,ভারী কিছু তোলা বা আঘাতের পরে কি এটা শুরু হয়েছে?,Did it start after lifting something heavy or an injury?
+question-q12,সকালে কি অনেকক্ষণ জোড়া শক্ত হয়ে থাকে?,Are your joints stiff for a long time in the morning?
+question-q13,শুধু একটা জায়গায় কি ব্যথা?,Is the pain in only one place?
+question-q14,চামড়ার দাগের সাথে কি গিরায় ব্যথা আছে?,"With the rash, do your joints hurt?"
+question-q15,চামড়ায় কি চুলকানি হয়?,Does your skin itch?
+question-q16,আপনার কি খুব পিপাসা লাগে?,Do you feel very thirsty?
+question-q17,প্রস্রাবে কি জ্বালা করে বা ধারা দুর্বল?,Does urinating burn or is the flow weak?
+question-q18,আপনার ওজন কি নিজে নিজে বদলেছে?,Has your weight changed without trying?
+question-q19,বেশির ভাগ দিন কি মন খারাপ বা দুশ্চিন্তা থাকে?,Do you feel low or worried on most days?
+question-q20,গরম কি আপনার বেশি লাগে আর হাত কাঁপে?,Do you feel too hot and do your hands shake?
+question-q21,হাঁটলে বা সিঁড়ি উঠলে কি কষ্ট বাড়ে?,Does it get worse when you walk or climb stairs?
+question-q22,ভয় বা দুশ্চিন্তার সময় কি বুক ধড়ফড় করে?,Does your heart race when you feel afraid or worried?
+question-q23,আপনার কি উচ্চ রক্তচাপ বা হার্টের রোগ আছে?,Do you have high blood pressure or a heart disease?
+question-q24,আপনার কি অনেক দিন ধরে মন খারাপ?,Have you felt sad for many days?
+question-q25,আপনার কি প্রায়ই মাথা ব্যথা হয় বা হাত কাঁপে?,Do you often have headaches or shaking hands?
+question-q26,পায়খানার কি সমস্যা হচ্ছে?,Do you have any problem passing stool?
+question-q27,প্রস্রাবের কি সমস্যা হচ্ছে?,Do you have any problem passing urine?
+question-q28,ব্যথার সাথে কি প্রস্রাবে সমস্যা আছে?,"With the pain, do you have trouble passing urine?"
+question-q29,নড়াচড়া করলে কি ব্যথা বাড়ে?,Does moving make the pain worse?
+question-q30,আপনার ওজন কি অনেক কমে গেছে?,Have you lost a lot of weight?
+question-q31,খাবারের সাথে কি সমস্যাটা বাড়ে কমে?,Does the problem change with food?
+question-q32,চাকা বা তিলটা কি দিন দিন বড় হচ্ছে?,Is the lump or mole getting bigger?
+question-q33,জায়গাটা কি চুলকায়?,Does the area itch?
+question-q34,শরীরে কি শক্ত চাকা আছে?,Is there a hard lump on your body?
+question-q35,আপনার কি থাইরয়েড বা ডায়াবেটিস আছে?,Do you have a thyroid problem or diabetes?
+question-q36,আপনার কি খিদে কমে ওজন কমে যাচ্ছে?,Are you losing your appetite and weight?
+question-q37,ধুলা বা ঠান্ডায় কি কাশি বাড়ে?,Does dust or cold make the cough worse?
+question-q38,চামড়ায় কি দাগ বা চুলকানি আছে?,Do you have marks or itching on your skin?
+question-q39,আপনার কি সব সময় ক্লান্ত আর ঠান্ডা লাগে?,Do you always feel tired and cold?
+question-q40,গিলতে কি গলায় ব্যথা হয়?,Does your throat hurt when you swallow?
+question-q41,শুয়ে থাকলে কি গলায় টক পানি আসে?,Does sour water come up when you lie down?
+question-q42,খাওয়ার পরে কি টক ঢেকুর ওঠে?,Do you get sour burps after eating?
+specialty-cardiology,হৃদরোগ বিশেষজ্ঞ,Cardiology
+specialty-dermatology,চর্মরোগ বিশেষজ্ঞ,Dermatology
+specialty-ent,নাক-কান-গলা বিশেষজ্ঞ,ENT
+specialty-general-medicine,মেডিসিন বিশেষজ্ঞ,General Medicine
+specialty-endocrinology,হরমোন ও ডায়াবেটিস বিশেষজ্ঞ,Endocrinology
+specialty-gastroenterology,পেট ও লিভার বিশেষজ্ঞ,Gastroenterology
+specialty-mental-health,মানসিক স্বাস্থ্য বিশেষজ্ঞ,Mental Health
+specialty-neurology,স্নায়ুরোগ বিশেষজ্ঞ,Neurology
+specialty-oncology,ক্যান্সার বিশেষজ্ঞ,Oncology
+specialty-ophthalmology,চক্ষু বিশেষজ্ঞ,Ophthalmology
+specialty-orthopedics,হাড় ও জোড়া বিশেষজ্ঞ,Orthopedics
+specialty-pulmonology,বক্ষব্যাধি বিশেষজ্ঞ,Pulmonology
+specialty-rheumatology,বাতরোগ বিশেষজ্ঞ,Rheumatology
+specialty-urology,কিডনি ও মূত্রনালি বিশেষজ্ঞ,Urology
+doctor,ডাক্তার,Dr.
+name-arif,আরিফ,Arif
+name-hasan,হাসান,Hasan
+name-raihan,রায়হান,Raihan
+chamber-shapla,শাপলা মেডিকেল চেম্বার,Shapla Medical Chambers (Demo)
+place-dhanmondi,ধানমন্ডি,Dhanmondi
+name-nusrat,নুসরাত,Nusrat
+name-jahan,জাহান,Jahan
+name-nawar,নাওয়ার,Nawar
+chamber-meghna,মেঘনা মেডিকেল চেম্বার,Meghna Medical Chambers (Demo)
+place-uttara,উত্তরা,Uttara
+name-mahmud,মাহমুদ,Mahmud
+chamber-padma,পদ্মা মেডিকেল চেম্বার,Padma Medical Chambers (Demo)
+place-mirpur,মিরপুর,Mirpur
+name-tasnim,তাসনিম,Tasnim
+chamber-shiuli,শিউলি মেডিকেল চেম্বার,Shiuli Medical Chambers (Demo)
+place-mohammadpur,মোহাম্মদপুর,Mohammadpur
+name-tanvir,তানভীর,Tanvir
+chamber-bokul,বকুল মেডিকেল চেম্বার,Bokul Medical Chambers (Demo)
+place-gulshan,গুলশান,Gulshan
+name-rashed,রাশেদ,Rashed
+name-ahmed,আহমেদ,Ahmed
+chamber-kadam,কদম মেডিকেল চেম্বার,Kadam Medical Chambers (Demo)
+place-banani,বনানী,Banani
+name-nafisa,নাফিসা,Nafisa
+name-akter,আক্তার,Akter
+chamber-jamuna,যমুনা মেডিকেল চেম্বার,Jamuna Medical Chambers (Demo)
+place-bashundhara-r-a,বসুন্ধরা,Bashundhara R/A
+name-imran,ইমরান,Imran
+chamber-karnaphuli,কর্ণফুলী মেডিকেল চেম্বার,Karnaphuli Medical Chambers (Demo)
+place-badda,বাড্ডা,Badda
+name-sadia,সাদিয়া,Sadia
+chamber-krishnochura,কৃষ্ণচূড়া মেডিকেল চেম্বার,Krishnochura Medical Chambers (Demo)
+place-malibagh,মালিবাগ,Malibagh
+name-nafis,নাফিস,Nafis
+chamber-hasnahena,হাসনাহেনা মেডিকেল চেম্বার,Hasnahena Medical Chambers (Demo)
+place-khilgaon,খিলগাঁও,Khilgaon
+name-tahmina,তাহমিনা,Tahmina
+place-wari,ওয়ারী,Wari
+name-sajid,সাজিদ,Sajid
+place-lalmatia,লালমাটিয়া,Lalmatia
+name-ayesha,আয়েশা,Ayesha
+place-banasree,বনশ্রী,Banasree
+name-adnan,আদনান,Adnan
+place-shyamoli,শ্যামলী,Shyamoli
+name-fariha,ফারিহা,Fariha
+place-panthapath,পান্থপথ,Panthapath
+name-farzana,ফারজানা,Farzana
+name-farhan,ফারহান,Farhan
+name-samira,সামিরা,Samira
+name-shafiq,শফিক,Shafiq
+name-nabila,নাবিলা,Nabila
+name-tariq,তারিক,Tariq
+name-rumana,রুমানা,Rumana
+name-fahim,ফাহিম,Fahim
+name-tanjina,তানজিনা,Tanjina
+name-shahriar,শাহরিয়ার,Shahriar
+name-sabrina,সাবরিনা,Sabrina
+name-ashiq,আশিক,Ashiq
+name-maliha,মালিহা,Maliha
+name-saif,সাইফ,Saif
+name-sanjida,সানজিদা,Sanjida
+name-hossain,হোসেন,Hossain
+name-rahman,রহমান,Rahman
+name-islam,ইসলাম,Islam
+name-sultana,সুলতানা,Sultana
+name-nabil,নাবিল,Nabil
+name-laboni,লাবনী,Laboni
+date-1,১ তারিখ,1 January
+date-2,২ তারিখ,2 January
+date-3,৩ তারিখ,3 January
+date-4,৪ তারিখ,4 January
+date-5,৫ তারিখ,5 January
+date-6,৬ তারিখ,6 January
+date-7,৭ তারিখ,7 January
+date-8,৮ তারিখ,8 January
+date-9,৯ তারিখ,9 January
+date-10,১০ তারিখ,10 January
+date-11,১১ তারিখ,11 January
+date-12,১২ তারিখ,12 January
+date-13,১৩ তারিখ,13 January
+date-14,১৪ তারিখ,14 January
+date-15,১৫ তারিখ,15 January
+date-16,১৬ তারিখ,16 January
+date-17,১৭ তারিখ,17 January
+date-18,১৮ তারিখ,18 January
+date-19,১৯ তারিখ,19 January
+date-20,২০ তারিখ,20 January
+date-21,২১ তারিখ,21 January
+date-22,২২ তারিখ,22 January
+date-23,২৩ তারিখ,23 January
+date-24,২৪ তারিখ,24 January
+date-25,২৫ তারিখ,25 January
+date-26,২৬ তারিখ,26 January
+date-27,২৭ তারিখ,27 January
+date-28,২৮ তারিখ,28 January
+date-29,২৯ তারিখ,29 January
+date-30,৩০ তারিখ,30 January
+date-31,৩১ তারিখ,31 January
+day-0,সোমবার,Monday
+day-1,মঙ্গলবার,Tuesday
+day-2,বুধবার,Wednesday
+day-3,বৃহস্পতিবার,Thursday
+day-4,শুক্রবার,Friday
+day-5,শনিবার,Saturday
+day-6,রবিবার,Sunday
+time-0900,সকাল নয়টা,9:00 am
+time-0930,সকাল সাড়ে নয়টা,9:30 am
+time-1000,সকাল দশটা,10:00 am
+time-1030,সকাল সাড়ে দশটা,10:30 am
+time-1100,সকাল এগারোটা,11:00 am
+time-1130,সকাল সাড়ে এগারোটা,11:30 am
+time-1200,দুপুর বারোটা,12:00 pm
+time-1600,বিকাল চারটা,4:00 pm
+time-1630,বিকাল সাড়ে চারটা,4:30 pm
+time-1700,বিকাল পাঁচটা,5:00 pm
+time-1730,বিকাল সাড়ে পাঁচটা,5:30 pm
+time-1800,সন্ধ্যা ছয়টা,6:00 pm
+time-1830,সন্ধ্যা সাড়ে ছয়টা,6:30 pm
+time-1900,সন্ধ্যা সাতটা,7:00 pm
+time-1930,সন্ধ্যা সাড়ে সাতটা,7:30 pm
+time-2000,রাত আটটা,8:00 pm
+time-2030,রাত সাড়ে আটটা,8:30 pm
+time-2100,রাত নয়টা,9:00 pm
+number-1,১,1
+number-2,২,2
+number-3,৩,3
+number-4,৪,4
+number-5,৫,5
+number-6,৬,6
+number-7,৭,7

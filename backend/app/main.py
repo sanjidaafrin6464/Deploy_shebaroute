@@ -23,6 +23,7 @@ from .services.registry import ModelRegistry
 from .text import BENGALI, clean_text, english_script_check
 from .discovery_api import install_discovery
 from .translation_review import review_hints
+from .voice_api import install_voice
 from .care_guide import CareGuide
 from .booking_agent import BookingAgent, booking_speech_context
 from .services.cloud_speech import BOOKING_HINT, VOCABULARY_HINT, CloudSpeech, CloudSpeechError
@@ -186,8 +187,22 @@ def create_app(settings: Settings | None = None):
             except TranslationError as error:
                 logging.getLogger(__name__).warning("LLM read-back unavailable (%s); using M2M100.", error)
         return registry.run("text_translation", "to_bangla", english)
+
+    def listen_in_cloud(path: str, places: bool = False) -> tuple[str, str, str]:
+        """(Bangla as heard, Bangla with misheard words fixed, English). places: expect Dhaka area names and times."""
+        heard = app.state.cloud_speech.transcribe_bangla(path, BOOKING_HINT if places else VOCABULARY_HINT)
+        if app.state.llm_translator.configured:
+            try:  # fix misheard words (বোমি -> বমি), then translate; the patient checks both
+                context = booking_speech_context(app.state.booking_agent.areas()) if places else ""
+                return heard, *app.state.llm_translator.speech_to_english(heard, context)
+            except TranslationError as error:
+                logging.getLogger(__name__).warning("LLM speech clean-up unavailable (%s).", error)
+        return heard, heard, translate_to_english(heard)
+
     app.state.booking_agent = BookingAgent(app.state.demo_doctors, settings.care_guide_llm_url,
                                            settings.care_guide_llm_key, settings.care_guide_llm_model)
+
+    install_voice(app, settings, listen_in_cloud, translate_to_english)
 
     @app.exception_handler(ServiceError)
     async def service_error(request, error):
@@ -229,6 +244,7 @@ def create_app(settings: Settings | None = None):
         result["care_guide"] = app.state.care_guide.health()
         result["booking_agent"] = app.state.booking_agent.health()
         result["cloud_speech"] = app.state.cloud_speech.health()
+        result["call_agent"] = app.state.call_agent.planner.health()
         result["llm_translation"] = app.state.llm_translator.health()
         return result
 
@@ -285,17 +301,7 @@ def create_app(settings: Settings | None = None):
                 # Cloud Whisper writes the Bangla words; our own translator makes the English.
                 # Any failure falls through to the app's own Whisper below.
                 try:
-                    booking = purpose == "booking"  # the booking assistant: expect Dhaka place names and times
-                    bangla = await run_in_threadpool(cloud.transcribe_bangla, str(temporary), BOOKING_HINT if booking else VOCABULARY_HINT)
-                    context = booking_speech_context(app.state.booking_agent.areas()) if booking else ""
-                    english = None
-                    if app.state.llm_translator.configured:
-                        try:  # fix misheard words (বোমি -> বমি), then translate; the patient checks both
-                            bangla, english = await run_in_threadpool(app.state.llm_translator.speech_to_english, bangla, context)
-                        except TranslationError as error:
-                            logging.getLogger(__name__).warning("LLM speech clean-up unavailable (%s).", error)
-                    if english is None:
-                        english = await run_in_threadpool(translate_to_english, bangla)
+                    _, bangla, english = await run_in_threadpool(listen_in_cloud, str(temporary), purpose == "booking")
                     return {"english_text": english, "bangla_text": bangla, "speech_model": cloud.model,
                             "source_language": "bn", "target_language": "en", "requires_review": True,
                             "review_hints": [f"We heard (in Bangla): {bangla}"] + review_hints(bangla, english),
@@ -332,6 +338,10 @@ def create_app(settings: Settings | None = None):
     @app.get("/symptoms", include_in_schema=False)
     def symptoms():
         return FileResponse(frontend / "symptoms.html")
+
+    @app.get("/call", include_in_schema=False)
+    def call_page():
+        return FileResponse(frontend / "call.html")
 
     @app.get("/partner", include_in_schema=False)
     def partner_page():

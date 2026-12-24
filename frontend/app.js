@@ -181,6 +181,7 @@ $("record-button").addEventListener("click", async () => {
   if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
     showError("Recording isn't supported in this browser. Choose Type Bangla instead.", "এই ব্রাউজারে রেকর্ড করা যাচ্ছে না। বাংলায় লিখুন বেছে নিন।"); return;
   }
+  if (window.ShebaRoute?.voiceConsent && !(await window.ShebaRoute.voiceConsent())) return;
   showError(""); state.micPending = true; syncControls(); const generation = ++state.recordGeneration;
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });

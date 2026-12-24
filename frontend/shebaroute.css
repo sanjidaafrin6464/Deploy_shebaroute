@@ -844,3 +844,10 @@ a.bn-tile:active { transform: scale(.98); }
 @keyframes agent-pulse { 50% { box-shadow: 0 0 0 8px rgba(194, 65, 45, .25); } }
 .agent-voice-status { font-size: 14px; color: var(--muted); margin: 0; }
 @media (prefers-reduced-motion: reduce) { .agent-mic.recording { animation: none; } }
+
+/* Consent before the first recording */
+.voice-consent { max-width: 440px; width: calc(100% - 32px); padding: 24px; border: 0; border-radius: var(--radius); background: var(--tile); color: var(--text); }
+.voice-consent[open] { display: grid; gap: 14px; }
+.voice-consent::backdrop { background: rgba(4, 29, 35, .6); }
+.voice-consent h2 { font-size: 22px; }
+.voice-consent-actions { display: grid; gap: 8px; }

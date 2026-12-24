@@ -53,7 +53,7 @@ function select(id,value){$(id).value=value;$(id).dispatchEvent(new w.Event('cha
   doc.querySelector('[data-mode=english]').click();
   } else { assert.equal(doc.querySelector('.start-link').getAttribute('href'), '/symptoms'); assert.equal($('#english-input'), null); }
   $('#open-doctors').click(); await wait(()=>$('#doctor-specialty').options.length===specialtyCount+1);
-  select('#doctor-specialty','Urology'); await wait(()=>doc.querySelectorAll('.doctor-card').length===5);
+  select('#doctor-specialty','Urology'); await wait(()=>doc.querySelectorAll('.doctor-card').length===15);
   assert.match($('#catalogue-note').textContent,/not yet verified/);
   assert.equal($('#demo-map'),null);
   assert.equal(doc.querySelectorAll('script[src*=\"maps.googleapis.com\"]').length,0);
@@ -81,5 +81,5 @@ function select(id,value){$(id).value=value;$(id).dispatchEvent(new w.Event('cha
   assert.match($('#hospital-error').textContent,/GOOGLE_PLACES_API_KEY/);
   assert.equal(doc.querySelectorAll('.facility-card').length,0);
   assert.equal(errors.length,0,errors.join('\n'));
-  console.log(JSON.stringify({dom_integration:'passed',page:landing ? 'landing' : 'symptoms',api:'actual FastAPI TestClient with isolated real CSV', checks:['5 profiles per model specialty','five matching doctors','doctor sidebar map removed; no Google loader for profiles','profile + date/time controls','CSV request submission','browser session status + cancellation','real-hospital search missing-key error','no simulated AI predictions','no JavaScript runtime errors'],limitations:['DOM emulator, not visual browser rendering','Google credentials and trained weights not available']},null,2));
+  console.log(JSON.stringify({dom_integration:'passed',page:landing ? 'landing' : 'symptoms',api:'actual FastAPI TestClient with isolated real CSV', checks:['15 profiles per model specialty','fifteen matching doctors','doctor sidebar map removed; no Google loader for profiles','profile + date/time controls','CSV request submission','browser session status + cancellation','real-hospital search missing-key error','no simulated AI predictions','no JavaScript runtime errors'],limitations:['DOM emulator, not visual browser rendering','Google credentials and trained weights not available']},null,2));
 })().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>{w.close();bridge.stdin.end();});
