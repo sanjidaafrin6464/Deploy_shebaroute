@@ -130,7 +130,10 @@ PHRASES = (
     (r"\bsnake\s?bite\b|\bbitten by a snake\b|\bsnake\s+(?:has\s+)?bit(?:ten)?\b", " snakebite "),
     (r"\bthrow(?:ing)?\s+up\b|\bthrew up\b", " vomit "),
     (r"\b(?:had|has|having|get|gets)\s+(?:a\s+)?fits?\b|\bfits\b", " seizure "),
-    (r"\bblood\s+pressure\b|\bhypertension\b", " bloodpressure "),
+    # "BP" and "my pressure is high" (Bangladeshi patients often say প্রেশার for blood pressure).
+    (r"\bblood\s+pressure\b|\bhypertension\b|\bb\.?p\b|\bhigh\s+pressure\b"
+     r"|\bpressure\s+(?:is|was|has\s+been|goes|went|gets|keeps|stays|reading|readings)?\s*(?:very\s+|too\s+|so\s+)?(?:high|up|raised)\b",
+     " bloodpressure "),
     (r"\b(?:chest\s+(?:pain|discomfort|pressure|tightness|heaviness)|(?:pain|pressure|tightness|heaviness)\s+in\s+(?:my|the)\s+chest)\b", " chestpain "),
     (r"\bheart\s+(?:is\s+)?(?:rac(?:es|ing)|pounding|beating fast)\b|\bpalpitations?\b|\birregular\s+heartbeat\b", " palpitation "),
     (r"\b(?:lower\s+)?back\s*(?:pain|ache)\b|\bpain\s+in\s+(?:my|the)\s+(?:lower\s+)?back\b", " backpain "),
