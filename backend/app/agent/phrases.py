@@ -46,6 +46,8 @@ FIXED = {
     "connecting_999": ("এটি ডেমো, তাই সত্যিকারের সংযোগ হচ্ছে না। এখনই নিজে ৯৯৯ নম্বরে কল করুন।", "This is a demo, so you are not really being connected. Call 999 yourself now."),
     "handoff": ("আমি নিশ্চিত হতে পারছি না, তাই আন্দাজ করছি না। একজন স্বাস্থ্যকর্মীর জন্য আপনার কলটি রেখে দেওয়া হলো।",
                 "I am not sure, so I will not guess. Your call has been passed to a health worker."),
+    "service_down": ("দুঃখিত, এই মুহূর্তে আমাদের সেবা কাজ করছে না। একটু পরে আবার কল করুন।",
+                     "Sorry, our service is not working right now. Please call again in a little while."),
     "handoff_demo": ("এটি ডেমো, তাই সত্যিকারের কেউ ফোন করবে না। দরকার হলে কাছের হাসপাতালে যান।",
                      "This is a demo, so nobody will really call you back. If you need care, go to a nearby hospital."),
 }

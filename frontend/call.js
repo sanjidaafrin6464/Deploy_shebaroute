@@ -79,6 +79,12 @@
     handoff_human: ["Handed over to a person", "মানুষের কাছে দিয়েছে"], escalate_999: ["Sent to 999", "৯৯৯-এ পাঠিয়েছে"],
   };
   const DECIDED = { llm: ["AI planner", "এআই"], rules: ["rules", "নিয়ম"], rules_fallback: ["rules, AI unavailable", "নিয়ম, এআই পাওয়া যায়নি"], policy: ["only allowed step", "একমাত্র অনুমোদিত ধাপ"] };
+  const REASONS = {
+    not_understood: ["the words were not recognised twice", "দুইবার কথা বোঝা যায়নি"], low_confidence: ["the specialty model was not sure enough", "মডেল যথেষ্ট নিশ্চিত নয়"],
+    unrelated_specialties: ["two unrelated specialties were too close", "দুটি আলাদা বিভাগ প্রায় সমান"], no_suitable_slot: ["no other free time to offer", "আর কোনো খালি সময় নেই"],
+    service_unavailable: ["the specialty model did not answer", "বিশেষজ্ঞ বাছাইয়ের মডেল সাড়া দেয়নি"], speech_unavailable: ["the speech service did not answer", "কথা লেখার সেবা সাড়া দেয়নি"],
+    turn_limit: ["the call reached 8 turns", "কল ৮ ধাপে পৌঁছেছে"], time_limit: ["the call reached 5 minutes", "কল ৫ মিনিটে পৌঁছেছে"], caller_needs_person: ["the AI planner asked for a person", "এআই একজন মানুষ চেয়েছে"],
+  };
   function steps(trace) {
     for (const event of trace) {
       let text = null;
@@ -109,6 +115,8 @@
     }
     play(reply.say);
     if (reply.expects === "none") ended();
+    const why = reply.outcome === "handoff" && REASONS[reply.outcome_reason];
+    if (why) say(el("phone-hint"), "Why: " + why[0], "কারণ: " + why[1]);
   }
   function ended() {
     call.on = false; call.expects = "none"; call.keys = []; clearInterval(call.timer);

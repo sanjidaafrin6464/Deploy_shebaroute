@@ -76,6 +76,32 @@ class HostedTests(unittest.TestCase):
             self.assertEqual(heard, {"english": "I have a cough", "bangla": "" if old_space else "কাশি"})
             self.assertEqual(calls[-1], "/job_status" if old_space else "/call_job_status")
 
+    def test_a_call_waits_for_a_sleeping_space(self):
+        from backend.app.services.remote_models import NAMES
+        ready = {"status": "ready", "ready": True, "models": {n: {"status": "ready", "message": ""} for n in NAMES}, "id2label": {}}
+        for awake_after, stage, reason in ((2, "confirm", ""), (999, "ended", "speech_unavailable")):
+            checks = []
+            def call(self, api, *args, **kwargs):
+                if api == "/health":
+                    checks.append(api)
+                    if len(checks) <= awake_after:
+                        raise ServiceError("asleep", "model_timeout", 504)
+                    return ready
+                if api == "/start_call_transcribe":
+                    return {"job_id": "a" * 48}
+                return {"status": "completed", "result": {"english_text": "My head has been aching for a long time.", "bangla_text": ""}}
+            app = create_app(replace(Settings.from_env(), model_provider="hf", appointments_mode="demo", speech_api_url="", care_guide_llm_key=""))
+            clock = iter(range(0, 100000, 5))
+            with patch.object(RemoteModels, "call", call), patch.dict("sys.modules", {"gradio_client": SimpleNamespace(handle_file=lambda p: p)}), \
+                 patch("backend.app.voice_api.time", SimpleNamespace(monotonic=lambda: next(clock), sleep=lambda s: None)):
+                client = TestClient(app)
+                reply = client.post("/api/voice/start", json={"phone": "01700000000"}).json()
+                reply = client.post("/api/voice/turn", data={"call_token": reply["call_token"], "digit": "1"}).json()
+                reply = client.post("/api/voice/turn", data={"call_token": reply["call_token"]}, files={"file": ("a.webm", b"x")}).json()
+            self.assertEqual((reply["stage"], reply["outcome_reason"]), (stage, reason))
+            if reason:
+                self.assertEqual(reply["say"][0]["id"], "service_down")
+
     def test_call_records_need_a_private_dataset(self):
         from backend.app.agent.state import CallState
         from backend.app.services.call_log import HubCallLog

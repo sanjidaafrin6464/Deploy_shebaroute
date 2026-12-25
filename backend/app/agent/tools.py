@@ -193,6 +193,8 @@ class Tools:
 
     def handoff_human(self, state, reason="low_confidence"):
         self.finish(state, "handoff", reason)
+        if reason in ("service_unavailable", "speech_unavailable"):  # our fault, not the caller's words
+            return phrases.fixed("service_down", "worse_999", "goodbye")
         return phrases.fixed("handoff", "handoff_demo", "worse_999", "goodbye")
 
     @staticmethod

@@ -11,6 +11,7 @@ import logging
 import re
 import secrets
 import tempfile
+import time
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -36,6 +37,9 @@ ALLOWED_AUDIO = {".wav", ".mp3", ".m4a", ".webm", ".ogg", ".opus", ".flac", ".aa
 CALLER_CAN_RETRY = {"unclear_audio", "empty_audio", "invalid_audio", "audio_too_long", "english_required"}
 CLIPS = ROOT / "frontend" / "audio" / "bn"
 MAX_TEXT = 600
+# The hosted model service sleeps when unused. Wait this long for it before a person takes over.
+WAKE_SECONDS = 35
+ASLEEP = {"service_unavailable", "model_service_unavailable", "model_timeout"}
 
 
 class StartInput(BaseModel):
@@ -64,7 +68,7 @@ def install_voice(app, settings, listen_in_cloud, translate_to_english):
     planner = Planner(settings.care_guide_llm_url, settings.care_guide_llm_key, settings.care_guide_llm_model) \
         if settings.call_planner_llm else Planner()
     # Late lookup, so tests and a reloaded registry are respected.
-    classify = lambda text: app.state.models.run("classifier", "predict", text)
+    classify = lambda text: when_awake(lambda: app.state.models.run("classifier", "predict", text))
     tools = Tools(Symptoms(data), Questions(data), places, classify, app.state.demo_doctors, app.state.appointments,
                   sms_from_mode(settings.sms_mode))
     runner = app.state.call_agent = CallRunner(tools, planner)
@@ -75,6 +79,19 @@ def install_voice(app, settings, listen_in_cloud, translate_to_english):
     signer = TokenSigner(settings.voice_state_secret or settings.care_guide_llm_key or settings.appointments_token or settings.hf_api_token
                          or ("demo-calls-save-nothing" if settings.appointments_mode == "demo" else secrets.token_hex(32)))
     router = APIRouter(prefix="/api/voice")
+
+    def when_awake(work):
+        """Runs a model call, waiting for the hosted service to wake up instead of dropping the caller."""
+        deadline = time.monotonic() + WAKE_SECONDS
+        while True:
+            try:
+                return work()
+            except ServiceError as error:
+                if settings.model_provider != "hf" or error.code not in ASLEEP or time.monotonic() > deadline:
+                    raise
+                logger.info("Waiting for the model service (%s).", error.code)
+                time.sleep(2)
+                app.state.models.health(force=True)  # its last answer is cached for 15 seconds
 
     def same_origin(request):
         origin = request.headers.get("origin")
@@ -105,7 +122,9 @@ def install_voice(app, settings, listen_in_cloud, translate_to_english):
                 logger.warning("Cloud speech unavailable for a call (%s); using the app's own Whisper.", error)
         try:
             models = app.state.models
-            return models.transcribe_both(path) if hasattr(models, "transcribe_both") else models.run("speech", "transcribe_both", path)
+            if hasattr(models, "transcribe_both"):
+                return when_awake(lambda: models.transcribe_both(path))
+            return models.run("speech", "transcribe_both", path)
         except ServiceError as error:
             if error.code in CALLER_CAN_RETRY:
                 return {}
@@ -116,7 +135,7 @@ def install_voice(app, settings, listen_in_cloud, translate_to_english):
         if not has_bangla(text):
             return {"english": text}
         try:
-            return {"bangla": text, "english": translate_to_english(text)}
+            return {"bangla": text, "english": when_awake(lambda: translate_to_english(text))}
         except ServiceError as error:
             logger.warning("Call continues on the Bangla text alone (%s).", error.code)
             return {"bangla": text}
