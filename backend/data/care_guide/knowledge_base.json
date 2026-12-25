@@ -1,6 +1,6 @@
 {
- "version": "2026-12-12",
- "notice": "Passages are plain-language paraphrases of the public sources listed. The Bangla was written alongside the English and must be reviewed by a native speaker and, before real use, by a clinician. Keywords under 'symptoms' are used only for retrieval and are never shown to patients.",
+ "version": "2026-12-25",
+ "notice": "Passages are plain-language paraphrases of the public sources listed. NHS content is used under the Open Government Licence v3.0. The Bangla was written alongside the English and must be reviewed by a native speaker and, before real use, by a clinician. Keywords under 'symptoms' are used only for retrieval and are never shown to patients.",
  "sources": {
   "who-dengue": {
    "title": "Dengue and severe dengue (fact sheet)",
@@ -151,6 +151,282 @@
    "publisher": "World Health Organization",
    "date": "2026-07-31",
    "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health"
+  },
+  "nhs-palpitations": {
+   "title": "Heart palpitations",
+   "publisher": "NHS (UK)",
+   "date": "2026-03-17",
+   "url": "https://www.nhs.uk/symptoms/heart-palpitations/"
+  },
+  "nhs-heart-failure": {
+   "title": "Heart failure",
+   "publisher": "NHS (UK)",
+   "date": "2026-06-26",
+   "url": "https://www.nhs.uk/conditions/heart-failure/"
+  },
+  "nhs-dizziness": {
+   "title": "Dizziness",
+   "publisher": "NHS (UK)",
+   "date": "2023-04-21",
+   "url": "https://www.nhs.uk/symptoms/dizziness/"
+  },
+  "nhs-fainting": {
+   "title": "Fainting",
+   "publisher": "NHS (UK)",
+   "date": "2026-08-17",
+   "url": "https://www.nhs.uk/symptoms/fainting/"
+  },
+  "nhs-acne": {
+   "title": "Acne",
+   "publisher": "NHS (UK)",
+   "date": "2026-09-22",
+   "url": "https://www.nhs.uk/conditions/acne/"
+  },
+  "nhs-hair-loss": {
+   "title": "Hair loss",
+   "publisher": "NHS (UK)",
+   "date": "2024-01-24",
+   "url": "https://www.nhs.uk/symptoms/hair-loss/"
+  },
+  "nhs-vitiligo": {
+   "title": "Vitiligo",
+   "publisher": "NHS (UK)",
+   "date": "2023-03-22",
+   "url": "https://www.nhs.uk/conditions/vitiligo/"
+  },
+  "nhs-eczema": {
+   "title": "Atopic eczema",
+   "publisher": "NHS (UK)",
+   "date": "2024-09-06",
+   "url": "https://www.nhs.uk/conditions/atopic-eczema/"
+  },
+  "nhs-moles": {
+   "title": "Moles",
+   "publisher": "NHS (UK)",
+   "date": "2023-07-04",
+   "url": "https://www.nhs.uk/conditions/moles/"
+  },
+  "nhs-ear": {
+   "title": "Ear infections",
+   "publisher": "NHS (UK)",
+   "date": "2025-01-16",
+   "url": "https://www.nhs.uk/conditions/ear-infections/"
+  },
+  "nhs-sinusitis": {
+   "title": "Sinusitis (sinus infection)",
+   "publisher": "NHS (UK)",
+   "date": "2024-01-31",
+   "url": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/"
+  },
+  "nhs-tonsillitis": {
+   "title": "Tonsillitis",
+   "publisher": "NHS (UK)",
+   "date": "2024-03-08",
+   "url": "https://www.nhs.uk/conditions/tonsillitis/"
+  },
+  "nhs-laryngitis": {
+   "title": "Laryngitis",
+   "publisher": "NHS (UK)",
+   "date": "2024-01-17",
+   "url": "https://www.nhs.uk/conditions/laryngitis/"
+  },
+  "nhs-nosebleed": {
+   "title": "Nosebleed",
+   "publisher": "NHS (UK)",
+   "date": "2023-12-05",
+   "url": "https://www.nhs.uk/conditions/nosebleed/"
+  },
+  "nhs-vertigo": {
+   "title": "Vertigo",
+   "publisher": "NHS (UK)",
+   "date": "2023-05-02",
+   "url": "https://www.nhs.uk/conditions/vertigo/"
+  },
+  "nhs-snoring": {
+   "title": "Snoring",
+   "publisher": "NHS (UK)",
+   "date": "2023-08-04",
+   "url": "https://www.nhs.uk/symptoms/snoring/"
+  },
+  "nhs-anaphylaxis": {
+   "title": "Anaphylaxis",
+   "publisher": "NHS (UK)",
+   "date": "2023-06-21",
+   "url": "https://www.nhs.uk/conditions/anaphylaxis/"
+  },
+  "nhs-poisoning": {
+   "title": "Poisoning",
+   "publisher": "NHS (UK)",
+   "date": "2025-06-12",
+   "url": "https://www.nhs.uk/conditions/poisoning/"
+  },
+  "nhs-head-injury": {
+   "title": "Head injury and concussion",
+   "publisher": "NHS (UK)",
+   "date": "2025-05-29",
+   "url": "https://www.nhs.uk/conditions/head-injury-and-concussion/"
+  },
+  "nhs-cuts": {
+   "title": "Cuts and grazes",
+   "publisher": "NHS (UK)",
+   "date": "2026-04-02",
+   "url": "https://www.nhs.uk/conditions/cuts-and-grazes/"
+  },
+  "nhs-overactive-thyroid": {
+   "title": "Overactive thyroid",
+   "publisher": "NHS (UK)",
+   "date": "2023-04-11",
+   "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/"
+  },
+  "nhs-underactive-thyroid": {
+   "title": "Underactive thyroid",
+   "publisher": "NHS (UK)",
+   "date": "2025-04-28",
+   "url": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/"
+  },
+  "nhs-goitre": {
+   "title": "Goitre",
+   "publisher": "NHS (UK)",
+   "date": "2026-03-11",
+   "url": "https://www.nhs.uk/conditions/goitre/"
+  },
+  "nhs-pmos": {
+   "title": "Polyendocrine metabolic ovarian syndrome (PMOS, formerly PCOS)",
+   "publisher": "NHS (UK)",
+   "date": "2026-06-30",
+   "url": "https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/"
+  },
+  "nhs-indigestion": {
+   "title": "Indigestion",
+   "publisher": "NHS (UK)",
+   "date": "2026-12-21",
+   "url": "https://www.nhs.uk/conditions/indigestion/"
+  },
+  "nhs-bloating": {
+   "title": "Bloating",
+   "publisher": "NHS (UK)",
+   "date": "2026-01-21",
+   "url": "https://www.nhs.uk/symptoms/bloating/"
+  },
+  "nhs-constipation": {
+   "title": "Constipation",
+   "publisher": "NHS (UK)",
+   "date": "2023-10-26",
+   "url": "https://www.nhs.uk/conditions/constipation/"
+  },
+  "nhs-rectal-bleeding": {
+   "title": "Bleeding from the bottom (rectal bleeding)",
+   "publisher": "NHS (UK)",
+   "date": "2026-11-13",
+   "url": "https://www.nhs.uk/symptoms/bleeding-from-the-bottom-rectal-bleeding/"
+  },
+  "nhs-gallstones": {
+   "title": "Gallstones",
+   "publisher": "NHS (UK)",
+   "date": "2025-08-11",
+   "url": "https://www.nhs.uk/conditions/gallstones/"
+  },
+  "nhs-heartburn": {
+   "title": "Heartburn and acid reflux",
+   "publisher": "NHS (UK)",
+   "date": "2023-11-20",
+   "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/"
+  },
+  "nhs-psychosis": {
+   "title": "Psychosis: overview",
+   "publisher": "NHS (UK)",
+   "date": "2023-09-05",
+   "url": "https://www.nhs.uk/mental-health/conditions/psychosis/overview/"
+  },
+  "nhs-ocd": {
+   "title": "Obsessive compulsive disorder (OCD): overview",
+   "publisher": "NHS (UK)",
+   "date": "2023-04-04",
+   "url": "https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/overview/"
+  },
+  "nhs-grief": {
+   "title": "Grief after bereavement or loss",
+   "publisher": "NHS (UK)",
+   "date": "2026-07-14",
+   "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/grief-bereavement-loss/"
+  },
+  "nhs-neuropathy": {
+   "title": "Peripheral neuropathy",
+   "publisher": "NHS (UK)",
+   "date": "2026-11-17",
+   "url": "https://www.nhs.uk/conditions/peripheral-neuropathy/"
+  },
+  "nhs-tremor": {
+   "title": "Tremor or shaking hands",
+   "publisher": "NHS (UK)",
+   "date": "2023-11-14",
+   "url": "https://www.nhs.uk/symptoms/tremor-or-shaking-hands/"
+  },
+  "nhs-weight-loss": {
+   "title": "Unintentional weight loss",
+   "publisher": "NHS (UK)",
+   "date": "2025-07-28",
+   "url": "https://www.nhs.uk/symptoms/unintentional-weight-loss/"
+  },
+  "nhs-mouth": {
+   "title": "Mouth cancer: symptoms and causes",
+   "publisher": "NHS (UK)",
+   "date": "2026-11-10",
+   "url": "https://www.nhs.uk/conditions/mouth-cancer/"
+  },
+  "nhs-coughing-blood": {
+   "title": "Coughing up blood",
+   "publisher": "NHS (UK)",
+   "date": "2024-06-13",
+   "url": "https://www.nhs.uk/symptoms/coughing-up-blood/"
+  },
+  "nhs-bowel": {
+   "title": "Bowel cancer: symptoms",
+   "publisher": "NHS (UK)",
+   "date": "2026-09-04",
+   "url": "https://www.nhs.uk/conditions/bowel-cancer/symptoms/"
+  },
+  "nhs-conjunctivitis": {
+   "title": "Conjunctivitis",
+   "publisher": "NHS (UK)",
+   "date": "2024-04-23",
+   "url": "https://www.nhs.uk/conditions/conjunctivitis/"
+  },
+  "nhs-floaters": {
+   "title": "Floaters and flashes in the eyes",
+   "publisher": "NHS (UK)",
+   "date": "2023-06-20",
+   "url": "https://www.nhs.uk/symptoms/floaters-and-flashes-in-the-eyes/"
+  },
+  "nhs-dry-eyes": {
+   "title": "Dry eyes",
+   "publisher": "NHS (UK)",
+   "date": "2025-01-06",
+   "url": "https://www.nhs.uk/symptoms/dry-eyes/"
+  },
+  "nhs-eye-injury": {
+   "title": "Eye injuries",
+   "publisher": "NHS (UK)",
+   "date": "2026-03-12",
+   "url": "https://www.nhs.uk/conditions/eye-injuries/"
+  },
+  "nhs-stye": {
+   "title": "Styes",
+   "publisher": "NHS (UK)",
+   "date": "2024-04-18",
+   "url": "https://www.nhs.uk/conditions/stye/"
+  },
+  "nhs-squint": {
+   "title": "Squint",
+   "publisher": "NHS (UK)",
+   "date": "2023-05-02",
+   "url": "https://www.nhs.uk/conditions/squint/"
+  },
+  "nhs-vision-loss": {
+   "title": "Vision loss",
+   "publisher": "NHS (UK)",
+   "date": "2025-08-28",
+   "url": "https://www.nhs.uk/conditions/vision-loss/"
   }
  },
  "topics": [
@@ -901,6 +1177,1456 @@
      "section": "avoid",
      "en": "Avoid hard physical work in the hottest part of the day, and never leave children in a parked vehicle.",
      "bn": "দিনের সবচেয়ে গরম সময়ে ভারী শারীরিক কাজ এড়িয়ে চলুন, এবং পার্ক করা গাড়িতে কখনো শিশুকে রেখে যাবেন না।"
+    }
+   ]
+  },
+  {
+   "id": "palpitations",
+   "title_en": "Racing or fluttering heartbeat",
+   "title_bn": "বুক ধড়ফড় করা",
+   "source": "nhs-palpitations",
+   "specialties": [
+    "Cardiology"
+   ],
+   "anchors": "skipped beat, heart fluttering, heart pounding, irregular heartbeat",
+   "symptoms": "palpitations racing heart pounding heartbeat fluttering skipped beat skips a beat extra beats irregular heartbeat fast heartbeat heart beating fast heart races thumping chest neck throat",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 or go to a hospital emergency now if the racing heartbeat does not settle, or comes with chest pain, shortness of breath or feeling faint. Do not drive yourself.",
+     "bn": "বুক ধড়ফড় না থামলে, অথবা এর সাথে বুকে ব্যথা, শ্বাসকষ্ট বা অজ্ঞান-অজ্ঞান লাগলে এখনই ৯৯৯-এ কল করুন বা হাসপাতালের জরুরি বিভাগে যান। নিজে গাড়ি চালিয়ে যাবেন না।"
+    },
+    {
+     "section": "self_care",
+     "en": "Often no treatment is needed. Cutting out common triggers can help: stress, smoking, tea or coffee, and alcohol.",
+     "bn": "অনেক সময় চিকিৎসার দরকার হয় না। সাধারণ কারণগুলো কমালে উপকার হতে পারে: মানসিক চাপ, ধূমপান, চা বা কফি এবং অ্যালকোহল।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid caffeine, nicotine and alcohol, and try to get enough sleep; lack of sleep and hard exercise can also set it off.",
+     "bn": "চা-কফির ক্যাফেইন, নিকোটিন ও অ্যালকোহল এড়িয়ে চলুন এবং যথেষ্ট ঘুমান; ঘুমের অভাব ও খুব ভারী ব্যায়ামেও এটা শুরু হতে পারে।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor soon if it keeps coming back, happens more often, lasts more than a few minutes, or if you have a heart problem or a family history of heart problems.",
+     "bn": "বারবার হলে, আগের চেয়ে বেশি হলে, কয়েক মিনিটের বেশি থাকলে, অথবা আপনার হৃদ্‌রোগ বা পরিবারে হৃদ্‌রোগের ইতিহাস থাকলে শিগগির ডাক্তার দেখান।"
+    },
+    {
+     "section": "ask",
+     "en": "Tell the doctor which medicines you take: some medicines can cause a racing heartbeat.",
+     "bn": "আপনি কোন কোন ওষুধ খান ডাক্তারকে জানান: কিছু ওষুধে বুক ধড়ফড় হতে পারে।"
+    }
+   ]
+  },
+  {
+   "id": "swollen-legs-breathless",
+   "title_en": "Breathless lying down, swollen ankles",
+   "title_bn": "শুয়ে শ্বাসকষ্ট, পা ফোলা",
+   "source": "nhs-heart-failure",
+   "specialties": [
+    "Cardiology",
+    "Pulmonology"
+   ],
+   "anchors": "swollen ankles, breathless lying, swollen feet, swollen legs",
+   "symptoms": "swollen ankles swollen feet swollen legs puffy feet puffy ankles breathless lying flat breathless lying down sleep sitting up extra pillows tired weak sudden weight gain night cough pink frothy phlegm bloated tummy",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 if breathing is very hard (gasping, unable to speak), if the lips or skin look blue, grey or very pale, or if the person collapses and does not respond normally.",
+     "bn": "শ্বাস নিতে খুব কষ্ট হলে (হাঁপানো, কথা বলতে না পারা), ঠোঁট বা ত্বক নীল, ধূসর বা খুব ফ্যাকাশে দেখালে, বা রোগী পড়ে গিয়ে স্বাভাবিকভাবে সাড়া না দিলে ৯৯৯-এ কল করুন।"
+    },
+    {
+     "section": "warning",
+     "en": "Get urgent medical help the same day if you cough up frothy pink phlegm, become breathless lying down or with everyday activity, or gain weight suddenly.",
+     "bn": "ফেনাযুক্ত গোলাপি কফ উঠলে, শুয়ে থাকলে বা দৈনন্দিন কাজে শ্বাসকষ্ট হলে, বা হঠাৎ ওজন বেড়ে গেলে সেদিনই জরুরি চিকিৎসা নিন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Weigh yourself regularly: a sudden rise in weight can mean fluid is building up.",
+     "bn": "নিয়মিত ওজন মাপুন: হঠাৎ ওজন বেড়ে যাওয়া শরীরে পানি জমার লক্ষণ হতে পারে।"
+    },
+    {
+     "section": "avoid",
+     "en": "Stop smoking, cut down on alcohol, and do not drive yourself to the hospital.",
+     "bn": "ধূমপান ছাড়ুন, অ্যালকোহল কমান, এবং নিজে গাড়ি চালিয়ে হাসপাতালে যাবেন না।"
+    },
+    {
+     "section": "ask",
+     "en": "Ask the doctor to check your heart, and whether a heart exercise and rehabilitation programme would help you stay active.",
+     "bn": "ডাক্তারকে আপনার হৃদ্‌যন্ত্র পরীক্ষা করতে বলুন, এবং সক্রিয় থাকার জন্য হার্টের ব্যায়াম ও পুনর্বাসন কর্মসূচি উপকারী হবে কি না জিজ্ঞেস করুন।"
+    }
+   ]
+  },
+  {
+   "id": "dizziness",
+   "title_en": "Dizziness and light-headedness",
+   "title_bn": "মাথা ঘোরা",
+   "source": "nhs-dizziness",
+   "specialties": [
+    "Cardiology",
+    "Neurology",
+    "ENT"
+   ],
+   "anchors": "feel dizzy, light headed, slow pulse",
+   "symptoms": "dizzy dizziness lightheaded light headed giddy off balance faint feeling unsteady slow pulse pulse very slow stand up quickly woozy",
+   "passages": [
+    {
+     "section": "self_care",
+     "en": "Lie down until the dizziness passes, then get up slowly. Move slowly, rest, and drink plenty of water.",
+     "bn": "মাথা ঘোরা না কমা পর্যন্ত শুয়ে থাকুন, তারপর আস্তে আস্তে উঠুন। ধীরে চলাফেরা করুন, বিশ্রাম নিন এবং প্রচুর পানি পান করুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid bending down suddenly or standing up quickly, and avoid coffee, cigarettes and alcohol.",
+     "bn": "হঠাৎ ঝুঁকে পড়া বা দ্রুত উঠে দাঁড়ানো এড়িয়ে চলুন, এবং কফি, সিগারেট ও অ্যালকোহল এড়িয়ে চলুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Do not drive, climb ladders or use machines while you feel dizzy.",
+     "bn": "মাথা ঘোরার সময় গাড়ি চালাবেন না, মই বেয়ে উঠবেন না বা যন্ত্রপাতি চালাবেন না।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if it does not go away or keeps coming back, or comes with a change in your pulse, fainting, headaches, hearing or vision changes, or numbness or weakness.",
+     "bn": "মাথা ঘোরা না সারলে বা বারবার হলে, অথবা এর সাথে নাড়ির গতির পরিবর্তন, অজ্ঞান হওয়া, মাথাব্যথা, শোনা বা দেখায় পরিবর্তন, বা অবশ ভাব বা দুর্বলতা থাকলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "fainting",
+   "title_en": "Fainting or collapse",
+   "title_bn": "অজ্ঞান হয়ে যাওয়া",
+   "source": "nhs-fainting",
+   "specialties": [
+    "General Medicine",
+    "Cardiology",
+    "Neurology"
+   ],
+   "anchors": "collapsed, not responding, passed out, fainted, will not wake",
+   "symptoms": "fainted faint fainting collapsed collapse passed out blacked out not responding unresponsive unconscious will not wake not waking fell down",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 if the person is not breathing, cannot be woken within a minute, does not fully recover, has chest pain or an irregular heartbeat, is jerking or shaking, or was hurt in the fall.",
+     "bn": "রোগী শ্বাস না নিলে, এক মিনিটের মধ্যে জাগানো না গেলে, পুরোপুরি স্বাভাবিক না হলে, বুকে ব্যথা বা অনিয়মিত হৃদ্‌স্পন্দন থাকলে, খিঁচুনি বা কাঁপুনি হলে, বা পড়ে গিয়ে আঘাত পেলে ৯৯৯-এ কল করুন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Check if they respond by gently shaking their shoulders and asking loudly if they are all right. If not, shout for help, tilt the head back and lift the chin, and listen for breathing for 10 seconds.",
+     "bn": "কাঁধ আলতো করে নেড়ে জোরে জিজ্ঞেস করুন তিনি ঠিক আছেন কি না। সাড়া না দিলে সাহায্যের জন্য চিৎকার করুন, মাথা পেছনে হেলিয়ে থুতনি উঁচু করুন, এবং ১০ সেকেন্ড শ্বাস শুনুন।"
+    },
+    {
+     "section": "self_care",
+     "en": "If they are breathing normally, lay them on their back and raise their legs. Most people wake within 30 seconds.",
+     "bn": "স্বাভাবিকভাবে শ্বাস নিলে তাঁকে চিত করে শুইয়ে পা উঁচু করে দিন। বেশিরভাগ মানুষ ৩০ সেকেন্ডের মধ্যে জেগে ওঠেন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Do not drive the person to hospital yourself; the emergency call handler will advise you.",
+     "bn": "নিজে গাড়ি চালিয়ে রোগীকে হাসপাতালে নেবেন না; জরুরি নম্বরের কর্মী আপনাকে পরামর্শ দেবেন।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor after any faint, even if it seemed minor.",
+     "bn": "যেকোনো বার অজ্ঞান হলেই ডাক্তার দেখান, তা যত ছোটই মনে হোক।"
+    }
+   ]
+  },
+  {
+   "id": "spots-pimples",
+   "title_en": "Spots and pimples",
+   "title_bn": "ব্রণ",
+   "source": "nhs-acne",
+   "specialties": [
+    "Dermatology"
+   ],
+   "anchors": "pimples, blackheads, spots on face",
+   "symptoms": "pimples pimple spots blackheads whiteheads oily skin greasy skin painful lumps under skin dark spots marks scars face chest back forehead chin",
+   "passages": [
+    {
+     "section": "self_care",
+     "en": "Wash the skin in the morning and at night with a gentle cleanser, remove make-up at night, and use products labelled non-comedogenic.",
+     "bn": "সকালে ও রাতে মৃদু ক্লিনজার দিয়ে মুখ ধুয়ে নিন, রাতে মেকআপ তুলে ফেলুন, এবং 'নন-কমেডোজেনিক' লেখা প্রসাধনী ব্যবহার করুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Do not pick or squeeze spots, which can leave scars, and do not scrub the skin hard.",
+     "bn": "ব্রণ খুঁটবেন না বা চাপ দেবেন না, এতে দাগ থেকে যেতে পারে, এবং ত্বক জোরে ঘষবেন না।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if self-care is not helping, if you have many or deep painful spots or scarring, if the skin becomes hot, red and swollen, or if it is affecting your mood.",
+     "bn": "নিজে যত্ন নিয়েও উপকার না হলে, অনেক বা গভীর ব্যথাযুক্ত ব্রণ বা দাগ হলে, ত্বক গরম, লাল ও ফোলা হলে, বা মন খারাপের কারণ হলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "hair-loss",
+   "title_en": "Hair loss",
+   "title_bn": "চুল পড়া",
+   "source": "nhs-hair-loss",
+   "specialties": [
+    "Dermatology"
+   ],
+   "anchors": "hair falling, hair loss, bald patches, losing hair",
+   "symptoms": "hair falling out hair loss losing hair bald patches round patches thinning hair clumps of hair comb",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "See a doctor if you are worried about hair loss or it is affecting you; temporary hair loss can follow illness, stress, weight loss or low iron.",
+     "bn": "চুল পড়া নিয়ে চিন্তিত হলে বা এতে আপনার কষ্ট হলে ডাক্তার দেখান; অসুখ, মানসিক চাপ, ওজন কমা বা আয়রনের ঘাটতির পরে সাময়িকভাবে চুল পড়তে পারে।"
+    },
+    {
+     "section": "avoid",
+     "en": "Before paying for a commercial hair clinic, see a doctor to find the cause first.",
+     "bn": "টাকা দিয়ে কোনো বাণিজ্যিক হেয়ার ক্লিনিকে যাওয়ার আগে কারণ জানতে ডাক্তার দেখান।"
+    },
+    {
+     "section": "ask",
+     "en": "Ask the doctor about support if hair loss is causing distress; no treatment works for everyone.",
+     "bn": "চুল পড়ায় মানসিক কষ্ট হলে সহায়তার কথা ডাক্তারকে জিজ্ঞেস করুন; কোনো চিকিৎসাই সবার জন্য কাজ করে না।"
+    }
+   ]
+  },
+  {
+   "id": "white-patches",
+   "title_en": "Pale or white skin patches",
+   "title_bn": "ত্বকে সাদা দাগ",
+   "source": "nhs-vitiligo",
+   "specialties": [
+    "Dermatology"
+   ],
+   "anchors": "white patches, white spots on skin, pale patches",
+   "symptoms": "white patches white spots pale patches light patches skin losing colour spreading patches hands face hair turning white",
+   "passages": [
+    {
+     "section": "self_care",
+     "en": "Protect pale patches from the sun with clothing and a high-SPF sunscreen, because they burn easily.",
+     "bn": "সাদা দাগগুলো কাপড় ও উচ্চ এসপিএফ-এর সানস্ক্রিন দিয়ে রোদ থেকে রক্ষা করুন, কারণ এগুলো সহজে পুড়ে যায়।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid sunburn and cuts to the skin, which can set off new patches.",
+     "bn": "রোদে পোড়া ও ত্বক কেটে যাওয়া এড়িয়ে চলুন, এতে নতুন দাগ দেখা দিতে পারে।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor to confirm the cause and discuss treatment, and mention any tiredness, extra thirst or passing urine often.",
+     "bn": "কারণ নিশ্চিত হতে ও চিকিৎসা নিয়ে কথা বলতে ডাক্তার দেখান, এবং ক্লান্তি, বেশি তৃষ্ণা বা ঘন ঘন প্রস্রাব হলে জানান।"
+    }
+   ]
+  },
+  {
+   "id": "dry-itchy-skin",
+   "title_en": "Dry, cracked, itchy skin",
+   "title_bn": "শুষ্ক, ফাটা, চুলকানো ত্বক",
+   "source": "nhs-eczema",
+   "specialties": [
+    "Dermatology"
+   ],
+   "anchors": "dry skin, cracked skin, skin cracks",
+   "symptoms": "dry skin cracked skin cracks itchy skin rough skin scaly skin flaky skin winter elbows knees bleeding skin",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Get urgent medical help if the skin is blistered, crusty, leaking fluid or has pus spots, is painful, swollen or warm, spreads suddenly, or comes with a fever.",
+     "bn": "ত্বকে ফোসকা, মামড়ি, রস বা পুঁজভরা দানা হলে, ব্যথা, ফোলা বা গরম হলে, হঠাৎ ছড়িয়ে পড়লে, বা জ্বর থাকলে জরুরি চিকিৎসা নিন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Moisturise often, at least morning and night, even when the skin looks better, and wash with a moisturiser instead of soap.",
+     "bn": "ত্বক ভালো দেখালেও অন্তত সকালে ও রাতে ময়েশ্চারাইজার লাগান, এবং সাবানের বদলে ময়েশ্চারাইজার দিয়ে ধুয়ে নিন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Keep nails short and gently rub itchy skin instead of scratching.",
+     "bn": "নখ ছোট রাখুন এবং চুলকানোর বদলে আলতো করে ঘষুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid soap, harsh detergents, heat and fabrics that make it worse.",
+     "bn": "সাবান, কড়া ডিটারজেন্ট, গরম এবং যেসব কাপড়ে সমস্যা বাড়ে সেগুলো এড়িয়ে চলুন।"
+    }
+   ]
+  },
+  {
+   "id": "changing-mole",
+   "title_en": "A mole that changes",
+   "title_bn": "তিল বদলে যাওয়া",
+   "source": "nhs-moles",
+   "specialties": [
+    "Dermatology",
+    "Oncology"
+   ],
+   "anchors": "mole changed, changing mole, mole bleeding, mole grown",
+   "symptoms": "mole changed colour grown bigger changing mole new mole uneven edge bleeding mole itchy mole crusting skin mark",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "See a doctor if a mole changes size, shape or colour, has uneven edges or more than two colours, or becomes itchy, painful, crusty or bleeds.",
+     "bn": "কোনো তিলের আকার, গড়ন বা রং বদলালে, কিনারা অসমান হলে বা দুইয়ের বেশি রং থাকলে, অথবা চুলকানি, ব্যথা, মামড়ি বা রক্তপাত হলে ডাক্তার দেখান।"
+    },
+    {
+     "section": "ask",
+     "en": "Also get a new or unusual skin mark checked if it has not gone away after a few weeks.",
+     "bn": "নতুন বা অস্বাভাবিক কোনো দাগ কয়েক সপ্তাহেও না গেলে সেটাও পরীক্ষা করান।"
+    },
+    {
+     "section": "self_care",
+     "en": "Protect your skin: stay in the shade around midday, cover up with clothes and a hat, and use sunscreen.",
+     "bn": "ত্বক রক্ষা করুন: দুপুরের দিকে ছায়ায় থাকুন, কাপড় ও টুপি দিয়ে ঢেকে রাখুন, এবং সানস্ক্রিন ব্যবহার করুন।"
+    }
+   ]
+  },
+  {
+   "id": "ear-discharge",
+   "title_en": "Earache and ear discharge",
+   "title_bn": "কান ব্যথা ও কান দিয়ে পানি পড়া",
+   "source": "nhs-ear",
+   "specialties": [
+    "ENT"
+   ],
+   "anchors": "ear discharge, fluid from ear, pus from ear, liquid from ear, earache",
+   "symptoms": "earache ear pain painful ear fluid coming out of ear discharge pus leaking liquid ear blocked ear fullness itchy ear child pulling ear",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Get urgent medical help if you feel very unwell or have a very high temperature, there is swelling around the ear, hearing changes, or dizziness or vomiting; also for a baby under 1 year with pain in both ears.",
+     "bn": "খুব অসুস্থ লাগলে বা খুব বেশি জ্বর হলে, কানের চারপাশ ফুলে গেলে, শোনায় পরিবর্তন হলে, বা মাথা ঘোরা বা বমি হলে জরুরি চিকিৎসা নিন; এক বছরের কম বয়সী শিশুর দুই কানে ব্যথা হলেও।"
+    },
+    {
+     "section": "self_care",
+     "en": "Wipe away any discharge gently with clean cotton wool.",
+     "bn": "কান থেকে বের হওয়া তরল পরিষ্কার তুলা দিয়ে আলতো করে মুছে ফেলুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Do not put anything inside the ear, such as cotton buds or a finger, and keep water and shampoo out of it.",
+     "bn": "কানের ভেতরে কটন বাড বা আঙুলসহ কিছুই ঢোকাবেন না, এবং পানি ও শ্যাম্পু ঢুকতে দেবেন না।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if earache does not improve after 3 days, or if ear problems keep coming back.",
+     "bn": "কান ব্যথা ৩ দিনেও না কমলে, বা কানের সমস্যা বারবার হলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "blocked-sinus",
+   "title_en": "Blocked nose and face pain",
+   "title_bn": "নাক বন্ধ ও মুখে চাপ-ব্যথা",
+   "source": "nhs-sinusitis",
+   "specialties": [
+    "ENT"
+   ],
+   "anchors": "sinus pressure, blocked nose, stuffy nose, green mucus",
+   "symptoms": "blocked nose stuffy nose sinus pressure face pain cheeks forehead around eyes green mucus yellow mucus runny nose reduced smell nasal voice",
+   "passages": [
+    {
+     "section": "self_care",
+     "en": "Rest, drink plenty of fluids, and rinse the nose with a salt water solution.",
+     "bn": "বিশ্রাম নিন, প্রচুর তরল পান করুন, এবং লবণপানি দিয়ে নাক পরিষ্কার করুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid smoking and anything you know you are allergic to.",
+     "bn": "ধূমপান এবং যেসব জিনিসে আপনার অ্যালার্জি আছে সেগুলো এড়িয়ে চলুন।"
+    },
+    {
+     "section": "warning",
+     "en": "Get urgent medical help if you feel very unwell, the pain is getting worse, or your immune system is weak.",
+     "bn": "খুব অসুস্থ লাগলে, ব্যথা বাড়তে থাকলে, বা আপনার রোগ প্রতিরোধ ক্ষমতা দুর্বল হলে জরুরি চিকিৎসা নিন।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if it has not improved after 3 weeks of self-care, if it keeps coming back, or if a young child has it.",
+     "bn": "নিজে যত্ন নেওয়ার ৩ সপ্তাহ পরেও ভালো না হলে, বারবার হলে, বা ছোট শিশুর হলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "sore-throat-tonsils",
+   "title_en": "Sore throat and swollen tonsils",
+   "title_bn": "গলা ব্যথা ও টনসিল ফোলা",
+   "source": "nhs-tonsillitis",
+   "specialties": [
+    "ENT"
+   ],
+   "anchors": "sore throat, swollen tonsils, white spots throat, hurts to swallow",
+   "symptoms": "sore throat throat pain tonsils swollen tonsils white spots white patches pus throat painful swallowing hurts to swallow swollen neck glands bad breath",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 or go to a hospital emergency if a severe sore throat gets worse quickly, the mouth or throat is swollen, or there is trouble breathing, swallowing, speaking or opening the mouth.",
+     "bn": "তীব্র গলা ব্যথা দ্রুত বাড়লে, মুখ বা গলা ফুলে গেলে, বা শ্বাস নিতে, গিলতে, কথা বলতে বা মুখ খুলতে কষ্ট হলে ৯৯৯-এ কল করুন বা হাসপাতালের জরুরি বিভাগে যান।"
+    },
+    {
+     "section": "warning",
+     "en": "Get urgent medical help the same day if there are pus spots on the tonsils, or the throat is so painful you cannot eat or drink.",
+     "bn": "টনসিলে পুঁজের দানা থাকলে, বা গলা এত ব্যথা যে খেতে বা পান করতে পারছেন না, তাহলে সেদিনই জরুরি চিকিৎসা নিন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Rest and drink cool drinks. Adults can gargle with warm salty water and spit it out; young children should not.",
+     "bn": "বিশ্রাম নিন এবং ঠান্ডা পানীয় পান করুন। বড়রা কুসুম গরম লবণপানি দিয়ে গার্গল করে ফেলে দিতে পারেন; ছোট শিশুরা নয়।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if it lasts more than a week or throat problems keep coming back.",
+     "bn": "এক সপ্তাহের বেশি থাকলে বা গলার সমস্যা বারবার হলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "hoarse-voice",
+   "title_en": "Hoarse or lost voice",
+   "title_bn": "গলা বসে যাওয়া",
+   "source": "nhs-laryngitis",
+   "specialties": [
+    "ENT"
+   ],
+   "anchors": "hoarse voice, lost my voice, voice hoarse, croaky voice",
+   "symptoms": "hoarse voice hoarseness lost voice lost my voice croaky voice clear throat irritating cough shouting",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 or go to a hospital emergency if there is difficulty breathing.",
+     "bn": "শ্বাস নিতে কষ্ট হলে ৯৯৯-এ কল করুন বা হাসপাতালের জরুরি বিভাগে যান।"
+    },
+    {
+     "section": "self_care",
+     "en": "Speak as little as possible, drink plenty of fluids and keep the air moist.",
+     "bn": "যত কম সম্ভব কথা বলুন, প্রচুর তরল পান করুন এবং ঘরের বাতাস আর্দ্র রাখুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid talking loudly or whispering, smoking, smoky or dusty places, and too much tea, coffee or alcohol.",
+     "bn": "জোরে কথা বলা বা ফিসফিস করা, ধূমপান, ধোঁয়া বা ধুলাময় জায়গা, এবং বেশি চা, কফি বা অ্যালকোহল এড়িয়ে চলুন।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if the voice has not improved after 2 weeks, or voice problems keep coming back.",
+     "bn": "২ সপ্তাহেও গলার স্বর ভালো না হলে, বা স্বরের সমস্যা বারবার হলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "nosebleed",
+   "title_en": "Nosebleeds",
+   "title_bn": "নাক দিয়ে রক্ত পড়া",
+   "source": "nhs-nosebleed",
+   "specialties": [
+    "ENT"
+   ],
+   "anchors": "nosebleed, nose bleeding, blood from nose",
+   "symptoms": "nosebleed nosebleeds nose bleeding blood from nose bleeding nose blood dripping from nose",
+   "passages": [
+    {
+     "section": "self_care",
+     "en": "Sit down and lean forward with your mouth open, pinch the soft part of the nose just above the nostrils for 10 to 15 minutes, and breathe through your mouth.",
+     "bn": "বসে সামনের দিকে ঝুঁকুন, মুখ খোলা রাখুন, নাকের ছিদ্রের ঠিক ওপরের নরম অংশ ১০ থেকে ১৫ মিনিট চেপে ধরুন, এবং মুখ দিয়ে শ্বাস নিন।"
+    },
+    {
+     "section": "warning",
+     "en": "Go to a hospital emergency if it lasts longer than 10 to 15 minutes, the bleeding is heavy, you swallow a lot of blood and vomit, it started after a blow to the head, or you feel weak, dizzy or breathless.",
+     "bn": "১০ থেকে ১৫ মিনিটের বেশি রক্ত পড়লে, রক্তপাত বেশি হলে, অনেক রক্ত গিলে বমি হলে, মাথায় আঘাতের পরে শুরু হলে, বা দুর্বল, মাথা ঘোরা বা শ্বাসকষ্ট লাগলে হাসপাতালের জরুরি বিভাগে যান।"
+    },
+    {
+     "section": "avoid",
+     "en": "For 24 hours afterwards, avoid blowing or picking your nose, hot drinks, heavy lifting and lying flat.",
+     "bn": "রক্ত থামার পরের ২৪ ঘণ্টা নাক ঝাড়া বা খোঁটা, গরম পানীয়, ভারী জিনিস তোলা এবং চিত হয়ে শোয়া এড়িয়ে চলুন।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if you get nosebleeds often, or if you take medicine that thins the blood.",
+     "bn": "প্রায়ই নাক দিয়ে রক্ত পড়লে, বা রক্ত পাতলা করার ওষুধ খেলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "spinning",
+   "title_en": "Room spinning",
+   "title_bn": "চারপাশ ঘুরছে মনে হওয়া",
+   "source": "nhs-vertigo",
+   "specialties": [
+    "ENT",
+    "Neurology"
+   ],
+   "anchors": "room spinning, everything spins, spinning when",
+   "symptoms": "spinning room spinning everything spins vertigo turn my head turning head get out of bed lose balance",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 or go to a hospital emergency if the spinning comes with double or lost vision, trouble hearing, trouble speaking, or weakness, numbness or tingling in an arm or leg.",
+     "bn": "চারপাশ ঘোরার সাথে দুটো দেখা বা দৃষ্টি হারানো, শোনার সমস্যা, কথা বলতে কষ্ট, বা হাত-পায়ে দুর্বলতা, অবশ ভাব বা ঝিনঝিন থাকলে ৯৯৯-এ কল করুন বা হাসপাতালের জরুরি বিভাগে যান।"
+    },
+    {
+     "section": "self_care",
+     "en": "Lie still in a quiet, dark room, move your head slowly, and sit down as soon as you feel dizzy.",
+     "bn": "শান্ত, অন্ধকার ঘরে স্থির হয়ে শুয়ে থাকুন, মাথা ধীরে নাড়ান, এবং মাথা ঘোরা শুরু হলেই বসে পড়ুন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Get out of bed slowly: sit on the edge for a while before standing.",
+     "bn": "বিছানা থেকে আস্তে উঠুন: দাঁড়ানোর আগে কিছুক্ষণ বিছানার কিনারায় বসে থাকুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid bending over to pick things up (squat instead) and stretching your neck to reach high shelves.",
+     "bn": "জিনিস তুলতে কোমর বাঁকিয়ে ঝুঁকবেন না (হাঁটু ভাঁজ করে বসুন), এবং উঁচু তাক থেকে কিছু নিতে ঘাড় টানটান করবেন না।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if it does not go away, keeps coming back or affects daily life.",
+     "bn": "না সারলে, বারবার হলে বা দৈনন্দিন জীবনে সমস্যা করলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "snoring",
+   "title_en": "Snoring and pauses in breathing at night",
+   "title_bn": "নাক ডাকা ও ঘুমে শ্বাস থেমে যাওয়া",
+   "source": "nhs-snoring",
+   "specialties": [
+    "ENT",
+    "Pulmonology"
+   ],
+   "anchors": "snore, snoring, stop breathing in my sleep, stops breathing at night",
+   "symptoms": "snore snoring snores loudly stop breathing in sleep stops breathing at night gasping choking in sleep sleepy all day daytime sleepiness blocked nose at night",
+   "passages": [
+    {
+     "section": "self_care",
+     "en": "Sleep on your side, and lose weight if you are overweight.",
+     "bn": "পাশ ফিরে ঘুমান, এবং ওজন বেশি হলে ওজন কমান।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid smoking, heavy drinking and sleeping pills, which can make snoring worse.",
+     "bn": "ধূমপান, অতিরিক্ত মদ্যপান ও ঘুমের ওষুধ এড়িয়ে চলুন, এগুলোতে নাক ডাকা বাড়তে পারে।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if breathing stops and starts during sleep, you gasp or choke at night, or you are sleepy during the day.",
+     "bn": "ঘুমের মধ্যে শ্বাস থেমে থেমে চললে, রাতে হাঁপিয়ে ওঠেন বা দম আটকে আসে, বা দিনে ঘুম ঘুম লাগে তাহলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "severe-allergy",
+   "title_en": "Severe allergic reaction",
+   "title_bn": "তীব্র অ্যালার্জি",
+   "source": "nhs-anaphylaxis",
+   "specialties": [
+    "General Medicine"
+   ],
+   "anchors": "bee sting, lips swelling, tongue swelling, throat swelling, allergic reaction",
+   "symptoms": "bee sting wasp sting stung allergic reaction allergy swelling lips swollen lips tongue swelling face swelling throat tight wheezing cannot breathe rash hives after eating nuts prawns",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 now and say it may be a severe allergic reaction if the lips, mouth, tongue or throat swell, breathing is fast or difficult, swallowing is hard, or the skin or lips turn blue, grey or pale.",
+     "bn": "ঠোঁট, মুখ, জিভ বা গলা ফুলে গেলে, দ্রুত বা কষ্ট করে শ্বাস নিলে, গিলতে কষ্ট হলে, বা ত্বক বা ঠোঁট নীল, ধূসর বা ফ্যাকাশে হয়ে গেলে এখনই ৯৯৯-এ কল করুন এবং বলুন এটা তীব্র অ্যালার্জি হতে পারে।"
+    },
+    {
+     "section": "self_care",
+     "en": "If the person has their own adrenaline pen, use it. Lie them down with legs raised; if breathing is hard, let them sit up slowly.",
+     "bn": "রোগীর নিজের অ্যাড্রেনালিন পেন থাকলে সেটা ব্যবহার করুন। পা উঁচু করে শুইয়ে দিন; শ্বাস নিতে কষ্ট হলে আস্তে করে বসতে দিন।"
+    },
+    {
+     "section": "self_care",
+     "en": "If a sting is still in the skin, try to remove it.",
+     "bn": "হুল এখনও ত্বকে থাকলে সেটা বের করার চেষ্টা করুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Do not let the person stand up or walk, even if they feel better.",
+     "bn": "ভালো লাগলেও রোগীকে দাঁড়াতে বা হাঁটতে দেবেন না।"
+    }
+   ]
+  },
+  {
+   "id": "poisoning",
+   "title_en": "Swallowed something harmful",
+   "title_bn": "ক্ষতিকর কিছু খেয়ে ফেলা",
+   "source": "nhs-poisoning",
+   "specialties": [
+    "General Medicine"
+   ],
+   "anchors": "drank kerosene, swallowed poison, too many pills, rat poison, swallowed",
+   "symptoms": "poison poisoning swallowed drank kerosene bleach pesticide insecticide rat poison too many pills tablets sleeping pills overdose chemical",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 or go to a hospital emergency now if someone may have swallowed, breathed in or touched something harmful, especially if they are unconscious, having trouble breathing or having a fit.",
+     "bn": "কেউ ক্ষতিকর কিছু খেয়ে, শ্বাসের সাথে নিয়ে বা ছুঁয়ে ফেললে এখনই ৯৯৯-এ কল করুন বা হাসপাতালের জরুরি বিভাগে যান, বিশেষ করে যদি অজ্ঞান থাকেন, শ্বাসকষ্ট হয় বা খিঁচুনি হয়।"
+    },
+    {
+     "section": "avoid",
+     "en": "Do not try to make the person vomit, as they could choke, and do not give them anything to eat or drink.",
+     "bn": "রোগীকে বমি করানোর চেষ্টা করবেন না, এতে দম আটকে যেতে পারে, এবং কিছু খেতে বা পান করতে দেবেন না।"
+    },
+    {
+     "section": "self_care",
+     "en": "If they are unconscious but breathing, lay them on their side in the recovery position and keep checking their breathing.",
+     "bn": "অজ্ঞান কিন্তু শ্বাস নিচ্ছেন এমন হলে তাঁকে পাশ ফিরিয়ে (রিকভারি পজিশনে) শুইয়ে দিন এবং বারবার শ্বাস পরীক্ষা করুন।"
+    },
+    {
+     "section": "ask",
+     "en": "Take the container, packet or medicine strip to the hospital so the doctors know what was taken.",
+     "bn": "বোতল, প্যাকেট বা ওষুধের পাতা সাথে করে হাসপাতালে নিয়ে যান, যাতে ডাক্তাররা বুঝতে পারেন কী খাওয়া হয়েছে।"
+    }
+   ]
+  },
+  {
+   "id": "head-injury",
+   "title_en": "Head injury",
+   "title_bn": "মাথায় আঘাত",
+   "source": "nhs-head-injury",
+   "specialties": [
+    "General Medicine",
+    "Neurology"
+   ],
+   "anchors": "hit his head, hit my head, hit her head, head injury, fell from",
+   "symptoms": "hit head head injury fell from roof fell from height fall bump on head knocked out vomiting after head injury drowsy after fall",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 if after a head injury the person was knocked out and has not woken, cannot stay awake, has a fit, fell from more than 1 metre or 5 stairs, has vision problems, clear fluid or blood from the ears or nose, new weakness, or trouble speaking or walking.",
+     "bn": "মাথায় আঘাতের পরে রোগী অজ্ঞান হয়ে আর না জাগলে, জেগে থাকতে না পারলে, খিঁচুনি হলে, ১ মিটার বা ৫ সিঁড়ির বেশি উঁচু থেকে পড়লে, দেখতে সমস্যা হলে, কান বা নাক দিয়ে পরিষ্কার তরল বা রক্ত পড়লে, নতুন দুর্বলতা হলে, বা কথা বলতে বা হাঁটতে কষ্ট হলে ৯৯৯-এ কল করুন।"
+    },
+    {
+     "section": "warning",
+     "en": "Get urgent medical advice if they keep vomiting, feel dizzy, take blood-thinning medicine, or are a child under 5.",
+     "bn": "বারবার বমি হলে, মাথা ঘুরলে, রক্ত পাতলা করার ওষুধ খেলে, বা ৫ বছরের কম বয়সী শিশু হলে জরুরি চিকিৎসা পরামর্শ নিন।"
+    },
+    {
+     "section": "self_care",
+     "en": "For a minor bump, hold a wrapped ice pack to it in short spells, rest, and have an adult stay with the person for the first 24 hours.",
+     "bn": "ছোট আঘাতে কাপড়ে মোড়ানো বরফ অল্প সময় করে চেপে ধরুন, বিশ্রাম নিন, এবং প্রথম ২৪ ঘণ্টা একজন প্রাপ্তবয়স্ক যেন রোগীর সাথে থাকেন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid alcohol, sleeping pills, driving and contact sports until fully recovered.",
+     "bn": "পুরোপুরি সুস্থ না হওয়া পর্যন্ত অ্যালকোহল, ঘুমের ওষুধ, গাড়ি চালানো ও ধাক্কাধাক্কির খেলা এড়িয়ে চলুন।"
+    }
+   ]
+  },
+  {
+   "id": "bleeding-wound",
+   "title_en": "Cuts and heavy bleeding",
+   "title_bn": "কেটে যাওয়া ও বেশি রক্তপাত",
+   "source": "nhs-cuts",
+   "specialties": [
+    "General Medicine"
+   ],
+   "anchors": "bleeding heavily, will not stop bleeding, deep cut, keeps bleeding",
+   "symptoms": "cut deep cut wound bleeding heavily bleeding a lot will not stop bleeding keeps bleeding knife blade glass accident graze",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 or go to a hospital emergency if bleeding will not stop, blood spurts out, the wound is very deep or large, something is stuck in it, or there is numbness near it.",
+     "bn": "রক্ত না থামলে, রক্ত ফিনকি দিয়ে বের হলে, ক্ষত খুব গভীর বা বড় হলে, ভেতরে কিছু ঢুকে থাকলে, বা আশপাশ অবশ লাগলে ৯৯৯-এ কল করুন বা হাসপাতালের জরুরি বিভাগে যান।"
+    },
+    {
+     "section": "self_care",
+     "en": "Press firmly on the wound with a clean cloth or bandage and raise the injured part above the level of the heart. If blood soaks through, add another layer on top.",
+     "bn": "পরিষ্কার কাপড় বা ব্যান্ডেজ দিয়ে ক্ষতের ওপর শক্ত করে চাপ দিন এবং আঘাতের জায়গাটা হৃৎপিণ্ডের চেয়ে উঁচুতে রাখুন। রক্তে ভিজে গেলে ওপরে আরেকটা স্তর দিন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Do not pull out anything stuck in the wound, such as glass; press around it instead.",
+     "bn": "ক্ষতে কাচের মতো কিছু ঢুকে থাকলে টেনে বের করবেন না; তার চারপাশে চাপ দিন।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor soon if the wound has dirt in it, is from an animal or human bite, or becomes red, swollen, more painful or produces pus; ask whether you need a tetanus injection.",
+     "bn": "ক্ষতে ময়লা থাকলে, প্রাণী বা মানুষের কামড়ে হলে, বা লাল, ফোলা, বেশি ব্যথা বা পুঁজ হলে শিগগির ডাক্তার দেখান; টিটেনাস টিকা লাগবে কি না জিজ্ঞেস করুন।"
+    }
+   ]
+  },
+  {
+   "id": "weight-loss-shaky",
+   "title_en": "Weight loss, shaking, heat intolerance",
+   "title_bn": "ওজন কমা, হাত কাঁপা, গরম সহ্য না হওয়া",
+   "source": "nhs-overactive-thyroid",
+   "specialties": [
+    "Endocrinology"
+   ],
+   "anchors": "bulging eyes, eyes bulging, heat intolerance",
+   "symptoms": "losing weight eat a lot hands shake trembling sweating feel hot heat sensitive nervous irritable racing heart bulging eyes neck swelling cannot sleep",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Get emergency help if these symptoms suddenly flare up and become severe: a sudden severe flare-up can be life-threatening.",
+     "bn": "এই লক্ষণগুলো হঠাৎ খুব বেড়ে গেলে জরুরি চিকিৎসা নিন: হঠাৎ তীব্রভাবে বেড়ে যাওয়া প্রাণঘাতী হতে পারে।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor: a simple blood test can check your hormone levels.",
+     "bn": "ডাক্তার দেখান: একটা সাধারণ রক্ত পরীক্ষায় আপনার হরমোনের মাত্রা দেখা যায়।"
+    },
+    {
+     "section": "ask",
+     "en": "Tell the doctor about weight loss, shaking, sweating, a racing heartbeat, trouble sleeping and any neck swelling.",
+     "bn": "ওজন কমা, হাত কাঁপা, ঘাম, বুক ধড়ফড়, ঘুমের সমস্যা এবং গলা ফোলা থাকলে ডাক্তারকে জানান।"
+    }
+   ]
+  },
+  {
+   "id": "tired-cold-weight-gain",
+   "title_en": "Tiredness, feeling cold, weight gain",
+   "title_bn": "ক্লান্তি, শীত লাগা, ওজন বাড়া",
+   "source": "nhs-underactive-thyroid",
+   "specialties": [
+    "Endocrinology"
+   ],
+   "anchors": "feel cold all the time, gaining weight",
+   "symptoms": "tired all the time feel cold cold all the time gaining weight weight increasing dry skin thinning hair hair loss constipated low mood slow sluggish heavy periods hoarse",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "See a doctor: a blood test can check your hormone levels, and the doctor may also feel your neck for swelling.",
+     "bn": "ডাক্তার দেখান: রক্ত পরীক্ষায় হরমোনের মাত্রা দেখা যায়, এবং ডাক্তার গলায় ফোলা আছে কি না দেখতে পারেন।"
+    },
+    {
+     "section": "ask",
+     "en": "Tell the doctor about tiredness, feeling cold, weight gain, constipation, low mood and dry skin or hair, and about any family history of hormone problems.",
+     "bn": "ক্লান্তি, শীত লাগা, ওজন বাড়া, কোষ্ঠকাঠিন্য, মন খারাপ, শুষ্ক ত্বক বা চুল, এবং পরিবারে হরমোনের সমস্যার ইতিহাস থাকলে ডাক্তারকে জানান।"
+    },
+    {
+     "section": "ask",
+     "en": "Tell the doctor if you are pregnant or planning a pregnancy.",
+     "bn": "আপনি গর্ভবতী হলে বা সন্তান নেওয়ার পরিকল্পনা থাকলে ডাক্তারকে জানান।"
+    }
+   ]
+  },
+  {
+   "id": "neck-swelling",
+   "title_en": "Swelling at the front of the neck",
+   "title_bn": "গলার সামনে ফোলা",
+   "source": "nhs-goitre",
+   "specialties": [
+    "Endocrinology",
+    "ENT"
+   ],
+   "anchors": "swelling in the front of my neck, neck swelling, swollen neck, neck looks swollen",
+   "symptoms": "swelling front of neck neck swelling swollen neck lump in neck something stuck in throat difficulty swallowing hoarse cough",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 or go to a hospital emergency if you have trouble breathing or a wheezing noise when you breathe.",
+     "bn": "শ্বাস নিতে কষ্ট হলে বা শ্বাসের সময় শোঁ শোঁ শব্দ হলে ৯৯৯-এ কল করুন বা হাসপাতালের জরুরি বিভাগে যান।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor to have the swelling checked; it is usually not serious but should be looked at.",
+     "bn": "ফোলাটা পরীক্ষা করাতে ডাক্তার দেখান; সাধারণত এটা গুরুতর নয়, তবে দেখানো উচিত।"
+    },
+    {
+     "section": "ask",
+     "en": "Tell the doctor about any cough, hoarse voice or trouble swallowing.",
+     "bn": "কাশি, গলা বসে যাওয়া বা গিলতে কষ্ট হলে ডাক্তারকে জানান।"
+    }
+   ]
+  },
+  {
+   "id": "irregular-periods",
+   "title_en": "Irregular periods and extra hair",
+   "title_bn": "অনিয়মিত মাসিক ও অতিরিক্ত লোম",
+   "source": "nhs-pmos",
+   "specialties": [
+    "Endocrinology"
+   ],
+   "anchors": "irregular periods, periods are irregular, extra hair on my face, periods come only",
+   "symptoms": "irregular periods missed periods long gaps between periods extra hair face hair excess hair hair growth acne oily skin weight gain difficulty getting pregnant dark skin patches",
+   "passages": [
+    {
+     "section": "self_care",
+     "en": "Eat a healthy, balanced diet, exercise regularly, and try to lose weight if you are overweight.",
+     "bn": "স্বাস্থ্যকর সুষম খাবার খান, নিয়মিত ব্যায়াম করুন, এবং ওজন বেশি হলে কমানোর চেষ্টা করুন।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if your periods are irregular, you have extra hair growth, or the symptoms affect your daily life or relationships.",
+     "bn": "মাসিক অনিয়মিত হলে, অতিরিক্ত লোম গজালে, বা এই লক্ষণগুলো দৈনন্দিন জীবন বা সম্পর্কে প্রভাব ফেললে ডাক্তার দেখান।"
+    },
+    {
+     "section": "ask",
+     "en": "Tell the doctor if you are trying to get pregnant, or if the symptoms affect your mood.",
+     "bn": "সন্তান নেওয়ার চেষ্টা করলে, বা এই লক্ষণে মন খারাপ থাকলে ডাক্তারকে জানান।"
+    }
+   ]
+  },
+  {
+   "id": "indigestion",
+   "title_en": "Upper stomach pain after eating",
+   "title_bn": "খাওয়ার পর পেটের ওপরের দিকে ব্যথা",
+   "source": "nhs-indigestion",
+   "specialties": [
+    "Gastroenterology"
+   ],
+   "anchors": "upper stomach, after eating, after meals",
+   "symptoms": "upper stomach pain upper abdomen burning pain after eating after meals full bloated nausea vomit after meals burping indigestion gastric acidity",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Get urgent medical help if you have difficulty swallowing, blood in your vomit or stool, or pain that is worse than usual or not improving.",
+     "bn": "গিলতে কষ্ট হলে, বমি বা পায়খানায় রক্ত গেলে, বা ব্যথা আগের চেয়ে বেশি হলে বা না কমলে জরুরি চিকিৎসা নিন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Cut down on rich, spicy and fatty food, alcohol, tea, coffee and cola, and raise your head and shoulders in bed.",
+     "bn": "তেল-মসলাযুক্ত ও চর্বিযুক্ত খাবার, অ্যালকোহল, চা, কফি ও কোলা কমান, এবং বিছানায় মাথা ও কাঁধ একটু উঁচু করে শোন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid eating in the 3 to 4 hours before bed, smoking, and painkillers such as ibuprofen or aspirin unless a doctor prescribed them.",
+     "bn": "ঘুমানোর ৩ থেকে ৪ ঘণ্টা আগে খাওয়া, ধূমপান, এবং ডাক্তার না দিলে আইবুপ্রোফেন বা অ্যাসপিরিনের মতো ব্যথার ওষুধ এড়িয়ে চলুন।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if it keeps coming back, or you also have weight loss, repeated vomiting or a lump in the stomach.",
+     "bn": "বারবার হলে, বা এর সাথে ওজন কমা, বারবার বমি বা পেটে চাকা থাকলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "bloating",
+   "title_en": "Bloating and gas",
+   "title_bn": "পেট ফাঁপা ও গ্যাস",
+   "source": "nhs-bloating",
+   "specialties": [
+    "Gastroenterology"
+   ],
+   "anchors": "bloated, bloating, gas after",
+   "symptoms": "bloated bloating gas wind farting tummy full swollen tummy rumbling after every meal",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 or go to a hospital emergency if bloating comes with sudden severe stomach pain, vomiting blood or vomit like coffee grounds, or severe trouble breathing.",
+     "bn": "পেট ফাঁপার সাথে হঠাৎ তীব্র পেটব্যথা, রক্তবমি বা কফির গুঁড়ার মতো বমি, বা তীব্র শ্বাসকষ্ট হলে ৯৯৯-এ কল করুন বা হাসপাতালের জরুরি বিভাগে যান।"
+    },
+    {
+     "section": "self_care",
+     "en": "Eat smaller meals more often, chew with your mouth closed, drink plenty of water and exercise regularly.",
+     "bn": "অল্প অল্প করে বারবার খান, মুখ বন্ধ রেখে চিবান, প্রচুর পানি পান করুন এবং নিয়মিত ব্যায়াম করুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid fizzy drinks, alcohol, caffeine, foods that cause gas such as beans and cabbage, and large meals late at night.",
+     "bn": "কোমল পানীয়, অ্যালকোহল, ক্যাফেইন, ডাল-বাঁধাকপির মতো গ্যাস হয় এমন খাবার, এবং রাতে দেরিতে ভারী খাবার এড়িয়ে চলুন।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if bloating is frequent, does not go away, or comes with weight loss or blood in your stool.",
+     "bn": "ঘন ঘন পেট ফাঁপলে, না সারলে, বা এর সাথে ওজন কমা বা পায়খানায় রক্ত থাকলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "constipation",
+   "title_en": "Constipation",
+   "title_bn": "কোষ্ঠকাঠিন্য",
+   "source": "nhs-constipation",
+   "specialties": [
+    "Gastroenterology"
+   ],
+   "anchors": "not passed stool, hard stool, constipated, constipation",
+   "symptoms": "constipated constipation not passed stool hard stool dry stool straining toilet not emptied bowels fewer times",
+   "passages": [
+    {
+     "section": "self_care",
+     "en": "Slowly add more fibre (fruit, vegetables, oats), drink plenty of fluids, walk daily and keep a regular toilet routine.",
+     "bn": "ধীরে ধীরে আঁশযুক্ত খাবার (ফল, সবজি, ওটস) বাড়ান, প্রচুর তরল পান করুন, প্রতিদিন হাঁটুন এবং নিয়মিত টয়লেটে যাওয়ার অভ্যাস করুন।"
+    },
+    {
+     "section": "self_care",
+     "en": "On the toilet, rest your feet on a low stool so your knees are above your hips.",
+     "bn": "টয়লেটে বসার সময় পায়ের নিচে একটা নিচু টুল রাখুন, যাতে হাঁটু কোমরের চেয়ে উঁচুতে থাকে।"
+    },
+    {
+     "section": "avoid",
+     "en": "Do not ignore the urge to go, and do not stop a prescribed medicine without talking to your doctor.",
+     "bn": "পায়খানার বেগ চেপে রাখবেন না, এবং ডাক্তারের সাথে কথা না বলে দেওয়া ওষুধ বন্ধ করবেন না।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if it is not improving, keeps happening, or comes with blood in the stool, weight loss, tummy pain or tiredness.",
+     "bn": "ভালো না হলে, বারবার হলে, বা এর সাথে পায়খানায় রক্ত, ওজন কমা, পেটব্যথা বা ক্লান্তি থাকলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "rectal-bleeding",
+   "title_en": "Blood when passing stool",
+   "title_bn": "পায়খানার সাথে রক্ত",
+   "source": "nhs-rectal-bleeding",
+   "specialties": [
+    "Gastroenterology"
+   ],
+   "anchors": "blood when i pass stool, blood on toilet paper, black stool",
+   "symptoms": "blood in stool bloody stool blood toilet paper red blood poo black stool dark stool bleeding from bottom bloody diarrhoea",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 or go to a hospital emergency if the bleeding will not stop or there is a lot of blood or large clots.",
+     "bn": "রক্তপাত না থামলে বা অনেক রক্ত বা বড় রক্তের চাকা গেলে ৯৯৯-এ কল করুন বা হাসপাতালের জরুরি বিভাগে যান।"
+    },
+    {
+     "section": "warning",
+     "en": "Get urgent medical help the same day for black or dark red stool, or bloody diarrhoea.",
+     "bn": "কালো বা গাঢ় লাল পায়খানা, বা রক্তমিশ্রিত পাতলা পায়খানা হলে সেদিনই জরুরি চিকিৎসা নিন।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if there has been blood in your stool for 3 weeks, your stool has changed, or you also have tummy pain, tiredness or weight loss.",
+     "bn": "৩ সপ্তাহ ধরে পায়খানায় রক্ত গেলে, পায়খানার ধরন বদলে গেলে, বা এর সাথে পেটব্যথা, ক্লান্তি বা ওজন কমা থাকলে ডাক্তার দেখান।"
+    },
+    {
+     "section": "avoid",
+     "en": "Do not try to work out the cause yourself; get it checked.",
+     "bn": "নিজে নিজে কারণ ঠিক করার চেষ্টা করবেন না; পরীক্ষা করান।"
+    }
+   ]
+  },
+  {
+   "id": "right-upper-pain",
+   "title_en": "Pain under the right ribs",
+   "title_bn": "ডান পাঁজরের নিচে ব্যথা",
+   "source": "nhs-gallstones",
+   "specialties": [
+    "Gastroenterology"
+   ],
+   "anchors": "right side of my belly, under my right ribs, right upper",
+   "symptoms": "pain right side belly under right ribs right upper abdomen oily food fatty food pain after eating lasts hours vomiting",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 or go to a hospital emergency for sudden severe tummy pain, pain spreading to the back with vomiting, a high temperature with shivering, or yellow skin or eyes.",
+     "bn": "হঠাৎ তীব্র পেটব্যথা, বমির সাথে পিঠে ছড়িয়ে পড়া ব্যথা, কাঁপুনিসহ বেশি জ্বর, বা ত্বক বা চোখ হলুদ হলে ৯৯৯-এ কল করুন বা হাসপাতালের জরুরি বিভাগে যান।"
+    },
+    {
+     "section": "warning",
+     "en": "Get urgent medical help the same day if tummy pain lasts longer than 30 minutes.",
+     "bn": "পেটব্যথা ৩০ মিনিটের বেশি থাকলে সেদিনই জরুরি চিকিৎসা নিন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Avoid the foods that bring on the pain, and follow a low-fat diet.",
+     "bn": "যেসব খাবারে ব্যথা ওঠে সেগুলো এড়িয়ে চলুন, এবং কম চর্বিযুক্ত খাবার খান।"
+    }
+   ]
+  },
+  {
+   "id": "acid-reflux",
+   "title_en": "Heartburn and acid coming up",
+   "title_bn": "বুক জ্বালা ও টক পানি ওঠা",
+   "source": "nhs-heartburn",
+   "specialties": [
+    "Gastroenterology"
+   ],
+   "anchors": "acid coming up, heartburn, burning in my chest, sour taste",
+   "symptoms": "acid coming up throat heartburn burning chest after meal sour taste mouth reflux worse lying down at night hiccups",
+   "passages": [
+    {
+     "section": "self_care",
+     "en": "Eat smaller meals more often, and raise the head end of the bed by about 10 to 20 cm (extra pillows can make it worse).",
+     "bn": "অল্প অল্প করে বারবার খান, এবং খাটের মাথার দিক প্রায় ১০ থেকে ২০ সেমি উঁচু করুন (বাড়তি বালিশে সমস্যা বাড়তে পারে)।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid foods that trigger it, such as coffee, fatty or spicy food and alcohol, and do not eat in the 3 to 4 hours before bed.",
+     "bn": "যেসব খাবারে সমস্যা হয়, যেমন কফি, চর্বি বা ঝাল খাবার ও অ্যালকোহল, এড়িয়ে চলুন, এবং ঘুমানোর ৩ থেকে ৪ ঘণ্টা আগে খাবেন না।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid tight clothes around the waist and smoking.",
+     "bn": "কোমরে আঁটসাঁট কাপড় ও ধূমপান এড়িয়ে চলুন।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if you have it most days, it is not helped by these changes, or food gets stuck, you are often sick, or you lose weight.",
+     "bn": "প্রায় প্রতিদিন হলে, এসব পরিবর্তনে উপকার না হলে, বা খাবার আটকে যায়, প্রায়ই বমি হয়, বা ওজন কমে গেলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "hearing-voices",
+   "title_en": "Hearing or seeing things others do not",
+   "title_bn": "অন্যরা যা শোনে না তা শোনা",
+   "source": "nhs-psychosis",
+   "specialties": [
+    "Mental Health"
+   ],
+   "anchors": "hear voices, hears things, following him, plotting",
+   "symptoms": "hear voices hearing voices hears things seeing things not there believes people following plotting against strange beliefs confused speech",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "If the person is at risk of harming themselves or others, take them to a hospital emergency if they agree, or call 999.",
+     "bn": "রোগী নিজের বা অন্যের ক্ষতি করার ঝুঁকিতে থাকলে, রাজি হলে তাঁকে হাসপাতালের জরুরি বিভাগে নিয়ে যান, অথবা ৯৯৯-এ কল করুন।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor straight away: getting help early works better.",
+     "bn": "দেরি না করে ডাক্তার দেখান: যত তাড়াতাড়ি সাহায্য নেওয়া যায়, তত ভালো কাজ হয়।"
+    },
+    {
+     "section": "ask",
+     "en": "If you are worried about someone else, contact their doctor or mental health worker.",
+     "bn": "অন্য কাউকে নিয়ে চিন্তিত হলে তাঁর ডাক্তার বা মানসিক স্বাস্থ্যকর্মীর সাথে যোগাযোগ করুন।"
+    }
+   ]
+  },
+  {
+   "id": "repeated-thoughts",
+   "title_en": "Unwanted thoughts and repeated actions",
+   "title_bn": "অবাঞ্ছিত চিন্তা ও বারবার একই কাজ",
+   "source": "nhs-ocd",
+   "specialties": [
+    "Mental Health"
+   ],
+   "anchors": "again and again, cannot stop checking, many times before, wash my hands",
+   "symptoms": "wash hands again and again checking locks checking door many times cannot stop repeated thoughts unwanted thoughts urges counting cleaning",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "See a doctor if unwanted thoughts or repeated actions keep coming back and affect your daily life; talking therapy can help.",
+     "bn": "অবাঞ্ছিত চিন্তা বা একই কাজ বারবার করা ফিরে ফিরে এলে এবং দৈনন্দিন জীবনে সমস্যা করলে ডাক্তার দেখান; কথা বলে চিকিৎসা (থেরাপি) সাহায্য করতে পারে।"
+    },
+    {
+     "section": "ask",
+     "en": "Ask about a referral to a mental health team: this usually does not get better without proper treatment and support.",
+     "bn": "মানসিক স্বাস্থ্য দলের কাছে পাঠানোর কথা জিজ্ঞেস করুন: সঠিক চিকিৎসা ও সহায়তা ছাড়া এটা সাধারণত ভালো হয় না।"
+    },
+    {
+     "section": "self_care",
+     "en": "A support group or talking with others who have the same problem can help.",
+     "bn": "সহায়তা দল বা একই সমস্যায় থাকা মানুষের সাথে কথা বলা উপকারী হতে পারে।"
+    }
+   ]
+  },
+  {
+   "id": "grief",
+   "title_en": "Grief after a death",
+   "title_bn": "প্রিয়জন হারানোর শোক",
+   "source": "nhs-grief",
+   "specialties": [
+    "Mental Health"
+   ],
+   "anchors": "died, passed away, since my mother died, death",
+   "symptoms": "died passed away death lost my mother father husband wife child grief grieving cannot stop crying low since numb guilt anger",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "If you or someone you know is in a mental health crisis or has thoughts of suicide, get urgent help right away.",
+     "bn": "আপনি বা পরিচিত কেউ মানসিক সংকটে থাকলে বা আত্মহত্যার চিন্তা আসলে এখনই জরুরি সাহায্য নিন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Talk about your feelings with someone you trust, eat regular meals, exercise and set small goals.",
+     "bn": "বিশ্বস্ত কারও সাথে মনের কথা বলুন, নিয়মিত খাবার খান, ব্যায়াম করুন এবং ছোট ছোট লক্ষ্য ঠিক করুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid using alcohol, cigarettes or drugs to cope.",
+     "bn": "সামলে ওঠার জন্য অ্যালকোহল, সিগারেট বা মাদকের আশ্রয় নেবেন না।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if you are struggling to cope, or your low mood has lasted more than 2 weeks.",
+     "bn": "সামলাতে কষ্ট হলে, বা মন খারাপ ২ সপ্তাহের বেশি থাকলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "numb-feet",
+   "title_en": "Numbness and tingling in hands or feet",
+   "title_bn": "হাত-পায়ে অবশ ভাব ও ঝিনঝিন",
+   "source": "nhs-neuropathy",
+   "specialties": [
+    "Neurology",
+    "Endocrinology"
+   ],
+   "anchors": "tingling in my feet, numb feet, feet burn, numbness in feet",
+   "symptoms": "numbness tingling feet hands numb feet pins and needles burning feet shooting pain loss of balance foot wound not healing",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Get urgent medical help if the numbness or tingling started suddenly, or a foot wound is not healing, has pus, or the skin around it is hot, red or swollen.",
+     "bn": "অবশ ভাব বা ঝিনঝিন হঠাৎ শুরু হলে, বা পায়ের কোনো ক্ষত না শুকালে, পুঁজ হলে, বা চারপাশের ত্বক গরম, লাল বা ফোলা হলে জরুরি চিকিৎসা নিন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Check your feet every day: you may not feel a cut or blister.",
+     "bn": "প্রতিদিন পা পরীক্ষা করুন: কাটা বা ফোসকা হলেও আপনি টের নাও পেতে পারেন।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor about these symptoms, and say if you have high blood sugar or drink a lot of alcohol.",
+     "bn": "এই লক্ষণ নিয়ে ডাক্তার দেখান, এবং রক্তে শর্করা বেশি থাকলে বা বেশি অ্যালকোহল পান করলে জানান।"
+    }
+   ]
+  },
+  {
+   "id": "shaking-hands",
+   "title_en": "Shaking hands",
+   "title_bn": "হাত কাঁপা",
+   "source": "nhs-tremor",
+   "specialties": [
+    "Neurology"
+   ],
+   "anchors": "hands tremble, hand shakes, shaking hands, hands shake",
+   "symptoms": "hands tremble trembling hand shakes shaking hands shaky hold a cup write tremor",
+   "passages": [
+    {
+     "section": "avoid",
+     "en": "Tea, coffee, cola, alcohol, smoking, stress and tiredness can make shaking worse.",
+     "bn": "চা, কফি, কোলা, অ্যালকোহল, ধূমপান, মানসিক চাপ ও ক্লান্তিতে হাত কাঁপা বাড়তে পারে।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if the shaking is getting worse or affects daily tasks.",
+     "bn": "হাত কাঁপা বাড়তে থাকলে বা দৈনন্দিন কাজে অসুবিধা হলে ডাক্তার দেখান।"
+    },
+    {
+     "section": "ask",
+     "en": "Tell the doctor which medicines you take, and do not stop a prescribed medicine without asking.",
+     "bn": "আপনি কোন ওষুধ খান ডাক্তারকে জানান, এবং জিজ্ঞেস না করে দেওয়া ওষুধ বন্ধ করবেন না।"
+    }
+   ]
+  },
+  {
+   "id": "weight-loss",
+   "title_en": "Losing weight without trying",
+   "title_bn": "চেষ্টা ছাড়াই ওজন কমা",
+   "source": "nhs-weight-loss",
+   "specialties": [
+    "Oncology",
+    "Endocrinology",
+    "Gastroenterology"
+   ],
+   "anchors": "weight without trying, without trying, without dieting",
+   "symptoms": "weightloss without trying without dieting losing weight feel weak noappetite thin",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "See a doctor if you keep losing weight without changing what you eat or how active you are.",
+     "bn": "খাওয়াদাওয়া বা চলাফেরা না বদলেও ওজন কমতে থাকলে ডাক্তার দেখান।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor as soon as possible if weight loss comes with other symptoms.",
+     "bn": "ওজন কমার সাথে অন্য কোনো লক্ষণ থাকলে যত তাড়াতাড়ি সম্ভব ডাক্তার দেখান।"
+    },
+    {
+     "section": "ask",
+     "en": "Tell the doctor about recent stress, your appetite, your mood and any medicines you take.",
+     "bn": "সাম্প্রতিক মানসিক চাপ, খাওয়ার রুচি, মনের অবস্থা এবং যেসব ওষুধ খান সেগুলো ডাক্তারকে জানান।"
+    }
+   ]
+  },
+  {
+   "id": "mouth-sore",
+   "title_en": "Mouth sore or patch that will not heal",
+   "title_bn": "মুখে ঘা বা দাগ যা সারছে না",
+   "source": "nhs-mouth",
+   "specialties": [
+    "Oncology",
+    "ENT"
+   ],
+   "anchors": "sore in my mouth, mouth ulcer, patch in my mouth, white patch in mouth",
+   "symptoms": "mouth ulcer sore in mouth not healed white patch red patch mouth lump lip lump mouth pain betel paan tobacco",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "See a doctor or dentist about a mouth ulcer lasting more than 3 weeks, a red or white patch, a lump in the mouth or neck, or mouth pain that does not go away.",
+     "bn": "মুখের ঘা ৩ সপ্তাহের বেশি থাকলে, লাল বা সাদা দাগ হলে, মুখ বা গলায় চাকা হলে, বা মুখের ব্যথা না সারলে ডাক্তার বা ডেন্টিস্ট দেখান।"
+    },
+    {
+     "section": "avoid",
+     "en": "Stop smoking and stop chewing tobacco, betel nut (supari) or paan, and cut down on alcohol.",
+     "bn": "ধূমপান ছাড়ুন, তামাক, সুপারি বা পান খাওয়া বন্ধ করুন, এবং অ্যালকোহল কমান।"
+    },
+    {
+     "section": "ask",
+     "en": "These signs often have a simple cause, but they should still be checked.",
+     "bn": "এসব লক্ষণের প্রায়ই সাধারণ কারণ থাকে, তবুও পরীক্ষা করানো উচিত।"
+    }
+   ]
+  },
+  {
+   "id": "coughing-blood",
+   "title_en": "Coughing up blood",
+   "title_bn": "কাশির সাথে রক্ত",
+   "source": "nhs-coughing-blood",
+   "specialties": [
+    "Pulmonology",
+    "Oncology"
+   ],
+   "anchors": "coughing blood, blood in my phlegm, cough up blood",
+   "symptoms": "haemoptysis coughing blood blood in phlegm blood in sputum cough up blood",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 or go to a hospital emergency if you cough up more than a few spots or streaks of blood, or also have trouble breathing, a very fast heartbeat, or chest or upper back pain.",
+     "bn": "কয়েক ফোঁটা বা দাগের বেশি রক্ত উঠলে, অথবা সাথে শ্বাসকষ্ট, খুব দ্রুত হৃদ্‌স্পন্দন, বা বুকে বা পিঠের ওপরের দিকে ব্যথা থাকলে ৯৯৯-এ কল করুন বা হাসপাতালের জরুরি বিভাগে যান।"
+    },
+    {
+     "section": "warning",
+     "en": "Get urgent medical help the same day for even a few small spots or streaks of blood in your phlegm.",
+     "bn": "কফে অল্প কয়েক ফোঁটা বা দাগ রক্ত দেখলেও সেদিনই জরুরি চিকিৎসা নিন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Do not drive yourself to the hospital.",
+     "bn": "নিজে গাড়ি চালিয়ে হাসপাতালে যাবেন না।"
+    }
+   ]
+  },
+  {
+   "id": "bowel-changes",
+   "title_en": "Change in bowel habits",
+   "title_bn": "পায়খানার অভ্যাসে পরিবর্তন",
+   "source": "nhs-bowel",
+   "specialties": [
+    "Oncology",
+    "Gastroenterology"
+   ],
+   "anchors": "stool has changed, bowel habits, stool changed",
+   "symptoms": "stool changed change in bowel habit pooing more often looser stool feel need to go after going tummy lump weightloss noappetite tired breathless",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "See a doctor about a change in your stool that is unusual for you, needing to go more or less often, blood in the stool, a tummy lump, or weight loss without trying.",
+     "bn": "পায়খানার ধরনে অস্বাভাবিক পরিবর্তন, আগের চেয়ে বেশি বা কম যাওয়া, পায়খানায় রক্ত, পেটে চাকা, বা চেষ্টা ছাড়াই ওজন কমলে ডাক্তার দেখান।"
+    },
+    {
+     "section": "warning",
+     "en": "Call 999 or go to a hospital emergency if bleeding will not stop or there is a lot of blood.",
+     "bn": "রক্তপাত না থামলে বা অনেক রক্ত গেলে ৯৯৯-এ কল করুন বা হাসপাতালের জরুরি বিভাগে যান।"
+    },
+    {
+     "section": "ask",
+     "en": "These symptoms often have other causes, but finding a problem early makes it easier to treat.",
+     "bn": "এই লক্ষণের প্রায়ই অন্য কারণ থাকে, তবে সমস্যা আগে ধরা পড়লে চিকিৎসা সহজ হয়।"
+    }
+   ]
+  },
+  {
+   "id": "red-sticky-eye",
+   "title_en": "Red, sticky, itchy eyes",
+   "title_bn": "চোখ লাল, পিচুটি ও চুলকানি",
+   "source": "nhs-conjunctivitis",
+   "specialties": [
+    "Ophthalmology"
+   ],
+   "anchors": "sticky discharge, red eye, eyes stuck together, pink eye",
+   "symptoms": "red eye red eyes sticky discharge sticky eyes eyes stuck together gritty itchy eyes watering pus on eyelashes pink eye",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Get urgent medical help for eye pain, sensitivity to light, changes in vision, a very red eye, or red sticky eyes in a baby under 1 month.",
+     "bn": "চোখে ব্যথা, আলো সহ্য না হওয়া, দৃষ্টিতে পরিবর্তন, খুব লাল চোখ, বা ১ মাসের কম বয়সী শিশুর চোখ লাল ও পিচুটিযুক্ত হলে জরুরি চিকিৎসা নিন।"
+    },
+    {
+     "section": "self_care",
+     "en": "Clean the eyelids with boiled water that has cooled, using a fresh cotton pad for each eye, and hold a cold, clean cloth on the eyes.",
+     "bn": "ফুটিয়ে ঠান্ডা করা পানি দিয়ে চোখের পাতা পরিষ্কার করুন, প্রতি চোখে আলাদা পরিষ্কার তুলা ব্যবহার করুন, এবং চোখে ঠান্ডা পরিষ্কার কাপড় চেপে রাখুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Do not rub your eyes, share towels or pillows, or wear contact lenses until it is better.",
+     "bn": "ভালো না হওয়া পর্যন্ত চোখ ঘষবেন না, তোয়ালে বা বালিশ ভাগাভাগি করবেন না, এবং কন্টাক্ট লেন্স পরবেন না।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if it lasts more than 7 days.",
+     "bn": "৭ দিনের বেশি থাকলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "floaters-flashes",
+   "title_en": "Floaters and flashes",
+   "title_bn": "চোখে ভাসমান দাগ ও আলোর ঝলক",
+   "source": "nhs-floaters",
+   "specialties": [
+    "Ophthalmology"
+   ],
+   "anchors": "flashes of light, floating spots, floaters, black dots floating",
+   "symptoms": "flashes of light floating spots floaters black dots cobwebs squiggly lines curtain shadow over vision",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Get your eyes checked urgently the same day if floaters or flashes are new or suddenly increase, or you see a dark curtain or shadow over your vision.",
+     "bn": "ভাসমান দাগ বা আলোর ঝলক নতুন হলে বা হঠাৎ বেড়ে গেলে, অথবা দৃষ্টির ওপর কালো পর্দা বা ছায়া দেখলে সেদিনই জরুরি ভিত্তিতে চোখ পরীক্ষা করান।"
+    },
+    {
+     "section": "warning",
+     "en": "Quick treatment matters: a problem at the back of the eye can cause permanent loss of sight if not treated fast.",
+     "bn": "দ্রুত চিকিৎসা জরুরি: চোখের পেছনের সমস্যার দ্রুত চিকিৎসা না হলে দৃষ্টি স্থায়ীভাবে হারাতে পারে।"
+    },
+    {
+     "section": "ask",
+     "en": "Floaters you have had for a long time are common and usually harmless; an eye check can confirm this.",
+     "bn": "অনেক দিনের পুরোনো ভাসমান দাগ সাধারণ এবং বেশিরভাগ সময় ক্ষতিকর নয়; চোখ পরীক্ষা করে নিশ্চিত হওয়া যায়।"
+    }
+   ]
+  },
+  {
+   "id": "dry-eyes",
+   "title_en": "Dry, gritty eyes",
+   "title_bn": "চোখ শুকনো ও খচখচে",
+   "source": "nhs-dry-eyes",
+   "specialties": [
+    "Ophthalmology"
+   ],
+   "anchors": "dry eyes, eyes are dry, gritty eyes, eyes feel gritty",
+   "symptoms": "dry eyes gritty burning eyes computer laptop tired eyes watery eyes sore eyes",
+   "passages": [
+    {
+     "section": "self_care",
+     "en": "Take regular breaks from screens, keep the screen just below eye level, and clean your eyelids daily with a warm (not hot) cloth.",
+     "bn": "নিয়মিত স্ক্রিন থেকে বিরতি নিন, স্ক্রিন চোখের লেভেলের সামান্য নিচে রাখুন, এবং প্রতিদিন কুসুম গরম (বেশি গরম নয়) কাপড় দিয়ে চোখের পাতা পরিষ্কার করুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Avoid smoky places, dry, dusty or air-conditioned rooms for long periods, and heavy drinking.",
+     "bn": "ধোঁয়াময় জায়গা, দীর্ঘ সময় শুষ্ক, ধুলাময় বা এসি ঘরে থাকা, এবং অতিরিক্ত মদ্যপান এড়িয়ে চলুন।"
+    },
+    {
+     "section": "warning",
+     "en": "Go to a hospital emergency if you have vision changes, pain when looking at light, a very red eye with headache and vomiting, or something stuck in the eye.",
+     "bn": "দৃষ্টিতে পরিবর্তন, আলোর দিকে তাকালে ব্যথা, মাথাব্যথা ও বমির সাথে খুব লাল চোখ, বা চোখে কিছু আটকে গেলে হাসপাতালের জরুরি বিভাগে যান।"
+    },
+    {
+     "section": "ask",
+     "en": "See an eye doctor if dry eyes continue after a few weeks of home care.",
+     "bn": "কয়েক সপ্তাহ ঘরোয়া যত্নের পরেও চোখ শুকনো থাকলে চোখের ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "eye-injury",
+   "title_en": "Something in the eye or eye injury",
+   "title_bn": "চোখে কিছু পড়া বা আঘাত",
+   "source": "nhs-eye-injury",
+   "specialties": [
+    "Ophthalmology",
+    "General Medicine"
+   ],
+   "anchors": "went into my eye, splashed into my eye, something in my eye, chemical in eye",
+   "symptoms": "something in eye went into my eye splashed chemical eye injury hit in the eye dust in eye painful eye",
+   "passages": [
+    {
+     "section": "self_care",
+     "en": "Rinse the eye with plenty of clean, lukewarm water for at least 20 minutes, holding the eye open. For a strong chemical, keep rinsing while you wait for help.",
+     "bn": "চোখ খোলা রেখে অন্তত ২০ মিনিট প্রচুর পরিষ্কার কুসুম গরম পানি দিয়ে ধুয়ে নিন। কড়া রাসায়নিক হলে সাহায্য না আসা পর্যন্ত ধুতে থাকুন।"
+    },
+    {
+     "section": "warning",
+     "en": "Call 999 or go to a hospital emergency for a strong chemical or a sharp object in the eye, something hitting the eye at speed, changes in sight, severe pain, or blood or pus from the eye.",
+     "bn": "চোখে কড়া রাসায়নিক বা ধারালো কিছু ঢুকলে, জোরে কিছু লাগলে, দেখায় পরিবর্তন হলে, তীব্র ব্যথা হলে, বা চোখ থেকে রক্ত বা পুঁজ বের হলে ৯৯৯-এ কল করুন বা হাসপাতালের জরুরি বিভাগে যান।"
+    },
+    {
+     "section": "avoid",
+     "en": "Do not try to remove anything stuck in the eye, and do not rub it.",
+     "bn": "চোখে আটকে থাকা কিছু বের করার চেষ্টা করবেন না, এবং চোখ ঘষবেন না।"
+    },
+    {
+     "section": "ask",
+     "en": "Take the chemical's container with you: the label helps the doctors.",
+     "bn": "রাসায়নিকের বোতল সাথে নিয়ে যান: লেবেল দেখে ডাক্তারদের সুবিধা হয়।"
+    }
+   ]
+  },
+  {
+   "id": "eyelid-lump",
+   "title_en": "Painful lump on the eyelid",
+   "title_bn": "চোখের পাতায় ব্যথাযুক্ত গোটা",
+   "source": "nhs-stye",
+   "specialties": [
+    "Ophthalmology"
+   ],
+   "anchors": "eyelid is swollen, lump on my eyelid, bump on eyelid",
+   "symptoms": "eyelid swollen lump on eyelid bump eyelid painful red eyelid small painful bump",
+   "passages": [
+    {
+     "section": "self_care",
+     "en": "Hold a clean, warm cloth against the eye for 5 to 10 minutes, a few times a day.",
+     "bn": "দিনে কয়েকবার ৫ থেকে ১০ মিনিট পরিষ্কার কুসুম গরম কাপড় চোখের ওপর চেপে ধরুন।"
+    },
+    {
+     "section": "avoid",
+     "en": "Do not burst it or pull out an eyelash yourself, and do not share towels; avoid eye make-up and contact lenses until it heals.",
+     "bn": "নিজে ফাটাবেন না বা চোখের পাপড়ি টেনে তুলবেন না, এবং তোয়ালে ভাগাভাগি করবেন না; না সারা পর্যন্ত চোখের মেকআপ ও কন্টাক্ট লেন্স এড়িয়ে চলুন।"
+    },
+    {
+     "section": "warning",
+     "en": "Get urgent medical help if it is very painful or swollen, affects your vision, or the redness spreads to the eye or eyelid.",
+     "bn": "খুব ব্যথা বা ফোলা হলে, দৃষ্টিতে সমস্যা হলে, বা লালচে ভাব চোখে বা পুরো পাতায় ছড়ালে জরুরি চিকিৎসা নিন।"
+    },
+    {
+     "section": "ask",
+     "en": "See a doctor if it has not improved within a few weeks.",
+     "bn": "কয়েক সপ্তাহে ভালো না হলে ডাক্তার দেখান।"
+    }
+   ]
+  },
+  {
+   "id": "squint",
+   "title_en": "Eyes not looking the same way",
+   "title_bn": "দুই চোখ একদিকে না তাকানো",
+   "source": "nhs-squint",
+   "specialties": [
+    "Ophthalmology"
+   ],
+   "anchors": "same direction, eye turns, cross eyed, eyes do not look",
+   "symptoms": "eyes not same direction eye turns inward outward cross eyed squint child eyes baby eye turning double vision",
+   "passages": [
+    {
+     "section": "ask",
+     "en": "Take a child to a doctor or eye specialist if one eye turns all the time, or comes and goes after 3 months of age.",
+     "bn": "শিশুর একটি চোখ সবসময় অন্যদিকে ঘুরে থাকলে, বা ৩ মাস বয়সের পরও মাঝে মাঝে হলে ডাক্তার বা চোখের বিশেষজ্ঞ দেখান।"
+    },
+    {
+     "section": "ask",
+     "en": "Early treatment matters: vision problems may become permanent if not treated while the child is young.",
+     "bn": "আগে চিকিৎসা জরুরি: শিশু ছোট থাকতে চিকিৎসা না হলে দৃষ্টির সমস্যা স্থায়ী হয়ে যেতে পারে।"
+    },
+    {
+     "section": "ask",
+     "en": "Adults who develop a turned eye or double vision later in life should also see a doctor.",
+     "bn": "বড় বয়সে চোখ বাঁকা হয়ে গেলে বা একটা জিনিস দুটো দেখলে প্রাপ্তবয়স্কদেরও ডাক্তার দেখানো উচিত।"
+    }
+   ]
+  },
+  {
+   "id": "sudden-vision-loss",
+   "title_en": "Sudden loss of vision",
+   "title_bn": "হঠাৎ দৃষ্টি হারানো",
+   "source": "nhs-vision-loss",
+   "specialties": [
+    "Ophthalmology"
+   ],
+   "anchors": "lost vision, cannot see, suddenly lost vision, vision loss",
+   "symptoms": "lost vision suddenly cannot see one eye visionloss sudden severe eye pain blind",
+   "passages": [
+    {
+     "section": "warning",
+     "en": "Call 999 or go to a hospital emergency if you suddenly cannot see out of one or both eyes, or have sudden severe eye pain. Do not drive yourself.",
+     "bn": "হঠাৎ এক বা দুই চোখে দেখতে না পেলে, বা হঠাৎ চোখে তীব্র ব্যথা হলে ৯৯৯-এ কল করুন বা হাসপাতালের জরুরি বিভাগে যান। নিজে গাড়ি চালাবেন না।"
+    },
+    {
+     "section": "ask",
+     "en": "For vision that is getting worse slowly, have a sight test: early treatment may stop it getting worse.",
+     "bn": "ধীরে ধীরে দৃষ্টি কমতে থাকলে চোখ পরীক্ষা করান: আগে চিকিৎসা করলে আরও খারাপ হওয়া ঠেকানো যেতে পারে।"
+    },
+    {
+     "section": "ask",
+     "en": "Bring a list of the medicines you take.",
+     "bn": "যেসব ওষুধ খান তার তালিকা সাথে নিন।"
     }
    ]
   }

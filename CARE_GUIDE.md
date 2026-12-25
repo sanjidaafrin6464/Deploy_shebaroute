@@ -101,3 +101,16 @@ Edit `backend/data/care_guide/knowledge_base.json`:
 4. Run `python -m unittest tests.test_care_guide` and `python scripts/evaluate_care_guide.py`.
 
 Good next sources are the Bangladesh DGHS national guidelines, for example dengue case management, and IEDCR outbreak bulletins.
+
+## Library update (2026-12-25)
+
+46 topics were added from NHS pages (Open Government Licence v3.0), for a total of 72 topics, 247 passages and 71 sources. They cover heart rhythm and swelling, dizziness and fainting, skin, ear-nose-throat, emergencies (severe allergy, poisoning, head injury, heavy bleeding), hormones, stomach and bowel, mental health (voices, repeated actions, grief), nerves, unexplained weight loss, mouth sores, coughing blood, and eyes. Passages name no condition and give no doses, and every one has English and Bangla. Bones and joints, breathing, and urine topics are not written yet.
+
+Coverage (share of descriptions that get a guide):
+- The 140-sentence specialty test set went from 43% to 77–82%. The search was not tuned on these sentences, but the new topics were chosen to fill the gaps they showed.
+- On `evaluation/care_guide_heldout.csv`, 63 new sentences written before the topics, coverage went from 11% to 71%. Its misses are the unwritten groups above, plus sentences that correctly get nothing (a broken tooth, wanting to lose weight).
+- The retrieval test is unchanged: hit@1 is 100%, and no guidance is given for off-topic text.
+
+Two fixes:
+- "burning when I urinate" now matches.
+- The Bangla blocklist no longer matches বাত (a word for joint pain) inside বাতাস (air).

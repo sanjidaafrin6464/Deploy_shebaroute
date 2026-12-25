@@ -59,14 +59,22 @@ CONDITION_TERMS_EN = (
     "hearing loss", "deafness", "sciatica", "arthritis", "rheumatoid", "diarrhoeal disease", "cholera", "scabies",
     "hepatitis", "jaundice", "dementia", "alzheimer", "parkinson", "heatstroke", "heat stroke", "envenoming",
     "urinary tract infection", "uti", "kidney infection", "cystitis", "sepsis", "infection",
+    "acne", "vitiligo", "eczema", "melanoma", "sinusitis", "tonsillitis", "laryngitis", "anaphylaxis", "concussion",
+    "hyperthyroidism", "hypothyroidism", "goitre", "polycystic", "pcos", "pmos", "gallstone", "psychosis", "schizophrenia",
+    "obsessive compulsive", "ocd", "neuropathy", "conjunctivitis", "heart failure",
 )
 CONDITION_TERMS_BN = (
     "ডেঙ্গু", "হার্ট অ্যাটাক", "স্ট্রোক", "উচ্চ রক্তচাপ", "ডায়াবেটিস", "অ্যাজমা", "হাঁপানি", "সিওপিডি", "যক্ষ্মা", "টিবি",
     "বিষণ্ণতা", "ডিপ্রেশন", "মৃগী", "মাইগ্রেন", "ক্যানসার", "ক্যান্সার", "টিউমার", "ছানি", "গ্লুকোমা", "বাত", "আর্থ্রাইটিস",
     "স্ক্যাবিস", "খোসপাঁচড়া", "হেপাটাইটিস", "জন্ডিস", "ডিমেনশিয়া", "পারকিনসন", "হিটস্ট্রোক", "সংক্রমণ", "কলেরা",
+    "একজিমা", "শ্বেতী", "ভিটিলিগো", "সাইনোসাইটিস", "টনসিলাইটিস", "কনজাংটিভাইটিস", "হার্ট ফেইলিউর", "পিত্তথলির পাথর",
 )
 CONDITION_EN = re.compile(r"\b(?:" + "|".join(re.escape(t) for t in CONDITION_TERMS_EN) + r")s?\b", re.IGNORECASE)
-CONDITION_BN = re.compile("|".join(re.escape(t) for t in CONDITION_TERMS_BN))
+# Short words must not match inside longer ones (বাত inside বাতাস "air"); longer terms may take
+# Bangla suffixes (ডেঙ্গুর), so only these get the check.
+_BN_WHOLE_WORD = {"বাত", "টিবি", "ছানি"}
+CONDITION_BN = re.compile("|".join(re.escape(t) + ("(?![\u0980-\u09FF])" if t in _BN_WHOLE_WORD else "")
+                                   for t in CONDITION_TERMS_BN))
 
 
 def names_condition(en: str, bn: str, patient_text: str) -> bool:
@@ -118,7 +126,7 @@ PHRASES = (
     (r"\bnight\s+sweats?\b|\bsweating at night\b", " nightsweat "),
     (r"\bweight\s+loss\b|\blos(?:e|ing|t)\s+(?:a\s+lot\s+of\s+|some\s+|much\s+)?weight\b", " weightloss "),
     (r"\bblurr?(?:ed|y)\s+(?:vision|eyesight)\b", " blurvision "),
-    (r"\bpain(?:ful)?\s+(?:when\s+)?(?:urinating|peeing|pee|passing urine)\b|\bburning\s+(?:when\s+(?:i\s+)?)?(?:urinating|peeing|pee|urine)\b", " dysuria "),
+    (r"\bpain(?:ful)?\s+(?:when\s+)?(?:urinating|peeing|pee|passing urine)\b|\bburning\s+(?:when\s+(?:i\s+)?)?(?:urinating|urinate|peeing|pee|urine)\b", " dysuria "),
     (r"\bsnake\s?bite\b|\bbitten by a snake\b|\bsnake\s+(?:has\s+)?bit(?:ten)?\b", " snakebite "),
     (r"\bthrow(?:ing)?\s+up\b|\bthrew up\b", " vomit "),
     (r"\b(?:had|has|having|get|gets)\s+(?:a\s+)?fits?\b|\bfits\b", " seizure "),
@@ -154,6 +162,7 @@ SYNONYMS = {
     "eyesight": "vision", "eyes": "eye", "ears": "ear",
     "wheezing": "wheeze", "wheezy": "wheeze",
     "coughing": "cough", "coughs": "cough",
+    "tremble": "shake", "trembling": "shake", "shaking": "shake", "shaky": "shake", "shakes": "shake",
 }
 # How phrase terms are shown back to the patient as "matched words".
 DISPLAY = {"nointerest": "no interest", "noenergy": "no energy", "noappetite": "no appetite", "insomnia": "can't sleep",

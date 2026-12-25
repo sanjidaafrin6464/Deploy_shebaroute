@@ -1,8 +1,8 @@
 {
   "knowledge_base": {
-    "topics": 26,
-    "sources": 25,
-    "passages": 80
+    "topics": 72,
+    "sources": 71,
+    "passages": 247
   },
   "retrieval_test": {
     "positives": 26,
@@ -14,23 +14,23 @@
   },
   "test_set_app_specialty": {
     "sentences": 140,
-    "coverage": 0.429,
-    "top_topic_matches_true_specialty": 0.917
+    "coverage": 0.771,
+    "top_topic_matches_true_specialty": 0.861
   },
   "test_set_true_specialty": {
     "sentences": 140,
-    "coverage": 0.429,
-    "top_topic_matches_true_specialty": 0.983
+    "coverage": 0.8,
+    "top_topic_matches_true_specialty": 0.902
   },
   "test_set_no_specialty": {
     "sentences": 140,
-    "coverage": 0.4,
-    "top_topic_matches_true_specialty": 0.875
+    "coverage": 0.821,
+    "top_topic_matches_true_specialty": 0.774
   },
   "knowledge_base_checks": {
-    "passages": 80,
-    "bilingual": 80,
-    "dose_free": 80,
-    "with_source_url": 80
+    "passages": 247,
+    "bilingual": 247,
+    "dose_free": 247,
+    "with_source_url": 247
   }
 }
