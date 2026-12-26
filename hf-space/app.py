@@ -45,7 +45,8 @@ def classifier_factory():
             "special_tokens_map.json", "vocab.txt", "added_tokens.json",
         ])
     # Use the actual saved classifier/tokenizer unchanged; labels come from its config.
-    return SpecialtyClassifier(Path(folder), "cuda")
+    # CLASSIFIER_DEVICE=cpu lets the Space run on free "CPU basic" hardware (no ZeroGPU quota).
+    return SpecialtyClassifier(Path(folder), os.environ.get("CLASSIFIER_DEVICE", "cuda"))
 
 
 factories = {
