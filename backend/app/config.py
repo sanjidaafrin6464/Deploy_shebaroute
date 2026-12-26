@@ -60,6 +60,13 @@ class Settings:
     speech_api_url: str = ""
     speech_api_key: str = ""
     speech_api_model: str = ""
+    # Phone call agent (/call). The LLM planner reuses the care guide's endpoint; off = rules only.
+    call_planner_llm: bool = True
+    # Signs the call state sent between turns. Needed on several servers without any other key.
+    voice_state_secret: str = ""
+    # Access code for the health workers' review queue. Empty = switched off.
+    review_access_code: str = ""
+    sms_mode: str = "demo"
 
     @classmethod
     def from_env(cls):
@@ -93,5 +100,9 @@ class Settings:
             speech_api_url=os.getenv("SPEECH_API_URL", "").strip(),
             speech_api_key=os.getenv("SPEECH_API_KEY", "").strip(),
             speech_api_model=os.getenv("SPEECH_API_MODEL", "").strip(),
+            call_planner_llm=os.getenv("CALL_PLANNER_LLM", "on").strip().lower() not in ("off", "0", "false", "no"),
+            voice_state_secret=os.getenv("VOICE_STATE_SECRET", "").strip(),
+            review_access_code=os.getenv("REVIEW_ACCESS_CODE", "").strip(),
+            sms_mode=os.getenv("SMS_MODE", "demo").strip().lower(),
             load_services=tuple(n.strip() for n in os.getenv("LOAD_SERVICES", "classifier,speech,text_translation").split(",") if n.strip()),
         )

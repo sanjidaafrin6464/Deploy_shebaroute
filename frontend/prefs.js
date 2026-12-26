@@ -78,11 +78,32 @@
   "Rheumatology": "বাতরোগ বিশেষজ্ঞ", "Urology": "কিডনি ও মূত্রনালি বিশেষজ্ঞ",
 };
 
+  // Asked once per browser before the first recording: the voice may leave this app (Groq).
+  function voiceConsent() {
+    if (read("shebaroute-voice-consent") === "yes") return Promise.resolve(true);
+    return new Promise(done => {
+      const box = document.createElement("dialog");
+      box.className = "voice-consent"; box.setAttribute("aria-labelledby", "voice-consent-title");
+      const add = (parent, tag, en, bn) => { const node = document.createElement(tag); node.dataset.bn = bn; node.textContent = en; parent.append(node); return node; };
+      add(box, "h2", "Before you record", "রেকর্ড করার আগে").id = "voice-consent-title";
+      add(box, "p", "To turn your voice into text, the recording may be sent to Groq, an outside AI company. ShebaRoute deletes its own copy right after. Don't say your name or number.",
+        "আপনার কথা লেখায় রূপান্তর করতে রেকর্ডিংটি Groq নামের বাইরের একটি এআই কোম্পানির কাছে যেতে পারে। শেবারুট নিজের কপি সঙ্গে সঙ্গে মুছে ফেলে। নাম বা নম্বর বলবেন না।");
+      const link = add(box, "a", "Read the privacy page", "গোপনীয়তার পাতা পড়ুন"); link.href = "/privacy"; link.target = "_blank"; link.rel = "noopener";
+      const row = document.createElement("div"); row.className = "voice-consent-actions"; box.append(row);
+      const no = add(row, "button", "No, I'll type", "না, লিখে জানাব"), yes = add(row, "button", "I agree", "আমি রাজি");
+      no.type = yes.type = "button"; no.className = "secondary-action"; yes.className = "primary-action";
+      const close = agreed => { if (agreed) write("shebaroute-voice-consent", "yes"); box.remove(); done(agreed); };
+      yes.addEventListener("click", () => close(true)); no.addEventListener("click", () => close(false));
+      box.addEventListener("cancel", event => { event.preventDefault(); close(false); });
+      document.body.append(box); translate(box); box.showModal();
+    });
+  }
+
   window.ShebaRoute = Object.assign(window.ShebaRoute || {}, {
     specialtyBn,
     get lang() { return root.lang === "bn" ? "bn" : "en"; },
     tx: (en, bn) => (root.lang === "bn" && bn ? bn : en),
-    translate, setLang, setTheme,
+    translate, setLang, setTheme, voiceConsent,
   });
 
   document.addEventListener("DOMContentLoaded", () => {

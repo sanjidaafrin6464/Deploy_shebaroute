@@ -29,7 +29,7 @@ class DiscoveryTests(unittest.TestCase):
         self.model = Path(self.temp.name) / "model"
         self.model.mkdir()
         self.settings = replace(Settings.from_env(), load_models=False, model_dir=self.model, data_dir=self.data,
-                                google_places_api_key="", google_maps_browser_key="")
+                                google_places_api_key="", google_maps_browser_key="", appointments_mode="csv")
         self.app = create_app(self.settings)
         self.context = TestClient(self.app)
         self.client = self.context.__enter__()

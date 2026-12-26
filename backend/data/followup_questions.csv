@@ -1,0 +1,43 @@
+question_id,specialty_yes,specialty_no,keywords,question_bn,question_en,yes_en
+q01,Pulmonology,Cardiology,cough;fever;phlegm;chest;breath,আপনার কি কাশি বা জ্বর আছে?,Do you have a cough or fever?,I also have a cough or fever.
+q02,Cardiology,Pulmonology,heart;swollen;pressure;legs;tired,আপনার কি পা ফোলে বা বুক ধড়ফড় করে?,Do your legs swell or does your heart race?,My legs swell or my heart races.
+q03,Gastroenterology,Cardiology,burning;eating;acid;stomach;gas,খাওয়ার পরে কি কষ্টটা বাড়ে?,Does it get worse after eating?,It gets worse after eating.
+q04,Pulmonology,ENT,cough;phlegm;wheeze;night,কাশির সাথে কি কফ বের হয়?,Do you bring up phlegm when you cough?,I bring up phlegm when I cough.
+q05,ENT,Pulmonology,nose;throat;sinus;ear;voice,আপনার কি নাক বন্ধ থাকে বা গলা ব্যথা করে?,Is your nose blocked or your throat sore?,My nose is blocked or my throat is sore.
+q06,ENT,Neurology,ear;spinning;dizzy;dizziness;hearing,মাথা ঘোরার সাথে কি কানে শব্দ হয় বা কম শোনেন?,"With the dizziness, is there ringing in your ears or poor hearing?",I also have ringing in my ears or poor hearing.
+q07,Neurology,ENT,headache;head;numbness;tremble,আপনার কি হাত-পা ঝিনঝিন করে বা হাত কাঁপে?,Do your hands or feet tingle or shake?,My hands or feet tingle or shake.
+q08,Ophthalmology,Neurology,eye;eyes;vision;headache;blurry,চশমা পরলে বা চোখ বিশ্রাম দিলে কি আরাম হয়?,Does wearing glasses or resting your eyes help?,Resting my eyes or wearing glasses helps.
+q09,Neurology,Ophthalmology,headache;vomiting;light,আলো বা শব্দে কি মাথা ব্যথা বাড়ে?,Does light or noise make the headache worse?,Light or noise makes my headache worse.
+q10,Neurology,Orthopedics,numbness;tingling;back;neck;leg,ব্যথার সাথে কি হাত বা পা ঝিনঝিন করে?,"With the pain, does your arm or leg tingle?",My arm or leg tingles with the pain.
+q11,Orthopedics,Neurology,lifting;fell;injury;back;neck,ভারী কিছু তোলা বা আঘাতের পরে কি এটা শুরু হয়েছে?,Did it start after lifting something heavy or an injury?,It started after I lifted something heavy.
+q12,Rheumatology,Orthopedics,joint;joints;stiff;morning;swollen,সকালে কি অনেকক্ষণ জোড়া শক্ত হয়ে থাকে?,Are your joints stiff for a long time in the morning?,My joints are stiff for a long time in the morning.
+q13,Orthopedics,Rheumatology,knee;walk;stairs;injury;fell,শুধু একটা জায়গায় কি ব্যথা?,Is the pain in only one place?,The pain is in only one place.
+q14,Rheumatology,Dermatology,rash;joint;sun;face,চামড়ার দাগের সাথে কি গিরায় ব্যথা আছে?,"With the rash, do your joints hurt?",My joints hurt along with the rash.
+q15,Dermatology,Rheumatology,itchy;rash;skin;patches,চামড়ায় কি চুলকানি হয়?,Does your skin itch?,My skin itches.
+q16,Endocrinology,Urology,thirsty;sugar;urinate;night;weight,আপনার কি খুব পিপাসা লাগে?,Do you feel very thirsty?,I feel very thirsty.
+q17,Urology,Endocrinology,urine;burning;flow;urinate,প্রস্রাবে কি জ্বালা করে বা ধারা দুর্বল?,Does urinating burn or is the flow weak?,Urinating burns or the flow is weak.
+q18,Endocrinology,Mental Health,weight;tired;hands;heart;cold,আপনার ওজন কি নিজে নিজে বদলেছে?,Has your weight changed without trying?,My weight has changed without trying.
+q19,Mental Health,Endocrinology,worry;sleep;crying;hopeless;stress,বেশির ভাগ দিন কি মন খারাপ বা দুশ্চিন্তা থাকে?,Do you feel low or worried on most days?,I feel low or worried on most days.
+q20,Endocrinology,Cardiology,sweaty;heart;weight;shake;sugar,গরম কি আপনার বেশি লাগে আর হাত কাঁপে?,Do you feel too hot and do your hands shake?,I feel too hot and my hands shake.
+q21,Cardiology,Endocrinology,pressure;heart;pulse;tired;walk,হাঁটলে বা সিঁড়ি উঠলে কি কষ্ট বাড়ে?,Does it get worse when you walk or climb stairs?,It gets worse when I walk or climb stairs.
+q22,Mental Health,Cardiology,worry;scared;attacks;heart;stress,ভয় বা দুশ্চিন্তার সময় কি বুক ধড়ফড় করে?,Does your heart race when you feel afraid or worried?,My heart races when I feel afraid or worried.
+q23,Cardiology,Mental Health,heart;pressure;pulse;legs,আপনার কি উচ্চ রক্তচাপ বা হার্টের রোগ আছে?,Do you have high blood pressure or a heart disease?,I have high blood pressure or a heart disease.
+q24,Mental Health,Neurology,sleep;worry;forget;concentrate;crying,আপনার কি অনেক দিন ধরে মন খারাপ?,Have you felt sad for many days?,I have felt sad for many days.
+q25,Neurology,Mental Health,forget;headache;tremble;lost,আপনার কি প্রায়ই মাথা ব্যথা হয় বা হাত কাঁপে?,Do you often have headaches or shaking hands?,I often have headaches or shaking hands.
+q26,Gastroenterology,Urology,belly;stomach;stool;eating,পায়খানার কি সমস্যা হচ্ছে?,Do you have any problem passing stool?,I have a problem passing stool.
+q27,Urology,Gastroenterology,urine;side;belly;groin;lower,প্রস্রাবের কি সমস্যা হচ্ছে?,Do you have any problem passing urine?,I have a problem passing urine.
+q28,Urology,Orthopedics,side;back;urine;groin,ব্যথার সাথে কি প্রস্রাবে সমস্যা আছে?,"With the pain, do you have trouble passing urine?",I have trouble passing urine along with the pain.
+q29,Orthopedics,Urology,back;lifting;movement;bend,নড়াচড়া করলে কি ব্যথা বাড়ে?,Does moving make the pain worse?,Moving makes the pain worse.
+q30,Oncology,Gastroenterology,weight;lump;losing;appetite,আপনার ওজন কি অনেক কমে গেছে?,Have you lost a lot of weight?,I have lost a lot of weight.
+q31,Gastroenterology,Oncology,gas;acid;stomach;loose;motions,খাবারের সাথে কি সমস্যাটা বাড়ে কমে?,Does the problem change with food?,The problem changes with food.
+q32,Oncology,Dermatology,mole;lump;grown;changed,চাকা বা তিলটা কি দিন দিন বড় হচ্ছে?,Is the lump or mole getting bigger?,The lump or mole is getting bigger.
+q33,Dermatology,Oncology,itchy;rash;skin;pimples,জায়গাটা কি চুলকায়?,Does the area itch?,The area itches.
+q34,Oncology,Endocrinology,lump;neck;swelling;weight,শরীরে কি শক্ত চাকা আছে?,Is there a hard lump on your body?,There is a hard lump on my body.
+q35,Endocrinology,Oncology,neck;swelling;thyroid;cold;weight,আপনার কি থাইরয়েড বা ডায়াবেটিস আছে?,Do you have a thyroid problem or diabetes?,I have a thyroid problem or diabetes.
+q36,Oncology,Pulmonology,weight;smoke;cough;losing,আপনার কি খিদে কমে ওজন কমে যাচ্ছে?,Are you losing your appetite and weight?,I am losing my appetite and weight.
+q37,Pulmonology,Oncology,cough;fever;wheeze;dust,ধুলা বা ঠান্ডায় কি কাশি বাড়ে?,Does dust or cold make the cough worse?,Dust or cold makes my cough worse.
+q38,Dermatology,Endocrinology,hair;skin;dry;itchy,চামড়ায় কি দাগ বা চুলকানি আছে?,Do you have marks or itching on your skin?,I have marks or itching on my skin.
+q39,Endocrinology,Dermatology,hair;weight;tired;cold;periods,আপনার কি সব সময় ক্লান্ত আর ঠান্ডা লাগে?,Do you always feel tired and cold?,I always feel tired and cold.
+q40,ENT,Gastroenterology,throat;swallow;ear;nose,গিলতে কি গলায় ব্যথা হয়?,Does your throat hurt when you swallow?,My throat hurts when I swallow.
+q41,Gastroenterology,ENT,acid;throat;night;food,শুয়ে থাকলে কি গলায় টক পানি আসে?,Does sour water come up when you lie down?,Sour water comes up when I lie down.
+q42,Gastroenterology,Pulmonology,acid;eating;night;cough,খাওয়ার পরে কি টক ঢেকুর ওঠে?,Do you get sour burps after eating?,I get sour burps after eating.

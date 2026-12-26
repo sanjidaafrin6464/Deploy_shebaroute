@@ -45,3 +45,6 @@ training/raw/
 
 .vercel/
 public/
+
+# Call records (transcripts and phone numbers)
+backend/data/calls/

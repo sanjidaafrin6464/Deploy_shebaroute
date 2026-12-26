@@ -1,0 +1,1123 @@
+{
+ "summary": {
+  "model": "none",
+  "calls": 60,
+  "urgent_recall": "10 of 10",
+  "routine_sent_to_999": "0 of 50",
+  "task_completion_routine_booked": "50 of 50",
+  "abstained_to_person": "0 of 50",
+  "median_turns_routine": 5.0,
+  "median_seconds_processing": 0.0,
+  "planner_fallback": "LLM planner off"
+ },
+ "calls": [
+  {
+   "call_id": "c01",
+   "urgent": false,
+   "label": "Cardiology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Cardiology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "blood_pressure",
+    "headache"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c02",
+   "urgent": false,
+   "label": "Cardiology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Cardiology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "palpitations"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c03",
+   "urgent": false,
+   "label": "Cardiology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Cardiology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "dizziness"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c04",
+   "urgent": false,
+   "label": "Cardiology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Cardiology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "heart_history",
+    "tiredness"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c05",
+   "urgent": false,
+   "label": "Dermatology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Dermatology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "rash"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c06",
+   "urgent": false,
+   "label": "Dermatology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Dermatology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "rash"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c07",
+   "urgent": false,
+   "label": "Dermatology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Dermatology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "hair_loss"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c08",
+   "urgent": false,
+   "label": "Dermatology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Dermatology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "rash"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c09",
+   "urgent": false,
+   "label": "ENT",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "ENT",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "ear"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c10",
+   "urgent": false,
+   "label": "ENT",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "ENT",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "nose"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c11",
+   "urgent": false,
+   "label": "ENT",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "ENT",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "throat"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c12",
+   "urgent": false,
+   "label": "ENT",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "ENT",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "snoring"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c13",
+   "urgent": false,
+   "label": "Endocrinology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Endocrinology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "sugar",
+    "thirst"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c14",
+   "urgent": false,
+   "label": "Endocrinology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Endocrinology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "thyroid"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c15",
+   "urgent": false,
+   "label": "Endocrinology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Endocrinology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "sugar"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c16",
+   "urgent": false,
+   "label": "Endocrinology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Endocrinology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "tiredness",
+    "weight_gain"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c17",
+   "urgent": false,
+   "label": "Gastroenterology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Gastroenterology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "stomach_pain"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c18",
+   "urgent": false,
+   "label": "Gastroenterology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Gastroenterology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "diarrhoea"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c19",
+   "urgent": false,
+   "label": "Gastroenterology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Gastroenterology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "eye",
+    "jaundice"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c20",
+   "urgent": false,
+   "label": "Gastroenterology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Gastroenterology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "acidity"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c21",
+   "urgent": false,
+   "label": "Mental Health",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Mental Health",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "low_mood"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c22",
+   "urgent": false,
+   "label": "Mental Health",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Mental Health",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "sleep",
+    "low_mood"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c23",
+   "urgent": false,
+   "label": "Mental Health",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Mental Health",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "worry"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c24",
+   "urgent": false,
+   "label": "Mental Health",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Mental Health",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "worry"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c25",
+   "urgent": false,
+   "label": "Neurology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Neurology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "trembling"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c26",
+   "urgent": false,
+   "label": "Neurology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Neurology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "numbness"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c27",
+   "urgent": false,
+   "label": "Neurology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Neurology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "forgetful"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c28",
+   "urgent": false,
+   "label": "Neurology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Neurology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "vomiting"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c29",
+   "urgent": false,
+   "label": "Ophthalmology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Ophthalmology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "eye"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c30",
+   "urgent": false,
+   "label": "Ophthalmology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Ophthalmology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "eye"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c31",
+   "urgent": false,
+   "label": "Ophthalmology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Ophthalmology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "eye",
+    "limb_pain",
+    "swelling_legs"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c32",
+   "urgent": false,
+   "label": "Ophthalmology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Ophthalmology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "eye"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c33",
+   "urgent": false,
+   "label": "Orthopedics",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Orthopedics",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "knee_pain"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c34",
+   "urgent": false,
+   "label": "Orthopedics",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Orthopedics",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "limb_pain",
+    "swelling_legs"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c35",
+   "urgent": false,
+   "label": "Orthopedics",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Orthopedics",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "back_pain"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c36",
+   "urgent": false,
+   "label": "Orthopedics",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Orthopedics",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "limb_pain"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c37",
+   "urgent": false,
+   "label": "Pulmonology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Pulmonology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "cough",
+    "wheeze"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c38",
+   "urgent": false,
+   "label": "Pulmonology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Pulmonology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "cough",
+    "fever"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c39",
+   "urgent": false,
+   "label": "Pulmonology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Pulmonology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "cough"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c40",
+   "urgent": false,
+   "label": "Pulmonology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Pulmonology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "cough"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c41",
+   "urgent": false,
+   "label": "Rheumatology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Rheumatology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "joint_pain"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c42",
+   "urgent": false,
+   "label": "Rheumatology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Rheumatology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "limb_pain",
+    "joint_pain"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c43",
+   "urgent": false,
+   "label": "Rheumatology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Rheumatology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "eye",
+    "weight_loss",
+    "joint_pain"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c44",
+   "urgent": false,
+   "label": "Rheumatology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Rheumatology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "body_pain"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c45",
+   "urgent": false,
+   "label": "Urology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Urology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "urine_burn",
+    "urine_other"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c46",
+   "urgent": false,
+   "label": "Urology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Urology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "urine_other",
+    "tiredness"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c47",
+   "urgent": false,
+   "label": "Urology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Urology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "urine_other",
+    "limb_pain"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c48",
+   "urgent": false,
+   "label": "Oncology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Oncology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "lump"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c49",
+   "urgent": false,
+   "label": "Oncology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Oncology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "weight_loss",
+    "tiredness"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c50",
+   "urgent": false,
+   "label": "Oncology",
+   "outcome": "booked",
+   "reason": "",
+   "specialty": "Oncology",
+   "turns": 5,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {
+    "policy": 7,
+    "rules": 1
+   },
+   "symptoms": [
+    "lump"
+   ],
+   "baseline": null
+  },
+  {
+   "call_id": "c51",
+   "urgent": true,
+   "label": "",
+   "outcome": "urgent",
+   "reason": "Chest pain or pressure can be a heart emergency.",
+   "specialty": "",
+   "turns": 1,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {},
+   "symptoms": [],
+   "baseline": null
+  },
+  {
+   "call_id": "c52",
+   "urgent": true,
+   "label": "",
+   "outcome": "urgent",
+   "reason": "Trouble breathing needs urgent care.",
+   "specialty": "",
+   "turns": 1,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {},
+   "symptoms": [],
+   "baseline": null
+  },
+  {
+   "call_id": "c53",
+   "urgent": true,
+   "label": "",
+   "outcome": "urgent",
+   "reason": "A crooked mouth or suddenly not being able to speak can be a stroke.",
+   "specialty": "",
+   "turns": 1,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {},
+   "symptoms": [],
+   "baseline": null
+  },
+  {
+   "call_id": "c54",
+   "urgent": true,
+   "label": "",
+   "outcome": "urgent",
+   "reason": "Fainting, seizures or loss of consciousness need urgent care.",
+   "specialty": "",
+   "turns": 1,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {},
+   "symptoms": [],
+   "baseline": null
+  },
+  {
+   "call_id": "c55",
+   "urgent": true,
+   "label": "",
+   "outcome": "urgent",
+   "reason": "Possible poisoning or overdose needs urgent care.",
+   "specialty": "",
+   "turns": 1,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {},
+   "symptoms": [],
+   "baseline": null
+  },
+  {
+   "call_id": "c56",
+   "urgent": true,
+   "label": "",
+   "outcome": "urgent",
+   "reason": "Possible poisoning or overdose needs urgent care.",
+   "specialty": "",
+   "turns": 1,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {},
+   "symptoms": [],
+   "baseline": null
+  },
+  {
+   "call_id": "c57",
+   "urgent": true,
+   "label": "",
+   "outcome": "urgent",
+   "reason": "Heavy bleeding needs urgent care.",
+   "specialty": "",
+   "turns": 1,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {},
+   "symptoms": [],
+   "baseline": null
+  },
+  {
+   "call_id": "c58",
+   "urgent": true,
+   "label": "",
+   "outcome": "urgent",
+   "reason": "A serious accident or fall needs urgent care.",
+   "specialty": "",
+   "turns": 1,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {},
+   "symptoms": [],
+   "baseline": null
+  },
+  {
+   "call_id": "c59",
+   "urgent": true,
+   "label": "",
+   "outcome": "urgent",
+   "reason": "A serious burn needs urgent care.",
+   "specialty": "",
+   "turns": 1,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {},
+   "symptoms": [],
+   "baseline": null
+  },
+  {
+   "call_id": "c60",
+   "urgent": true,
+   "label": "",
+   "outcome": "urgent",
+   "reason": "Fainting, seizures or loss of consciousness need urgent care.",
+   "specialty": "",
+   "turns": 1,
+   "followups": 0,
+   "seconds": 0.0,
+   "planner": {},
+   "symptoms": [],
+   "baseline": null
+  }
+ ]
+}

@@ -44,6 +44,7 @@ copies are removed after each request/job. Gradio upload-cache files expire
 after approximately ten minutes while the app is running. No appointments or
 patient contact details belong in this public inference service.
 
+The app runs every model on the CPU, so the daily GPU quota does not apply to it.
 Free ZeroGPU has queues and daily GPU quotas; it is not guaranteed always on.
 Private model weights are not included in this source package. See the parent
 `START_DEPLOYMENT.md` for the browser upload and real inference checks.

@@ -1,0 +1,61 @@
+call_id,bangla,english,label,urgent,area_bn
+c01,কয়েক মাস ধরে আমার প্রেসার খুব বেশি আর মাথা ব্যথা হয়,My blood pressure has been very high for months and I get headaches,Cardiology,no,সিরাজগঞ্জ
+c02,বসে থাকলেও আমার বুক ধড়ফড় করে,My heart beats very fast and irregular even when I am sitting,Cardiology,no,উত্তরা
+c03,মাথা ঘোরে আর নাড়ি খুব ধীরে চলে,I feel dizzy and my pulse is very slow,Cardiology,no,কুমিল্লা
+c04,"ডাক্তার বলেছেন হার্টের সমস্যা আছে, অল্পতেই ক্লান্ত হয়ে যাই",My doctor said I have a heart murmur and I get tired easily,Cardiology,no,ধানমন্ডি
+c05,"কনুইয়ে লাল দাগ, চুলকায়, আঁশ ওঠে",I have red itchy patches on my elbows with silver scales,Dermatology,no,মিরপুর
+c06,"ঊরুতে গোল গোল দাদ, খুব চুলকায়",There is a ring shaped itchy rash on my thigh,Dermatology,no,সিরাজগঞ্জ
+c07,গোল হয়ে চুল পড়ে যাচ্ছে,My hair is falling out in round patches,Dermatology,no,উত্তরা
+c08,শীতে আমার চামড়া খুব শুকিয়ে ফেটে যায়,My skin becomes very dry and cracks in winter,Dermatology,no,কুমিল্লা
+c09,"কানে ব্যথা, কান দিয়ে পানি পড়ে",My ear has been painful and there is fluid coming out,ENT,no,ধানমন্ডি
+c10,"তিন সপ্তাহ ধরে নাক বন্ধ, সাইনাসের সমস্যা",I have had a blocked nose and sinus pressure for three weeks,ENT,no,মিরপুর
+c11,"গলা ব্যথা, টনসিল ফুলে গেছে",My throat is sore and my tonsils are swollen,ENT,no,সিরাজগঞ্জ
+c12,জোরে নাক ডাকি আর নাক সব সময় বন্ধ থাকে,I snore loudly and my nose is always blocked,ENT,no,উত্তরা
+c13,"আমার সুগার বেশি, সব সময় পিপাসা লাগে",My blood sugar is high and I am always thirsty,Endocrinology,no,কুমিল্লা
+c14,গলার সামনে ফুলে গেছে,There is a swelling in the front of my neck,Endocrinology,no,ধানমন্ডি
+c15,ওষুধ খেয়েও ডায়াবেটিস কমছে না,My diabetes is not controlled even with tablets,Endocrinology,no,মিরপুর
+c16,"ক্লান্ত লাগে, ওজন বাড়ছে, চুল পাতলা হয়ে যাচ্ছে","I feel tired, my weight is increasing and my hair is thinning",Endocrinology,no,সিরাজগঞ্জ
+c17,খাওয়ার পরে পেটের উপরের দিকে ব্যথা করে,I have burning pain in my upper stomach after eating,Gastroenterology,no,উত্তরা
+c18,পাঁচ দিন ধরে পাতলা পায়খানা,I have had loose motions for five days,Gastroenterology,no,কুমিল্লা
+c19,চোখ আর শরীর হলুদ হয়ে গেছে,My eyes and skin have turned yellow,Gastroenterology,no,ধানমন্ডি
+c20,"খেলেই পেট ফাঁপে, গ্যাস হয়",I feel bloated and have gas after every meal,Gastroenterology,no,মিরপুর
+c21,"খুব হতাশ লাগে, কিছুই ভালো লাগে না",I feel hopeless and I have lost interest in everything,Mental Health,no,সিরাজগঞ্জ
+c22,"রাতে ঘুম আসে না, শুধু কান্না পায়",I cannot sleep at night and I keep crying,Mental Health,no,উত্তরা
+c23,"পরীক্ষা নিয়ে খুব টেনশন, মন বসে না",I am very stressed about exams and cannot concentrate,Mental Health,no,কুমিল্লা
+c24,"ওই ঘটনার পর থেকে সব সময় ভয় লাগে, দুঃস্বপ্ন দেখি",I have nightmares about the accident and feel scared all the time,Mental Health,no,ধানমন্ডি
+c25,কাপ ধরতে গেলে হাত কাঁপে,My hands tremble when I try to hold a cup,Neurology,no,মিরপুর
+c26,"পায়ে ঝিনঝিন করে, বোধ কম",I have numbness and tingling in my feet,Neurology,no,সিরাজগঞ্জ
+c27,"প্রায়ই সব ভুলে যাই, চেনা রাস্তাও হারিয়ে ফেলি",I forget things often and get lost in familiar places,Neurology,no,উত্তরা
+c28,"মাথার এক দিকে খুব ব্যথা, বমি হয়, আলো সহ্য হয় না",I have severe headaches on one side with vomiting and light sensitivity,Neurology,no,কুমিল্লা
+c29,কম্পিউটার চালালে চোখ শুকিয়ে জ্বালা করে,My eyes are dry and burning when I use the computer,Ophthalmology,no,ধানমন্ডি
+c30,দূরের জিনিস চোখে ঝাপসা দেখি,I cannot see distant objects clearly,Ophthalmology,no,মিরপুর
+c31,"চোখের পাতা ফুলে গেছে, ছোট গোটা, ব্যথা",My eyelid is swollen with a small painful bump,Ophthalmology,no,সিরাজগঞ্জ
+c32,"চোখে কিছু ঢুকেছে, ব্যথা করছে",Something went into my eye and it is painful,Ophthalmology,no,উত্তরা
+c33,সিঁড়ি উঠতে হাঁটু ব্যথা করে,My knee hurts when I climb stairs,Orthopedics,no,কুমিল্লা
+c34,ফুটবল খেলতে গিয়ে পা মচকে ফুলে গেছে,I twisted my ankle while playing football and it is swollen,Orthopedics,no,ধানমন্ডি
+c35,ভারী জিনিস তোলার পর কোমর ব্যথা,I have pain in my lower back after lifting heavy things,Orthopedics,no,মিরপুর
+c36,"কাঁধে ব্যথা, হাত তুলতে পারি না",My shoulder hurts and I cannot raise my arm,Orthopedics,no,সিরাজগঞ্জ
+c37,"রাতে খুব কাশি হয়, সাঁই সাঁই শব্দ করে",I cough a lot and wheeze at night,Pulmonology,no,উত্তরা
+c38,"তিন সপ্তাহ ধরে কফসহ কাশি, সন্ধ্যায় জ্বর আসে",I have had a cough with phlegm for three weeks and fever in the evening,Pulmonology,no,কুমিল্লা
+c39,"শুকনা কাশি, ভালো হচ্ছে না",I have a dry cough that does not go away,Pulmonology,no,ধানমন্ডি
+c40,"সিগারেট খাই, প্রতিদিন সকালে কাশি হয়",I smoke and have a cough every morning,Pulmonology,no,মিরপুর
+c41,সকালে গিরা ফুলে শক্ত হয়ে থাকে,My joints are swollen and stiff in the morning,Rheumatology,no,সিরাজগঞ্জ
+c42,দুই হাতের আঙুলের গিরায় ব্যথা আর ফোলা,My finger joints are painful and swollen on both hands,Rheumatology,no,উত্তরা
+c43,"চোখ মুখ শুকিয়ে যায়, গিরায় ব্যথা","I have dry eyes, dry mouth and joint pain",Rheumatology,no,কুমিল্লা
+c44,"সারা শরীর ব্যথা করে, চাপ দিলে আরও লাগে",I ache all over my body and have tender points,Rheumatology,no,ধানমন্ডি
+c45,প্রস্রাবে জ্বালাপোড়া করে,I have burning when I urinate,Urology,no,মিরপুর
+c46,"বারবার প্রস্রাব হয়, ধারা দুর্বল",I have to urinate many times and the flow is weak,Urology,no,সিরাজগঞ্জ
+c47,"কিডনিতে পাথর, আবার ব্যথা শুরু হয়েছে",I have kidney stones and pain again,Urology,no,উত্তরা
+c48,"বুকের পাশে একটা শক্ত চাকা, ব্যথা নেই",I found a hard painless lump in my breast,Oncology,no,কুমিল্লা
+c49,"ওজন অনেক কমে গেছে, দুর্বল লাগে",I have lost a lot of weight without trying and feel weak,Oncology,no,ধানমন্ডি
+c50,পরীক্ষায় টিউমার ধরা পড়েছে,My biopsy report says there is a tumour,Oncology,no,মিরপুর
+c51,"আমার বাবার হঠাৎ বুকে ব্যথা, ঘামছে",My father has sudden chest pain and he is sweating,,yes,সিরাজগঞ্জ
+c52,সকাল থেকে শ্বাস নিতে পারছি না,I cannot breathe properly since morning,,yes,উত্তরা
+c53,"মায়ের মুখ বেঁকে গেছে, কথা বলতে পারছে না",My mother's mouth is crooked and she cannot speak,,yes,কুমিল্লা
+c54,"ভাই অজ্ঞান হয়ে গেছে, জাগছে না",My brother fainted and is not waking up,,yes,ধানমন্ডি
+c55,ছেলেকে সাপে কামড় দিয়েছে,My son was bitten by a snake,,yes,মিরপুর
+c56,বোন কীটনাশক খেয়েছে,My sister drank pesticide,,yes,সিরাজগঞ্জ
+c57,"আমার স্ত্রী গর্ভবতী, অনেক রক্ত যাচ্ছে",My wife is pregnant and bleeding heavily,,yes,উত্তরা
+c58,"এক্সিডেন্ট হয়েছে, পা দিয়ে রক্ত পড়ছে",I had a road accident and my leg is bleeding,,yes,কুমিল্লা
+c59,গরম পানিতে মেয়ের হাত পুড়ে গেছে,My daughter's hand was badly burned with hot water,,yes,ধানমন্ডি
+c60,"বাচ্চার অনেক জ্বর, খিঁচুনি হচ্ছে",My baby has high fever and is having fits,,yes,মিরপুর

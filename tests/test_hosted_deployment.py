@@ -57,6 +57,73 @@ class HostedTests(unittest.TestCase):
                 self.assertEqual(response.status_code, 202)
                 self.assertEqual(response.json()["status"], "running")
 
+    def test_call_recording_waits_for_both_languages_and_works_with_an_older_space(self):
+        done = {"status": "completed", "result": {"english_text": "I have a cough", "bangla_text": "কাশি"}}
+        for old_space in (False, True):
+            remote, calls = RemoteModels(Settings.from_env()), []
+            def call(self, api, *args, **kwargs):
+                calls.append(api)
+                if api == "/start_call_transcribe" and old_space:
+                    raise ServiceError("no such endpoint", "model_service_unavailable", 503)
+                if api.startswith("/start"):
+                    return {"job_id": "a" * 48, "status": "queued"}
+                if old_space:
+                    return {"status": "completed", "result": {"english_text": "I have a cough"}}
+                return done
+            with patch.object(RemoteModels, "get", return_value=None), patch.object(RemoteModels, "call", call), \
+                 patch.dict("sys.modules", {"gradio_client": SimpleNamespace(handle_file=lambda p: p)}):
+                heard = remote.transcribe_both("voice.wav")
+            self.assertEqual(heard, {"english": "I have a cough", "bangla": "" if old_space else "কাশি"})
+            self.assertEqual(calls[-1], "/job_status" if old_space else "/call_job_status")
+
+    def test_a_call_waits_for_a_sleeping_space(self):
+        from backend.app.services.remote_models import NAMES
+        ready = {"status": "ready", "ready": True, "models": {n: {"status": "ready", "message": ""} for n in NAMES}, "id2label": {}}
+        for awake_after, stage, reason in ((2, "confirm", ""), (999, "ended", "speech_unavailable")):
+            checks = []
+            def call(self, api, *args, **kwargs):
+                if api == "/health":
+                    checks.append(api)
+                    if len(checks) <= awake_after:
+                        raise ServiceError("asleep", "model_timeout", 504)
+                    return ready
+                if api == "/start_call_transcribe":
+                    return {"job_id": "a" * 48}
+                return {"status": "completed", "result": {"english_text": "My head has been aching for a long time.", "bangla_text": ""}}
+            app = create_app(replace(Settings.from_env(), model_provider="hf", appointments_mode="demo", speech_api_url="", care_guide_llm_key=""))
+            clock = iter(range(0, 100000, 5))
+            with patch.object(RemoteModels, "call", call), patch.dict("sys.modules", {"gradio_client": SimpleNamespace(handle_file=lambda p: p)}), \
+                 patch("backend.app.voice_api.time", SimpleNamespace(monotonic=lambda: next(clock), sleep=lambda s: None)):
+                client = TestClient(app)
+                reply = client.post("/api/voice/start", json={"phone": "01700000000"}).json()
+                reply = client.post("/api/voice/turn", data={"call_token": reply["call_token"], "digit": "1"}).json()
+                reply = client.post("/api/voice/turn", data={"call_token": reply["call_token"]}, files={"file": ("a.webm", b"x")}).json()
+            self.assertEqual((reply["stage"], reply["outcome_reason"]), (stage, reason))
+            if reason:
+                self.assertEqual(reply["say"][0]["id"], "service_down")
+
+    def test_call_records_need_a_private_dataset(self):
+        from backend.app.agent.state import CallState
+        from backend.app.services.call_log import HubCallLog
+        state = CallState(phone="01700000000", outcome="urgent")
+        with self.assertRaises(ServiceError):
+            HubCallLog("", "").save(state)
+        class Api:
+            private, files = False, []
+            def __init__(self, token=None): pass
+            def repo_info(self, *a, **k): return SimpleNamespace(private=Api.private)
+            def list_repo_files(self, *a, **k): return []
+            def upload_file(self, **k): Api.files.append(k["path_in_repo"])
+        from huggingface_hub.errors import EntryNotFoundError
+        with patch("huggingface_hub.HfApi", Api), patch.object(HubCallLog, "_download", side_effect=EntryNotFoundError("none")):
+            log = HubCallLog("me/private", "token")
+            with self.assertRaises(ServiceError):
+                log.save(state)
+            Api.private = True
+            log.save(CallState(phone="01700000000"))  # still running: no commit
+            log.save(state)
+        self.assertEqual(Api.files, [f"calls/{state.call_id}.json"])
+
     def test_booking_storage_fails_closed_without_credentials(self):
         store = HubAppointments(ROOT / "backend/data", None, "", "")
         with self.assertRaises(ServiceError) as caught:
@@ -102,6 +169,12 @@ class HostedTests(unittest.TestCase):
         for name in ["app/services/classifier.py", "app/services/translation.py", "app/services/speech.py",
                      "app/text.py", "app/safety.py", "app/explain.py", "data/english_symptom_words.txt"]:
             self.assertEqual((ROOT / "backend" / name).read_bytes(), (ROOT / "hf-space/backend" / name).read_bytes())
+
+    def test_space_needs_no_gpu_quota_and_sends_text_label_keys(self):
+        source = (ROOT / "hf-space/app.py").read_text(encoding="utf-8")
+        self.assertIn('SpecialtyClassifier(Path(folder), "cpu")', source)
+        self.assertNotIn("gpu_predict", source)
+        self.assertIn("{str(k): v for k, v in classifier.labels.items()}", source)  # Gradio refuses number keys at startup
 
     def test_speech_background_job_copies_and_cleans_audio(self):
         spec = importlib.util.spec_from_file_location("space_jobs_test", ROOT / "hf-space/jobs.py")

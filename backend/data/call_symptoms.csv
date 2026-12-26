@@ -1,0 +1,66 @@
+symptom_id,general,name_bn,name_en,words_bn,words_en
+cough,,কাশি,a cough,কাশি|কাশ হ|খুসখুসে|কফ|কাশতেছ|কাশছ,\bcough\w*|\bphlegm
+fever,,জ্বর,a fever,জ্বর|জর হ|জর আস,\bfever\w*|\bhigh temperature|\btemperature\b(?! (?:outside|today))|\bfeel(?:ing|s)? hot\b
+wheeze,,বুকে সাঁই সাঁই শব্দ,wheezing,সাঁই সাঁই|শোঁ শোঁ|হাঁপানি|এজমা|অ্যাজমা,\bwheez\w*|\basthma
+snoring,,ঘুমের মধ্যে নাক ডাকা,snoring,নাক ডাক,\bsnor\w*|stop breathing in my sleep
+headache,,মাথা ব্যথা,a headache,"মাথা\S* (?:\S+ )?(?:ব্যথা|ব্যাথা|যন্ত্রণা|ধরে)|মাথা\S* (?:\S+ ){0,2}?(?:ব্যথা|ব্যাথা)",\bheadaches?|\bhead (?:hurts|aches|pain)|\bmigraine|@pain(head|temples?|forehead)
+dizziness,,মাথা ঘোরা,dizziness,মাথা (?:\S+ )?(?:ঘোর|ঘুর)|চক্কর|মাথা(?:টা)? ঘু,\bdizz\w*|room spinning|\bvertigo|\bspinning|\bhead (?:is |keeps |was )?(?:spinning|reeling)
+stomach_pain,,পেট ব্যথা,stomach pain,"পেট\S* (?:\S+ ){0,2}?(?:ব্যথা|ব্যাথা|মোচড়|কামড়)|পেট ব্যথা|পেট ব্যাথা","(?:stomach|belly|abdom\w*|tummy) (?:\w+ ){0,2}?(?:pain|hurts?|cramps?|ache)|pain (?:\w+ ){0,6}?(?:stomach|belly|abdomen)|\bstomach ?ache|pain in my side|@pain(stomach|belly|abdomen|tummy|navel|ribs)"
+acidity,,গ্যাস বা বুক জ্বালা,gas or acidity,গ্যাস|অম্বল|এসিডিটি|পেট ফাঁপ|টক ঢেকুর,\bacid\w*|\bbloat\w*|\bgas\b|\bheartburn|\bindigestion|\bgastric
+diarrhoea,,পাতলা পায়খানা,loose motions,পাতলা পায়খানা|ডায়রিয়া|পেট খারাপ|আমাশয়,\bdiarrh\w*|loose (?:motions?|stools?)
+constipation,,কোষ্ঠকাঠিন্য,constipation,কোষ্ঠকাঠিন্য|পায়খানা (?:হয়|হচ্ছে) না|পায়খানা কষা,\bconstipat\w*|not passed stool|\b(?:cannot|can\'t|unable to) pass stool
+vomiting,,বমি বা বমি ভাব,vomiting or nausea,বমি,\bvomit\w*|\bnause\w*|\bfeel sick|\bthrow\w* up
+jaundice,,চোখ বা শরীর হলুদ হওয়া,yellow eyes or skin,জন্ডিস|হলুদ,\byellow\b|\bjaundice
+rash,,চামড়ায় দাগ বা চুলকানি,a skin rash or itching,চুলকা|চুলকানি|র‍্যাশ|দাদ|ফুসকুড়ি|একজিমা|চামড়া|ত্বক|সাদা দাগ|গা চুলক|লাল (?:লাল )?(?:দাগ|গোটা),\brash\w*|\bitch\w*|\bpimples?|\bacne|\bmole\b|\bskin (?:becomes|is|has)|\bwelts|\bpatches|\bdandruff|\bblisters?|\beczema|\bhives|\bspots on|\bskin peel\w*|\bscaly|\bpus\b|\blips are cracked
+hair_loss,,চুল পড়া,hair loss,চুল (?:\S+ )?(?:পড়|উঠ|ঝর),hair (?:is |has been )?(?:falling|thinning|loss)
+ear,,কানের সমস্যা,an ear problem,কান(?:ে|ের)?(?= )|কান$,\bears?\b|\bcannot hear well|\bhearing
+nose,,নাক বা সাইনাসের সমস্যা,a nose or sinus problem,নাক (?:\S+ )?(?:বন্ধ|দিয়ে)|সর্দি|সাইনাস|ঠান্ডা (?:লেগেছে|লাগছে|লাগছে|লাগসে|লেগে)|হাঁচি,\bnose\w*|\bsinus\w*|\bnosebleeds?|\b(?:have|has|had|caught|got) (?:a |the )?(?:bad )?cold\b|\brunny|\bsneez\w*|\bpolyps
+throat,,গলা ব্যথা,a throat problem,"গলা\S* (?:\S+ ){0,2}?(?:ব্যথা|ব্যাথা|খুসখুস|আটকে|বসে|ভেঙে|কাঁটা)|টনসিল",\bthroat|\btonsils?|\bhoarse|\blost my voice|\b(?:trouble|difficulty|hard|pain\w*) (?:in )?swallow\w*
+eye,,চোখের সমস্যা,an eye problem,চোখ|ঝাপসা,\beyes?\b|\bvision|\beyelids?|\bblurr\w*|\bcannot see|\bsquint\w*|flashes of light|floating spots|small letters
+tooth,,দাঁত বা মাড়ির ব্যথা,tooth or gum pain,দাঁত|মাড়ি,\btooth\w*|\bteeth|\bgums?\b
+joint_pain,,গিরা বা জোড়ায় ব্যথা,joint pain,গিরা|গিঁট|গাঁট|জোড়া\S* (?:\S+ )?(?:ব্যথা|ফোলা|ফুলে)|বাত,\bjoints?\b|\barthritis|big toe|\btender points|\bache all over
+knee_pain,,হাঁটু ব্যথা,knee pain,হাঁটু|হাটু,\bknees?\b|@pain(knees?)
+back_pain,,কোমর বা পিঠ ব্যথা,back pain,কোমর|পিঠ|মাজা,\b(?:lower )?back\b (?:pain|hurts|is stiff)|pain in my (?:lower )?back|\bbackache|@pain(back|waist|spine|loins?)|\bslipped disc
+neck_pain,,ঘাড় ব্যথা,neck pain,ঘাড়,\bneck pain|pain in my neck|\bstiff neck|@pain(neck)|\bneck is stiff
+limb_pain,,"হাত, পা বা কাঁধে ব্যথা","pain in the arm, leg or shoulder","(?:হাত|পা|কাঁধ|গোড়ালি|কব্জি|আঙুল|আঙ্গুল)\S* (?:\S+ ){0,3}?(?:ব্যথা|ব্যাথা|মচকে|ভেঙে|ফুলে|ফোলা)|(?:হাত|পা)\S* (?:\S+ )?(?:ফুলে|ব্যথা|ব্যাথা)",\bshoulder|\bankle|\bheel\b|\bhip\b|\bwrist|\bfingers?\b|\b(?:arm|leg)s? (?:hurts?|pain|aches?)|pain in my (?:left |right )?(?:arm|leg|foot|hand)|@pain(arms?|legs?|hands?|foot|feet|shoulders?|elbows?|ankles?|heels?|hips?|wrists?|thumbs?|toes?|fingers?|groin|calf|calves|thighs?)|\b(?:arms?|legs?|hands?|foot|feet|toes?) (?:is |are |has |have )?(?:been )?(?:swollen|swells?|broken)
+numbness,,হাত-পা ঝিনঝিন বা অবশ লাগা,numbness or tingling,ঝিনঝিন|ঝিঁঝিঁ|অবশ,\bnumb\w*|\btingl\w*|pins and needles
+trembling,,হাত কাঁপা,trembling hands,হাত\S* (?:\S+ )?কাঁপ|কাঁপুনি,\btrembl\w*|hands? (?:\w+ )?shak\w*|\bshaky\b
+forgetful,,ভুলে যাওয়া,forgetfulness,ভুলে যা|মনে থাকে না,\bforget\w*|\bmemory
+palpitations,,বুক ধড়ফড় করা,a racing heart,ধড়ফড়|ধড়পড়|বুক কাঁপ,"\bpalpitat\w*|heart (?:\w+ ){0,2}?(?:beats?|rac\w+|pounds?|skips)|\bpulse|\bheart rate"
+blood_pressure,,রক্তচাপের সমস্যা,a blood pressure problem,প্রেসার|প্রেশার|রক্তচাপ,\bblood pressure|\bhypertension|\bpressure is (?:high|low)|\b(?:high|low) pressure
+heart_history,,হৃদরোগের সমস্যা,a heart problem,হার্টের|হৃদরোগ|হার্ট,\bheart (?:attack|murmur|disease|problem)|\bcholesterol|\bheart (?:valve|failure|condition)|\bmurmur|\becg\b
+swelling_legs,,পা ফুলে যাওয়া,swollen legs,পা\S* (?:\S+ )?(?:ফুলে|ফোলা|পানি),"(?:legs?|ankles?|feet) (?:\w+ ){0,3}?swollen|swollen (?:legs?|ankles?|feet)"
+sugar,,ডায়াবেটিস বা রক্তে চিনি,diabetes or high blood sugar,ডায়াবেটিস|ডায়াবেটিক|সুগার,\bdiabet\w*|\b(?:blood )?sugar|\bglucose|\bhba1c|\bprediabetes|\binsulin
+thirst,,বেশি পিপাসা,a lot of thirst,পিপাসা|তৃষ্ণা,\bthirst\w*
+weight_loss,,ওজন কমে যাওয়া,weight loss,ওজন (?:\S+ )?কম|শুকিয়ে যা,los\w+ (?:\w+ )?weight|\bweight loss|lost (?:\w+ )?(?:weight|kilos)|(?:dropped|lost) (?:\w+ )?kilos
+weight_gain,,ওজন বেড়ে যাওয়া,weight gain,ওজন (?:\S+ )?(?:বাড়|বেড়ে)|মোটা হয়ে,gain\w+ weight|weight (?:is |keeps )?(?:increas\w+|going up)
+thyroid,,গলায় ফোলা বা থাইরয়েড,a neck swelling or thyroid problem,থাইরয়েড|গলগণ্ড|গলা\S* (?:\S+ )?(?:ফোলা|ফুলে),\bthyroid|\bgoit\w*|swelling in (?:the front of )?my neck|swelling in the front of my neck
+periods,,মাসিকের সমস্যা,a period problem,মাসিক|পিরিয়ড|ঋতুস্রাব,\bperiods?\b|\bmenstrua\w*|\bmonthly bleeding
+urine_burn,,প্রস্রাবে জ্বালাপোড়া,burning urine,"(?:প্রস্রাব|পেশাব|প্রসাব)\S* (?:\S+ ){0,2}?(?:জ্বালা|ব্যথা|কষ্ট)",burn\w* when i (?:urinate|pee|pass)|burning urin\w*|urine burns|@pain(urine|urinat\w+|peeing|passing urine)|burning sensation when i (?:pee|urinate|pass)
+urine_other,,প্রস্রাবের সমস্যা,a urine problem,প্রস্রাব|পেশাব|প্রসাব|কিডনি|বারবার (?:বাথরুম|টয়লেট),\burin\w*|\bkidney|\btesticle|\bbladder|\bprostate|\bscrotum|\berection|\btoilet many times
+lump,,শরীরে চাকা বা গোটা,a lump,চাকা|গোটা|টিউমার|পিণ্ড,\blumps?\b|\btumou?r|\bmass\b
+cancer,,ক্যান্সারের চিন্তা,a cancer concern,ক্যান্সার|ক্যানসার,\bcancer|\bchemo\w*|\bradiotherapy|\bbiopsy
+low_mood,,মন খারাপ বা হতাশা,low mood,মন খারাপ|হতাশ|বিষণ্ণ|কান্না|ভালো লাগে না,\bhopeless|\bdepress\w*|\bvery low\b|\bcrying|lost interest|\bmood|\bsad\b|\bfeel\w* (?:very |so )?(?:sad|empty|worthless|lonely|low|down)\b|\bno motivation|\bdo not enjoy
+worry,,দুশ্চিন্তা বা ভয়,worry or fear,দুশ্চিন্তা|চিন্তা হয়|টেনশন|ভয় (?:লাগ|কর|পা),\bworr\w*|\banxi\w*|\bstress\w*|\bnightmares?|\bscared|\bpanic|hear voices|wash my hands again
+sleep,,ঘুমের সমস্যা,trouble sleeping,ঘুম (?:হয়|আসে|হচ্ছে) না|ঘুমাতে পার|ঘুমের সমস্যা,(?:cannot|can't|trouble|unable to) sleep\w*|\binsomnia|\b(?:cannot|can't|can not|don't|do not) (?:\w+ )?sleep|\bsleep (?:very |so )?little|\bsleepless
+tiredness,,দুর্বলতা বা ক্লান্তি,tiredness or weakness,দুর্বল|ক্লান্ত|শক্তি পাই না,\btired\w*|\bweak(?:ness)?\b|\bfatigue\w*
+feeling_cold,,সব সময় ঠান্ডা লাগা,always feeling cold,(?:সব সময়|সবসময়) (?:\S+ )?(?:ঠান্ডা|শীত),feel cold
+body_pain,,শরীর ব্যথা,body pain,(?:শরীর|গা|সারা গা|সারা শরীর)\S* (?:\S+ )?(?:ব্যথা|ব্যাথা),body (?:pain|aches?)|\baches? all over|@pain(body|muscles?|bones?)
+mouth_sore,,মুখে ঘা,a mouth sore,মুখে\S* (?:\S+ )?(?:ঘা|ঘাঁ),sore (?:\w+ )?(?:in|inside) my mouth|mouth (?:sores?|ulcers?)
+face_pain,,মুখমণ্ডলে ব্যথা,face pain,(?:মুখে|গালে|চোয়ালে) (?:\S+ )?(?:ব্যথা|ব্যাথা),pain in my face|face (?:pain|hurts)|@pain(face|cheek)
+appetite,yes,খেতে না পারা বা রুচি কমা,poor appetite,(?:রুচি|খিদে|ক্ষুধা) (?:নাই|নেই)|রুচি|খিদে|ক্ষুধা|(?:খেতে|খাইতে) (?:পারি|পারছি|পারতেছি|ইচ্ছা|ভালো লাগে) ?(?:করে )?না,\bappetite|\bfeel full|(?:cannot|can't|can not|unable to) eat
+stomach_general,yes,পেটের সমস্যা,a stomach problem,পেট|লিভার|পায়খানা|পাইলস|বাথরুম|কৃমি,\bstomach|\bbelly|\babdom\w*|\bliver|\bhepatitis|\bstools?\b|\bpiles|\bbowels?|\bmeals?\b|\bworms?\b
+heart_general,yes,হার্টের সমস্যা,a heart problem,হার্ট|হৃদ,\bheart\b|\bcardiac
+lung_general,yes,ফুসফুস বা শ্বাসের সমস্যা,a lung or breathing problem,ফুসফুস|নিউমোনিয়া|শ্বাস|যক্ষ্মা|হাঁপাই|হাঁপিয়ে|হাঁপায়,\blungs?\b|\bairways?|\boxygen|\bcopd|\bpneumonia|\bbreath\w*|\binhaler|\btuberculosis
+skin_general,yes,চামড়ার সমস্যা,a skin problem,চামড়া|ঘা,\bskin\b|\bwounds?|\bsores?\b|\blips\b
+head_general,yes,মাথার সমস্যা,a head problem,মাথা,\bhead\b
+mouth_general,yes,মুখের সমস্যা,a mouth problem,জিভ|জিহ্বা|মুখে,\bmouth|\btongue|\bjaw\b
+limb_general,yes,হাত বা পায়ের সমস্যা,an arm or leg problem,(?<!\S)(?:হাত|পা|আঙুল|আঙ্গুল|কনুই|হাড়)(?:ে|ের|য়|টা)?(?=\s|$)|কাঁধ,\b(?:arms?|legs?|hands?|feet|foot|toes?|thumbs?|elbows?|knuckles?|muscles?|bones?)\b
+back_general,yes,পিঠ বা ঘাড়ের সমস্যা,a back or neck problem,মেরুদণ্ড,\bmy (?:lower |upper )?back\b|\bneck\b|\bspine
+balance,yes,হাঁটতে বা ভারসাম্য রাখতে সমস্যা,trouble walking or balancing,ভারসাম্য|হাঁটতে (?:পারি|কষ্ট),\bunsteady|\bkeep falling|\bbalance|\b(?:stiff|trouble) walk\w*|\bmoves slowly
+hormone_general,yes,হরমোনের সমস্যা,a hormone problem,হরমোন|ঘাম,\bhormon\w*|\btestosterone|\bpuberty|\bcalcium|\badrenal|\bsweat\w*|\boverweight|\bsex drive|\bshort for h\w+ age
+women_general,yes,স্তন বা জরায়ুর সমস্যা,a breast or womb problem,স্তন|জরায়ু|যোনি|সাদা স্রাব,\bbreasts?|\bnipple|\bvagina\w*|\buterus|\bwomb|\bmenopause
+mood_general,yes,মনের কষ্ট,emotional distress,মনে কষ্ট|মন ভালো|একা লাগে|রাগ,\bguilty|\blonely|\bafraid|\bangry|\bflashbacks|\brestless|\bwatching me|\balcohol|\bcheck the door|\bisolated
+cancer_general,yes,টিউমার বা ক্যান্সার পরীক্ষা,a tumour or cancer test,বায়োপসি,\bpsa\b|\bx.?ray|\bscan\b
+pain_general,yes,ব্যথা,pain,ব্যথা|ব্যাথা|বেদনা|যন্ত্রণা,\bpain\w*|\bach\w+|\bhurt\w*|\bsore\b
+unwell,yes,শরীর খারাপ লাগা,feeling unwell,শরীর (?:\S+ )?খারাপ|অসুস্থ|অসুখ|ভালো লাগছে না|খারাপ লাগছে,\bunwell|\bnot (?:feeling |feel )?well|n't feel (?:\w+ )?(?:well|good)|\bfeel\w* (?:very |so )?(?:sick|ill|bad)\b|\b(?:am|is) (?:very |so )?(?:sick|ill)\b|\blupus

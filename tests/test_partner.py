@@ -23,7 +23,8 @@ class PartnerInboxTests(unittest.TestCase):
             shutil.copy(ROOT / "backend/data" / name, self.data / name)
         model = Path(self.temp.name) / "model"; model.mkdir()
         settings = replace(Settings.from_env(), load_models=False, model_dir=model, data_dir=self.data,
-                           google_places_api_key="", google_maps_browser_key="", partner_access_code=code)
+                           google_places_api_key="", google_maps_browser_key="", partner_access_code=code,
+                           appointments_mode="csv")
         self.context = TestClient(create_app(settings))
         self.client = self.context.__enter__()
 
