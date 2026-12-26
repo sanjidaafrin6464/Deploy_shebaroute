@@ -6,5 +6,7 @@ python-dotenv>=1,<2
 httpx[socks]>=0.28,<1
 filelock>=3.16,<4
 tzdata>=2024.2
+# The specialty model runs in the app when the Space cannot answer (numpy_classifier.py).
+numpy>=1.26,<3
 gradio-client==2.5.0
 huggingface-hub==0.36.2

@@ -1,19 +1,27 @@
 """Thin Vercel adapter; inference runs on the Hugging Face Space."""
 
+import logging
 import re
 import threading
 import time
 
 from ..errors import ServiceError
+from .numpy_classifier import InAppClassifier
 
 
+logger = logging.getLogger(__name__)
 NAMES = ("classifier", "speech", "text_translation")
+# After the Space fails to classify, use the in-app model straight away for this long.
+SPACE_REST_SECONDS = 300
+PREDICT_SECONDS = 25
 
 
 class RemoteModels:
     def __init__(self, settings):
         self.settings = settings
         self.client = None
+        self.in_app = InAppClassifier(settings.in_app_model_repo)
+        self.space_rests_until = 0
         self.lock = threading.Lock()
         self.last_health = 0
         self.cached = self._unavailable(
@@ -133,7 +141,7 @@ class RemoteModels:
 
             self.last_health = time.monotonic()
 
-        return {
+        result = {
             **self.cached,
             "models": {
                 key: dict(value)
@@ -141,8 +149,25 @@ class RemoteModels:
             },
         }
 
+        if result["models"]["classifier"]["status"] != "ready" and self.in_app.url:
+            if self.in_app.model is not None:
+                result["models"]["classifier"] = {"status": "ready", "message": "Ready (running inside the app)."}
+            elif not self.in_app.lock.locked():
+                threading.Thread(target=self._warm_up, daemon=True).start()
+
+        return result
+
+    def _warm_up(self):
+        try:
+            self.in_app.load()
+        except ServiceError:
+            pass  # already logged; tried again on the next request
+
     def labels(self):
         mapping = self.health().get("id2label", {})
+
+        if not mapping and self.in_app.url:
+            mapping = {str(k): v for k, v in self.in_app.load().labels.items()}
 
         if not mapping:
             raise ServiceError(
@@ -166,14 +191,40 @@ class RemoteModels:
 
         return self
 
+    def _classify(self, text):
+        """The Space first; the same model inside the app when the Space cannot answer."""
+        error = None
+
+        if time.monotonic() >= self.space_rests_until:
+            try:
+                self.get("classifier")
+                return self.call("/predict", text, timeout=PREDICT_SECONDS)
+            except ServiceError as problem:
+                if problem.status == 422:  # the text itself was refused
+                    raise
+                error = problem
+
+        if not self.in_app.url:
+            raise error
+
+        try:
+            result = self.in_app.predict(text)
+        except ServiceError as problem:
+            raise (problem if problem.status == 422 else error or problem) from None
+
+        if error:
+            logger.warning("Space could not classify (%s); used the in-app model.", error.code)
+            self.space_rests_until = time.monotonic() + SPACE_REST_SECONDS
+
+        return result
+
     def run(self, name, method, *args):
+        if (name, method) == ("classifier", "predict"):
+            return self._classify(*args)
+
         self.get(name)
 
         endpoint, field = {
-            ("classifier", "predict"): (
-                "/predict",
-                None,
-            ),
             ("text_translation", "translate"): (
                 "/translate",
                 "english_text",
@@ -185,9 +236,6 @@ class RemoteModels:
         }[(name, method)]
 
         result = self.call(endpoint, *args)
-
-        if field is None:
-            return result
 
         if not isinstance(result.get(field), str) or not result[field].strip():
             raise ServiceError(

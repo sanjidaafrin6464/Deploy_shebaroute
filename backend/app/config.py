@@ -46,6 +46,8 @@ class Settings:
     model_provider: str = "local"
     hf_space_id: str = "Sanjida6464/shebaroute-model-api"
     hf_api_token: str = ""
+    # Public model repository to run inside the app when the Space cannot answer. Empty = off.
+    in_app_model_repo: str = ""
     appointments_dataset: str = ""
     appointments_token: str = ""
     # Default: read-only doctor CSV + demo confirmation, with no request storage.
@@ -76,6 +78,7 @@ class Settings:
             model_provider=os.getenv("MODEL_PROVIDER", "hf" if os.getenv("VERCEL") else "local"),
             hf_space_id=os.getenv("HF_SPACE_ID", "Sanjida6464/shebaroute-model-api"),
             hf_api_token=os.getenv("HF_API_TOKEN", ""),
+            in_app_model_repo=os.getenv("IN_APP_MODEL_REPO", "").strip(),
             appointments_dataset=os.getenv("APPOINTMENTS_DATASET_ID", ""),
             appointments_token=os.getenv("APPOINTMENTS_HF_TOKEN", ""),
             appointments_mode=os.getenv("APPOINTMENTS_MODE", "demo").strip().lower(),

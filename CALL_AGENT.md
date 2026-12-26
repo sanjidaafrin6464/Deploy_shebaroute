@@ -40,6 +40,7 @@ The LLM is asked only where there is a real choice (after classification), to sa
 | `REVIEW_ACCESS_CODE` | empty | Turns on the review queue. Separate from the hospitals' code |
 | `CALL_PLANNER_LLM` | `on` | `off` = rules only. Also rules when no `CARE_GUIDE_LLM_*` is set |
 | `VOICE_STATE_SECRET` | empty | Signs call tokens. If empty, another server key is used. Demo mode needs none. In `csv` mode with no key at all, running calls end when the server restarts |
+| `IN_APP_MODEL_REPO` | the public model on Vercel, else empty | When the Space cannot classify (GPU quota, asleep), the app runs the same model itself with NumPy. First use on a server takes some seconds and about 570 MB of memory |
 | `SMS_MODE` | `demo` | Only `demo` exists |
 
 ## Differences from the plan
