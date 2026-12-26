@@ -277,27 +277,42 @@ class UnsureTests(CallCase):
         self.call("1", COUGH, "1", "2", "2", "উত্তরা", "1")
         self.assertEqual(self.reply["booking"]["specialty"], "Cardiology")
 
-    def test_low_confidence_after_two_questions_hands_over(self):
+    def test_low_confidence_offers_a_general_doctor_and_says_why(self):
         self.models.prediction = scores(Cardiology=.12, Pulmonology=.11, ENT=.05)
-        self.call("1", COUGH, "1", "2", "1")
-        self.assertEqual(self.reply["stage"], "followup")
-        self.turn("2")
-        self.assertEqual((self.reply["outcome"], self.reply["outcome_reason"]), ("handoff", "low_confidence"))
-        self.assertEqual(self.bookings(), [])
+        self.call("1", COUGH, "1", "2")
+        self.assertEqual(self.ids(), ["ask_area"])  # no useless question first
+        self.turn("মিরপুর")
+        self.assertEqual(self.ids()[:2], ["general_first", "specialty-general-medicine"])
+        self.turn("1")
+        self.assertEqual(self.reply["booking"]["specialty"], "General Medicine")
 
-    def test_unrelated_close_call_hands_over(self):
+    def test_unrelated_close_call_offers_a_general_doctor(self):
         self.models.prediction = scores(Urology=.40, Ophthalmology=.38, ENT=.05)
         self.call("1", COUGH, "1", "2")
-        self.assertEqual((self.reply["outcome"], self.reply["outcome_reason"]), ("handoff", "unrelated_specialties"))
+        self.assertIn("refer_general", [e.get("tool") for e in self.reply["trace"]])
 
-    def test_model_leaning_to_emergency_is_not_a_booking(self):
+    def test_model_leaning_to_emergency_goes_to_a_general_doctor(self):
         self.models.prediction = scores(Emergency_Medicine=.8, Urology=.08, ENT=.05)
-        self.assertEqual(self.call("1", COUGH, "1", "2")["outcome"], "handoff")
+        self.call("1", COUGH, "1", "2", "মিরপুর")
+        self.assertIn("general_first", self.ids())
+
+    def test_a_translation_that_lost_the_symptom_is_not_classified(self):
+        def run(name, method, text):
+            if name == "classifier":
+                self.models.texts.append(text)
+                return self.models.prediction
+            return "It is my cashless."  # what the backup translator really returned
+        with patch.object(self.app.state.models, "run", side_effect=run):
+            self.call("1", "আমার কাশি হচ্ছে", "1", "2")
+        self.assertEqual(self.models.texts, ["I have a cough."])
 
     def test_model_service_down_hands_over(self):
         self.models.prediction = ServiceError("down", "service_unavailable", 503)
         self.call("1", COUGH, "1", "2")
         self.assertEqual((self.reply["outcome"], self.reply["outcome_reason"]), ("handoff", "service_unavailable"))
+        self.models.prediction = ServiceError("quota", "gpu_quota", 429)
+        self.call("1", COUGH, "1", "2")
+        self.assertEqual((self.reply["outcome_reason"], self.ids()[0]), ("gpu_quota", "service_down"))
         self.models.prediction = RuntimeError("bug")
         self.assertEqual(self.call("1", COUGH, "1", "2")["outcome"], "handoff")
 

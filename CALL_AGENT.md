@@ -19,7 +19,7 @@ Every caller also answers the danger sign question by key press, before the mode
 | `state.py` | Call state, sent between turns as a signed token |
 | `policy.py` | Allowed tools, limits and confidence thresholds |
 | `planner.py` | LLM choice with a 6 second limit; rules when it is off, slow or wrong |
-| `tools.py` | confirm, ask_danger_signs, classify, ask_followup, find_hospital, get_slots, book, send_sms, escalate_999, handoff_human |
+| `tools.py` | confirm, ask_danger_signs, classify, ask_followup, refer_general, find_hospital, get_slots, book, send_sms, escalate_999, handoff_human |
 | `runner.py` | One turn in, one reply out |
 | `phrases.py`, `catalogue.py` | Approved lines; symptom, question and place look-ups |
 
@@ -49,6 +49,8 @@ The LLM is asked only where there is a real choice (after classification), to sa
 - A yes/no answer shifts the odds between the two specialties by a fixed factor of 3. This is a judgement, not a measured value.
 - The district is asked for, not the upazila. The demo list covers Dhaka only, and callers from elsewhere are told so.
 
+- When no specialty is clear and there are no danger signs, the agent offers a **general medicine doctor**, not a call-back. The website does the same, and nobody is staffed to call back yet.
+
 ## Voice clips
 
 `frontend/audio/bn/` holds clips from an open neural Bangla voice (`vits-coqui-bn-custom_female`, Apache 2.0). They replaced espeak-ng clips that listeners could not follow. On 6 fixed lines, a speech recogniser (Whisper turbo) recovered about 74% of the letters from this voice and 21% from the old one. That is a rough check by one machine: **no Bangla speaker has approved the clips.**
@@ -67,7 +69,19 @@ After changing `phrases.py`, run `python scripts/make_call_clips.py --voice DIR`
 
 - **Understanding ordinary complaints:** the word list first missed 29% of the 419 routine English example sentences in this repository. After widening it, it misses none of them, but on 40 new sentences it understood 30. Those were then added to `evaluation/symptom_phrases.csv`. A caller who is not understood is asked again, then handed to a person.
 
-Not measured yet: routing accuracy with and without follow-up questions, speech accuracy on phone audio, and the LLM planner with a real model. Run the script with `--model local` or `--model space` for the first. Its scripted caller gives ideal answers to follow-up questions, so read the result as an upper bound.
+`python scripts/evaluate_call_agent.py --model local`, the same 60 text calls with the **real specialty model** (26 December 2026):
+
+- Urgent calls sent to 999: 10 of 10. Routine calls wrongly sent there: 0 of 50.
+- Agent: 30 of 50 routine calls got a specialist, and 26 of those 30 were the right one. The other 20 were offered a general medicine doctor and told why.
+- Baseline (model's first choice on the first sentence, always answering): right on 33 of 50. So the agent is right more often when it names a specialist, but names one less often. Do not claim that it beats the baseline overall.
+- Only 1 call used a follow-up question, so **the claim that follow-up questions improve routing is not shown**.
+- The rules for combining scores were chosen on cases that include these, so expect somewhat lower results on new ones.
+
+The model scores short complaints such as "I have a headache", "back pain" or "a fever" mostly as Emergency Medicine. That is why the general doctor route exists: before it, 12 of 50 calls ended without any offer.
+
+**The backup speech (Whisper medium on the Space) is not good enough to rely on.** On three synthetic Bangla sentences it heard "head" correctly, got "cough" in one of two runs, and missed "chest pain" both times. The caller's read-back and the danger sign question are what catch such errors. Use Groq (`SPEECH_API_URL`, see VOICE.md) for any demonstration with voice, and type if it is not available.
+
+Not measured yet: speech accuracy with Groq or real phone audio, and the LLM planner with a real model.
 
 ## Before any real caller
 

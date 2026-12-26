@@ -14,6 +14,7 @@ please_speak,"দুঃখিত, বুঝতে পারিনি। বো�
 ask_area,"আপনি কোন এলাকায় বা কোন জেলায় আছেন, বলুন।",Tell me which area or district you are in.
 area_again,"দুঃখিত, এলাকাটা চিনতে পারিনি। কাছের বড় এলাকা বা জেলার নাম বলুন।","Sorry, I did not recognise the area. Say the nearest large area or your district."
 see,আপনার জন্য উপযুক্ত ডাক্তার হতে পারেন,The right department may be
+general_first,"কোন বিশেষজ্ঞ লাগবে তা নিশ্চিত নই, তাই আগে একজন সাধারণ ডাক্তার দেখানো ভালো।","I am not sure which specialist you need, so it is best to see a general doctor first:"
 dhaka_only,এই ডেমোতে শুধু ঢাকার চেম্বার আছে।,This demo only has chambers in Dhaka.
 offer_keys,"বুকিংয়ের অনুরোধ করতে ১ চাপুন, অন্য সময় শুনতে ২ চাপুন।","Press 1 to request this booking, 2 to hear another."
 slot_taken,"দুঃখিত, এই সময়টি এইমাত্র নেওয়া হয়ে গেছে।","Sorry, that time has just been taken."

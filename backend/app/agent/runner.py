@@ -33,7 +33,7 @@ class CallRunner:
         except Exception as error:  # a caller never gets silence or an error code: a person takes over
             logger.warning("Call agent handed over after an error.", exc_info=True)
             state.log("error", detail=getattr(error, "code", type(error).__name__))
-            say = self.tools.handoff_human(state, "service_unavailable")
+            say = self.tools.handoff_human(state, "gpu_quota" if getattr(error, "code", "") == "gpu_quota" else "service_unavailable")
         self._log_outcome(state)
         return self._reply(state, say, seen)
 

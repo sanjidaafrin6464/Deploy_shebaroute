@@ -62,7 +62,8 @@ def main():
         app.state.models.get("classifier")  # stops here with a clear error when the model is missing
         real = agent.tools.classifier
         def classify(text):
-            first[current["call_id"]] = result = real(text)
+            result = real(text)
+            first.setdefault(current["call_id"], result)  # the caller's own words come first
             return result
     else:
         app.state.demo_doctors.label_provider = None
@@ -82,7 +83,8 @@ def main():
     urgent, routine = [c for c in calls if c["urgent"]], [c for c in calls if not c["urgent"]]
     count = lambda items, test: f"{sum(map(test, items))} of {len(items)}"
     decided = sum(c["planner"].get("llm", 0) + c["planner"].get("rules_fallback", 0) for c in calls)
-    answered = [c for c in routine if c["specialty"]]
+    general = [c for c in routine if c["specialty"] == "General Medicine"]
+    answered = [c for c in routine if c["specialty"] and c not in general]
     summary = {
         "model": args.model, "calls": len(calls),
         "urgent_recall": count(urgent, lambda c: c["outcome"] == "urgent"),
@@ -97,7 +99,8 @@ def main():
         classified = [c for c in routine if c["baseline"]]
         summary.update({
             "baseline_top1_first_utterance": count(classified, lambda c: c["baseline"] == c["label"]),
-            "agent_accuracy_when_not_abstaining": count(answered, lambda c: c["specialty"] == c["label"]),
+            "sent_to_a_general_doctor": f"{len(general)} of {len(routine)}",
+            "agent_specialist_right": count(answered, lambda c: c["specialty"] == c["label"]),
             "calls_with_followups": count(routine, lambda c: c["followups"] > 0)})
     print(json.dumps(summary, indent=2))
     for c in calls:

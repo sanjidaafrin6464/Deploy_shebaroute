@@ -10,14 +10,13 @@ from __future__ import annotations
 import json
 import logging
 
-from .policy import CLEAR_SCORE
-
 logger = logging.getLogger(__name__)
 
 HANDOFF_REASONS = ("low_confidence", "unrelated_specialties", "not_understood", "caller_needs_person")
 DESCRIPTIONS = {
     "find_hospital": "The best specialty is clear enough: look for the nearest doctor of that specialty.",
     "ask_followup": 'Ask the caller one yes/no question that separates the top two specialties. args: {"question_id": one of candidate_questions}.',
+    "refer_general": "No specialty is clear and more questions would not settle it: offer a general medicine doctor.",
     "handoff_human": 'A health worker should take over. args: {"reason": one of ' + ", ".join(HANDOFF_REASONS) + "}.",
     "escalate_999": "The transcript describes a possible emergency that needs help right now.",
 }
@@ -47,17 +46,14 @@ class Planner:
                 return self.validate(self._ask(state, tools, questions), tools, questions), "llm"
             except Exception as error:  # the call must go on whatever the model service does
                 logger.warning("Call planner fell back to rules (%s: %s).", type(error).__name__, error)
-                return self.by_rules(state, tools, questions), "rules_fallback"
-        return self.by_rules(state, tools, questions), "rules"
+                return self.by_rules(tools, questions), "rules_fallback"
+        return self.by_rules(tools, questions), "rules"
 
     @staticmethod
-    def by_rules(state, tools, questions):
+    def by_rules(tools, questions):
         args = {}
         if tools[0] == "ask_followup":
             args = {"question_id": questions[0]["question_id"]}
-        elif tools[0] == "handoff_human":
-            close = state.scores[0][1] >= CLEAR_SCORE and not questions and not state.followups
-            args = {"reason": "unrelated_specialties" if close else "low_confidence"}
         return {"tool": tools[0], "args": args}
 
     @staticmethod

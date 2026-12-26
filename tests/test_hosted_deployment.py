@@ -170,6 +170,12 @@ class HostedTests(unittest.TestCase):
                      "app/text.py", "app/safety.py", "app/explain.py", "data/english_symptom_words.txt"]:
             self.assertEqual((ROOT / "backend" / name).read_bytes(), (ROOT / "hf-space/backend" / name).read_bytes())
 
+    def test_space_needs_no_gpu_quota_and_sends_text_label_keys(self):
+        source = (ROOT / "hf-space/app.py").read_text(encoding="utf-8")
+        self.assertIn('SpecialtyClassifier(Path(folder), "cpu")', source)
+        self.assertNotIn("gpu_predict", source)
+        self.assertIn("{str(k): v for k, v in classifier.labels.items()}", source)  # Gradio refuses number keys at startup
+
     def test_speech_background_job_copies_and_cleans_audio(self):
         spec = importlib.util.spec_from_file_location("space_jobs_test", ROOT / "hf-space/jobs.py")
         module = importlib.util.module_from_spec(spec)

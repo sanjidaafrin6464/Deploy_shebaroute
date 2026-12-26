@@ -13,13 +13,14 @@ from ..safety import check_utterance
 from ..services.appointments import TZ
 from ..services.places import distance_km
 from . import phrases
-from .catalogue import specialist_scores
+from .catalogue import average_scores, specialist_scores
 from .state import AREA, CONFIRM, DANGER, ENDED, FOLLOWUP, OFFER, PROBLEM, URGENT
 
 logger = logging.getLogger(__name__)
 CLASSIFY_SECONDS = 45      # a caller will not wait longer; then a person takes over
 BUSY_RETRIES = 10
 NEAREST_DOCTORS = 3
+GENERAL = "General Medicine"
 OUTSIDE_DHAKA_KM = 25
 # How far one yes/no answer moves the odds between the two specialties it separates.
 ANSWER_WEIGHT = 3.0
@@ -49,18 +50,29 @@ class Tools:
         return phrases.fixed("danger_question")
 
     def classify(self, state):
-        text = state.english if len(state.english) >= 11 else self.symptoms.english(state.symptoms)
         try:
-            prediction = self.pool.submit(self._classify_when_free, text).result(timeout=CLASSIFY_SECONDS)
+            predictions = self.pool.submit(lambda: [self._classify_when_free(t) for t in self.model_inputs(state)]).result(timeout=CLASSIFY_SECONDS)
         except WaitTimeout:
             raise ServiceError("The model service is taking too long.", "model_timeout", 504) from None
-        if (prediction.get("urgent") or {}).get("is_urgent"):
-            return self.escalate_999(state, "; ".join(prediction["urgent"].get("reasons", [])) or "model service rules")
-        state.scores = specialist_scores(prediction)
-        state.key_words = [w["word"] for w in (prediction.get("explanation") or {}).get("words", [])]
+        for prediction in predictions:
+            if (prediction.get("urgent") or {}).get("is_urgent"):
+                return self.escalate_999(state, "; ".join(prediction["urgent"].get("reasons", [])) or "model service rules")
+        state.scores = average_scores([specialist_scores(p) for p in predictions])
+        state.key_words = [w["word"] for w in (predictions[0].get("explanation") or {}).get("words", [])]
         if not state.scores:
             return self.handoff_human(state, "low_confidence")
         return None
+
+    def model_inputs(self, state) -> list[str]:
+        """The caller's words, plus the symptoms they confirmed by keypress. The scores are averaged.
+
+        A translation that lost the confirmed symptom ("কাশি" became "my cashless") is left out."""
+        named = self.symptoms.english(state.symptoms)
+        usable = len(state.english) >= 11 and self.symptoms.match("", state.english)
+        general = any(self.symptoms.items[s]["general"] for s in state.symptoms)
+        if not usable:
+            return [named]
+        return [state.english] if general else [state.english, named]
 
     def _classify_when_free(self, text):
         """The model takes one request at a time: wait a little when it is busy with another caller."""
@@ -95,7 +107,7 @@ class Tools:
 
     # ---- Finding care -------------------------------------------------------------------
     def find_hospital(self, state):
-        state.specialty = state.scores[0][0]
+        state.specialty = state.specialty or state.scores[0][0]
         if state.area is None:
             state.stage = AREA
             return phrases.fixed("ask_area")
@@ -104,6 +116,11 @@ class Tools:
         pool = sorted(pool, key=lambda d: (distance_km(*here, d["latitude"], d["longitude"]), d["consultation_fee"]))
         state.doctors = [d["doctor_id"] for d in pool[:NEAREST_DOCTORS]]
         return None
+
+    def refer_general(self, state):
+        """No specialty is clear and no danger sign: a general doctor first, and the caller is told why."""
+        state.specialty = GENERAL
+        return self.find_hospital(state)
 
     def get_slots(self, state):
         state.offers = []
@@ -122,7 +139,7 @@ class Tools:
         doctor_id, slot = state.offers[state.offer]
         doctor, say = self.doctors.get(doctor_id), list(lead)
         if state.offer == 0 and not lead:
-            say += phrases.fixed("see") + phrases.ending([phrases.specialty(state.specialty)])
+            say += phrases.fixed("general_first" if state.specialty == GENERAL else "see") + phrases.ending([phrases.specialty(state.specialty)])
             here = (state.area["latitude"], state.area["longitude"])
             if distance_km(*here, doctor["latitude"], doctor["longitude"]) > OUTSIDE_DHAKA_KM:
                 say += phrases.fixed("dhaka_only")
@@ -193,7 +210,7 @@ class Tools:
 
     def handoff_human(self, state, reason="low_confidence"):
         self.finish(state, "handoff", reason)
-        if reason in ("service_unavailable", "speech_unavailable"):  # our fault, not the caller's words
+        if reason in ("service_unavailable", "speech_unavailable", "gpu_quota"):  # our fault, not the caller's words
             return phrases.fixed("service_down", "worse_999", "goodbye")
         return phrases.fixed("handoff", "handoff_demo", "worse_999", "goodbye")
 

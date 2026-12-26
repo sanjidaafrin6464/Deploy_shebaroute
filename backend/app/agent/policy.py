@@ -20,6 +20,9 @@ CLEAR_LEAD = 0.15
 # Above this, a follow-up question cannot help enough to be worth a turn.
 SURE_SCORE = 0.50
 
+# Below this for the top two together, no answer could make one of them clear.
+WORTH_ASKING = 0.40
+
 
 def is_clear(scores) -> bool:
     if not scores:
@@ -46,10 +49,12 @@ def allowed_tools(state: CallState, has_question: bool) -> list[str]:
         return ["book"]
     if not state.specialty:
         clear = is_clear(state.scores)
-        can_ask = has_question and len(state.followups) < MAX_FOLLOWUPS
+        can_ask = has_question and len(state.followups) < MAX_FOLLOWUPS and state.scores[0][1] + state.scores[1][1] >= WORTH_ASKING
         tools = ["find_hospital"] if clear else []
         if can_ask and (not clear or state.scores[0][1] < SURE_SCORE):
             tools.append("ask_followup")
+        if not clear:
+            tools.append("refer_general")
         return tools + ["handoff_human", "escalate_999"]
     if state.doctors is None:
         return ["find_hospital"]

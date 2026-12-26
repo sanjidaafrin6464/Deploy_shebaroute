@@ -74,7 +74,7 @@
   const TOOLS = {
     confirm: ["Read back the symptom", "উপসর্গ শুনিয়ে নিশ্চিত করেছে"], ask_danger_signs: ["Asked the danger sign question", "বিপদচিহ্নের প্রশ্ন করেছে"],
     classify: ["Asked the specialty model", "বিশেষজ্ঞ বাছাইয়ের মডেল চালিয়েছে"], ask_followup: ["Asked a separating question", "আলাদা করার প্রশ্ন করেছে"],
-    find_hospital: ["Looked for the nearest chamber", "কাছের চেম্বার খুঁজেছে"], get_slots: ["Checked free times", "খালি সময় দেখেছে"],
+    find_hospital: ["Looked for the nearest chamber", "কাছের চেম্বার খুঁজেছে"], refer_general: ["No specialty was clear: chose a general doctor", "কোনো বিভাগ স্পষ্ট নয়: সাধারণ ডাক্তার বেছেছে"], get_slots: ["Checked free times", "খালি সময় দেখেছে"],
     book: ["Made the booking request", "বুকিংয়ের অনুরোধ করেছে"], send_sms: ["Prepared the SMS", "এসএমএস তৈরি করেছে"],
     handoff_human: ["Handed over to a person", "মানুষের কাছে দিয়েছে"], escalate_999: ["Sent to 999", "৯৯৯-এ পাঠিয়েছে"],
   };
@@ -83,6 +83,7 @@
     not_understood: ["the words were not recognised twice", "দুইবার কথা বোঝা যায়নি"], low_confidence: ["the specialty model was not sure enough", "মডেল যথেষ্ট নিশ্চিত নয়"],
     unrelated_specialties: ["two unrelated specialties were too close", "দুটি আলাদা বিভাগ প্রায় সমান"], no_suitable_slot: ["no other free time to offer", "আর কোনো খালি সময় নেই"],
     service_unavailable: ["the specialty model did not answer", "বিশেষজ্ঞ বাছাইয়ের মডেল সাড়া দেয়নি"], speech_unavailable: ["the speech service did not answer", "কথা লেখার সেবা সাড়া দেয়নি"],
+    gpu_quota: ["the Hugging Face Space used up its daily GPU limit", "হাগিং ফেস স্পেসের দৈনিক জিপিইউ সীমা শেষ"],
     turn_limit: ["the call reached 8 turns", "কল ৮ ধাপে পৌঁছেছে"], time_limit: ["the call reached 5 minutes", "কল ৫ মিনিটে পৌঁছেছে"], caller_needs_person: ["the AI planner asked for a person", "এআই একজন মানুষ চেয়েছে"],
   };
   function steps(trace) {

@@ -151,8 +151,13 @@ _BN_DENIED = re.compile(
 
 
 def normalize_bangla(text: str) -> str:
-    """One spelling for letters Unicode can write two ways (য়, ড়, ঢ়), without invisible joiners."""
-    text = unicodedata.normalize("NFC", text or "")
+    """One spelling for letters Unicode can write two ways (য়, ড়, ঢ়), without invisible joiners.
+
+    Speech recognition also writes Bangla words in Hindi letters (माथा) and misspells "pain";
+    the two alphabets have the same layout, so letters are moved across one by one."""
+    text = re.sub("[\u0900-\u0963]", lambda m: chr(ord(m.group()) + 0x80), text or "")
+    text = unicodedata.normalize("NFC", text)
+    text = re.sub("(?:ব্যা|ব্য|বে|বৈ|বা)থা", "ব্যথা", text)
     return " ".join(re.sub("[\u200b\u200c\u200d\ufeff]", "", text).split())
 
 

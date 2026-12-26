@@ -139,5 +139,13 @@ def specialist_scores(prediction: dict) -> list:
     return [[name, round(score, 4)] for name, score in sorted(scores.items(), key=lambda s: -s[1])]
 
 
+def average_scores(results: list) -> list:
+    totals = {}
+    for scores in results:
+        for name, score in scores:
+            totals[name] = totals.get(name, 0.0) + score / len(results)
+    return [[name, round(score, 4)] for name, score in sorted(totals.items(), key=lambda s: -s[1])]
+
+
 def has_bangla(text: str) -> bool:
     return bool(BENGALI.search(text))

@@ -45,7 +45,8 @@ def classifier_factory():
             "special_tokens_map.json", "vocab.txt", "added_tokens.json",
         ])
     # Use the actual saved classifier/tokenizer unchanged; labels come from its config.
-    return SpecialtyClassifier(Path(folder), "cuda")
+    # On the CPU: one prediction takes well under a second, and ZeroGPU's daily quota cannot stop the app.
+    return SpecialtyClassifier(Path(folder), "cpu")
 
 
 factories = {
@@ -96,16 +97,16 @@ def health():
     classifier = models.get("classifier")
     return {"status": "ready" if ready else "degraded", "ready": ready, "models": states,
         "classifier_tag": "speciality_biomedbert", "max_tokens": 256,
-        "inference_device": "ZeroGPU classifier / CPU translations", "cpu_threads": 2,
+        "inference_device": "CPU", "cpu_threads": 2,
         "text_translation_model": "facebook/m2m100_418M", "speech_model": "medium",
         "speech_task": "translate", "speech_pipeline": "Bangla audio -> Whisper direct English translation -> English review",
-        "id2label": classifier.labels if classifier else {},
+        "id2label": {str(k): v for k, v in classifier.labels.items()} if classifier else {},
         "features": ["word_removal_explanation", "urgent_rules", "bangla_readback", "speech_jobs"]}
 
 
-@spaces.GPU(duration=30)
-def gpu_predict(text):
-    return require("classifier").predict(text)
+@spaces.GPU(duration=1)
+def zero_gpu_marker():
+    """Never called. A ZeroGPU Space refuses to start without one GPU function."""
 
 
 @guarded
@@ -116,7 +117,7 @@ def predict(english_symptoms):
     if not 11 <= len(text) <= 2000:
         raise ServiceError("Use an English symptom description between 11 and 2,000 characters.")
     require("classifier").guard.check(text)
-    return gpu_predict(text)
+    return require("classifier").predict(text)
 
 
 @guarded

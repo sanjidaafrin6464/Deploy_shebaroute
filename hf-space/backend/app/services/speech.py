@@ -3,6 +3,10 @@ from ..errors import ServiceError
 from ..text import clean_text, english_script_check
 
 
+# Steers the Bangla pass to Bangla letters and everyday symptom spelling.
+BANGLA_HINT = "মাথা ব্যথা করছে, জ্বর, কাশি, পেটে ব্যথা, বুকে ব্যথা, শ্বাসকষ্ট, বমি, দুর্বল লাগে।"
+
+
 def decode_bounded_audio(path: str, max_seconds: int):
     import av
     import numpy as np
@@ -53,13 +57,13 @@ class BanglaSpeechTranslator:
         self.max_seconds = max_seconds
         self.lock = threading.Lock()
 
-    def _listen(self, audio, task: str) -> str:
+    def _listen(self, audio, task: str, **options) -> str:
         """One Whisper pass: task "translate" gives English, "transcribe" gives the Bangla words."""
         segments, _ = self.model.transcribe(
             audio, language="bn", task=task, beam_size=5, temperature=0,
             vad_filter=True, condition_on_previous_text=False,
             vad_parameters={"min_silence_duration_ms": 500, "speech_pad_ms": 300},
-            no_speech_threshold=0.6, log_prob_threshold=-1.0, compression_ratio_threshold=2.4,
+            no_speech_threshold=0.6, log_prob_threshold=-1.0, compression_ratio_threshold=2.4, **options,
         )
         segments = list(segments)  # Consume while holding the lock: inference is lazy.
         # Never silently omit an uncertain spoken clause: dropping a negative
@@ -87,16 +91,27 @@ class BanglaSpeechTranslator:
         """For the call agent: English, plus the Bangla words so the urgent rules can check both.
 
         Any sample rate is accepted; 8 kHz phone audio is resampled to 16 kHz when decoded.
-        An unclear Bangla pass leaves "bangla" empty instead of losing the English."""
+        One unclear pass leaves its text empty; only when both are unclear is the recording rejected.
+        The Bangla matters most for safety: "বুকে ব্যথা" must be caught even if its translation fails."""
         if not self.lock.acquire(blocking=False):
             raise ServiceError("Speech recognition is busy. Please try again shortly.", "busy", 429)
         try:
             audio = decode_bounded_audio(path, self.max_seconds)
-            english = self._english(audio)
+            failed = None
             try:
-                bangla = self._listen(audio, "transcribe")
+                english = self._english(audio)
+            except ServiceError as error:
+                english, failed = "", error
+            try:
+                # The length cap stops the model from repeating itself after the last word.
+                limit = int(len(audio) / 16000 * 18) + 12
+                bangla = self._listen(audio, "transcribe", initial_prompt=BANGLA_HINT, max_new_tokens=limit)
             except ServiceError:
                 bangla = ""
+            if bangla.strip("। ") and bangla.strip("। ") in BANGLA_HINT:
+                bangla = "" if not english else bangla  # an echo of the hint on near-silence
+            if failed and not bangla:
+                raise failed
             return {"english": english, "bangla": bangla}
         finally:
             self.lock.release()
